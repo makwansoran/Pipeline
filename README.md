@@ -1,18 +1,26 @@
-# IRIS Fire & Smoke Detection
+# Plant managers · Spectr IRIS
 
-Detection module for **Spectr IRIS** — local fire and smoke vision on plant cameras (NVIDIA Jetson AGX Orin), integrated into IRIS alerts, tasks, and production logging.
+Searchable directory of **plant / factory / operations managers** at Norwegian industrial sites relevant to Spectr IRIS fire & smoke detection outreach.
 
-## Status
+Data is curated from public sources (company sites, press, LinkedIn) with confidence labels. Always verify before contacting.
 
-Planning. See **[PROJECT_PLAN.md](./PROJECT_PLAN.md)** for the full integration and detection plan.
+## Companies covered
 
-## Scope
+Maarud, Returkraft, Sørlandschips, Verdalskalk, Plasto, Glamox, Fibo, Isola, Finnfjord, Hoff SA, Lerøy, Oslo REG / Hafslund Celsio (Klemetsrud).
 
-- YOLO-based fire + smoke detection
-- Temporal confirmation (dwell / cooldown) to cut false alarms
-- IRIS skill contract: shared frames in → stable events out
-- Datasets: FASDD_CV (primary), D-Fire (secondary), plus plant hard negatives
+## Run locally
 
-## Not in this slice
+```bash
+npm install
+npm run dev -- -H 127.0.0.1 -p 4317
+```
 
-Operator UI redesign, Echo radio packaging, thermal cameras.
+Open [http://127.0.0.1:4317](http://127.0.0.1:4317).
+
+## Stack
+
+Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui.
+
+## Related
+
+See [PROJECT_PLAN.md](./PROJECT_PLAN.md) for the IRIS fire & smoke detection plan.
