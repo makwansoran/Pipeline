@@ -50,12 +50,12 @@ export const priorityLabel: Record<Priority, string> = {
 export const gtm: GtmPlan = {
   product: "Spectr IRIS maskinsyn",
   offerSummary:
-    "Lokal maskinsyn på eksisterende eller nye kameraer: jam/stopp i produksjon, overspill, og brann/røyk — med stabile hendelser til drift, ikke rå bilde-spam.",
+    "Spectr selger IRIS-software + Echo-hardware (radio + RPi). Kobles til kundens eksisterende kameraer — vi selger ikke kameraer. Jam/stopp, overspill og brann/røyk lokalt på anlegg; Echo snakker alarmene på radioene crew allerede bruker (spectr.no).",
   icp: [
-    "Norsk prosess-/produksjonsanlegg med kamera eller vilje til å sette opp kamera",
+    "Norsk prosess-/produksjonsanlegg med eksisterende IP-kameraer (eller egne innkjøp utenom Spectr)",
     "Synlige linjer, transportører, mottak, pakking eller energi-/avfallsprosess",
     "Beslutningstaker nær drift: fabrikksjef, driftssjef, produksjonssjef",
-    "Smerte rundt uoppdagede stopp, søl, brannrisiko eller bemannet overvåkning",
+    "Smerte rundt uoppdagede stopp, søl, brannrisiko — og behov for varsel på VHF/UHF/DMR",
   ],
   valueProps: [
     {
@@ -78,26 +78,28 @@ export const gtm: GtmPlan = {
       when: "Første møte etter fabrikksjef-interesse",
     },
     {
-      name: "Pilot (4–8 kameraer)",
-      includes: "1 primær use-case + valgfri sekundær, edge-boks, alarm til drift",
-      when: "Etter survey — betalbar eller kreditert mot årskontrakt",
+      name: "Pilot (1–2 kameraer)",
+      includes:
+        "Echo (RPi kjører modell) + IRIS-skill, alarm på radio — kundens kameraer",
+      when: "Første betalbare proof på aktiv A-konto (Stena/Sirkula)",
     },
     {
-      name: "Plant roll-out",
-      includes: "Flere soner, jam + overspill + brann/røyk, modellkalibrering",
-      when: "Pilot KPI grønn",
+      name: "Plant (3+ kameraer)",
+      includes:
+        "Echo + Jetson AGX Orin for IRIS, flere soner jam/overspill/brann-røyk",
+      when: "Etter Echo-pilot eller direkte på større anlegg",
     },
     {
       name: "Fleet / multi-site",
-      includes: "Samme skill-pakke på flere fabrikker hos samme konsern",
+      includes: "Samme IRIS+Echo-pakke på flere fabrikker hos samme konsern",
       when: "Hoff, Isola, Lerøy, Franzefoss+Verdalskalk, Stena",
     },
   ],
   salesMotion: [
     "1. Åpne med fabrikksjef / driftssjef — én konkret smerte (stopp, søl eller brann).",
-    "2. 20-min site walk eller video-gjennomgang av 2–3 kamerasoner.",
-    "3. Skriftlig survey-forslag med ROI-hypotese (timer stopp / tonn svinn / FA-budsjett).",
-    "4. Pilotkontrakt med akseptkriterier (tid-til-alarm, falske alarmer/uke, oppetid).",
+    "2. Kartlegg eksisterende kameraer (RTSP) — Spectr selger ikke kameraer.",
+    "3. 1–2 cams → Echo alene (RPi); 3+ → Echo + Jetson AGX Orin (IRIS).",
+    "4. Pilotkontrakt med akseptkriterier (tid-til-alarm, falske alarmer/uke, radio-reach).",
     "5. Referanse + ekspansjon til søsteranlegg i samme konsern.",
   ],
   pipelineOrder: [
@@ -118,11 +120,12 @@ export const gtm: GtmPlan = {
     "finnfjord",
   ],
   assumptions: [
-    "Salg går via drift (fabrikk-/driftssjef), ikke IT først — IT kobles inn for nettverk/kamera.",
-    "Pilot kan kjøre på eksisterende IP-kamera der bildekvalitet holder; ellers anbefales 1–2 dedikerte kameraer.",
-    "Du må kjøpe inn NVIDIA Jetson (Nano / Orin Nano, AGX Orin, Thor) — COGS er modellert per prospekt.",
-    "Listepriser ex MVA; FX 10,5 NOK/USD; HW-påslag ~35 %; 60 % kamera-attach; SW 22 kNOK/kamera/år.",
-    "Sirkula og Stena er prioritet A (aktiv dialog). Øvrig kommunal/tung prosess (REG, Celsio, Finnfjord) har lengre anskaffelse — B/C.",
+    "Spectr selger kun IRIS-software + Echo-hardware — aldri kameraer (kunde eier/strømmer).",
+    "Echo har Raspberry Pi: kjører modeller lokalt ved 1–2 kameraer; radio (VHF/UHF/DMR) til crew (spectr.no/echo).",
+    "3+ kameraer: Echo + Jetson AGX Orin for IRIS (spectr.no/iris). Nano/Orin Nano/Thor etter behov.",
+    "Du må kjøpe inn Echo-BOM + Jetson når brukt — COGS modellert per prospekt.",
+    "Listepriser ex MVA; FX 10,5 NOK/USD; Jetson-påslag ~35 %; SW 22 kNOK per kunde-kamera/år.",
+    "Sirkula og Stena er prioritet A (aktiv dialog). Øvrig kommunal/tung prosess (REG, Celsio, Finnfjord) — B/C.",
     "Franzefoss Minerals og Verdalskalk selges som flåte når mulig (samme konsern).",
   ],
 };

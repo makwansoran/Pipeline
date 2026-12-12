@@ -1,6 +1,11 @@
 # Spectr IRIS — kundeportefølje / prospekter
 
-Én **prospektprofil** per kunde med full plan: kontakter, jam / overspill / brann-røyk, Jetson-edge (Nano, AGX Orin, Thor) og potensielt salg.
+Én **prospektprofil** per kunde med full plan: kontakter, jam / overspill / brann-røyk, **Echo + IRIS** på kundens kameraer (Spectr selger ikke kameraer).
+
+## Produkt (spectr.no)
+
+- **IRIS** — on-site agent (software); default compute Jetson AGX Orin ved flere kameraer  
+- **Echo** — radio-hardware med RPi; kan kjøre modeller for **1–2 kameraer**, snakker alarmer på VHF/UHF/DMR  
 
 ## Kjør lokalt
 

@@ -22,11 +22,12 @@ import {
   type UseCase,
 } from "@/data/business-plan";
 import {
-  edgeCatalog,
+  describeCompute,
   edgeLabel,
   formatNok,
   formatNokMillions,
   getAccountRevenue,
+  hardwareCatalog,
   portfolio,
   rates,
   USD_NOK,
@@ -94,7 +95,7 @@ export function PlantDirectory() {
         plan.thesis,
         plan.nextStep,
         plan.entryContact,
-        rev?.base.edgeUnits.map((u) => edgeLabel(u.sku)).join(" ") ?? "",
+                        rev ? describeCompute(rev.base) : "",
         ...company.plantManagers.flatMap((p) => [
           p.name,
           p.title,
@@ -127,9 +128,9 @@ export function PlantDirectory() {
           Kundeportefølje
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-stone-700">
-          Full plan per prospekt: kontakter, jam / overspill / brann-røyk,
-          Jetson-edge og potensielt salg. Oppdatert {formatResearchDate()}{" "}
-          (Europe/Oslo).
+          Full plan per prospekt: kontakter, jam / overspill / brann-røyk, Echo
+          + IRIS (software) på kundens kameraer. Oppdatert{" "}
+          {formatResearchDate()} (Europe/Oslo).
         </p>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -146,10 +147,14 @@ export function PlantDirectory() {
             value={formatNokMillions(t.ifAllCloseYear3)}
           />
           <MiniStat
-            label="HW-innkjøp (alle)"
+            label="Echo+Jetson innkjøp (alle)"
             value={formatNokMillions(t.hardwareBuyYear1IfAll)}
           />
         </div>
+        <p className="text-xs text-stone-500">
+          Spectr selger ikke kameraer — kun IRIS-software og Echo-hardware.
+          1–2 kameraer: vision på Echo (RPi). 3+: Echo + Jetson AGX Orin.
+        </p>
       </header>
 
       <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start">
@@ -263,7 +268,7 @@ export function PlantDirectory() {
 
       <details className="rounded-lg border border-stone-300/80 bg-white/50 p-4 text-sm text-stone-700">
         <summary className="cursor-pointer font-medium text-stone-900">
-          Portefølje-GTM & Jetson-prisliste (felles)
+          Portefølje-GTM & Echo / Jetson-prisliste (felles)
         </summary>
         <div className="mt-4 space-y-4">
           <p>{gtm.offerSummary}</p>
@@ -279,13 +284,22 @@ export function PlantDirectory() {
           </ul>
           <div>
             <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
-              Jetson COGS (ex MVA, FX {USD_NOK})
+              Hardware COGS (ex MVA) — Echo + Jetson · FX {USD_NOK}
             </p>
             <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-              {edgeCatalog.map((e) => (
-                <li key={e.sku} className="rounded-md border border-stone-200 p-2 text-xs">
+              {hardwareCatalog.map((e) => (
+                <li
+                  key={e.sku}
+                  className="rounded-md border border-stone-200 p-2 text-xs"
+                >
                   <span className="font-medium text-stone-900">{e.label}</span>
-                  {" · "}
+                  {e.nvidiaListUsd != null && (
+                    <span className="text-stone-500">
+                      {" "}
+                      · ${e.nvidiaListUsd.toLocaleString("en-US")} NVIDIA
+                    </span>
+                  )}
+                  <br />
                   COGS {formatNok(e.cogsNok)} → salg {formatNok(e.sellNok)}
                   <br />
                   <span className="text-stone-500">{e.when}</span>
@@ -293,10 +307,10 @@ export function PlantDirectory() {
               ))}
             </ul>
             <p className="mt-2 text-xs text-stone-500">
-              SW {formatNok(rates.softwarePerCameraYearNok)}/kamera/år · win-rate
-              A {Math.round(rates.winProb.A * 100)} % / B{" "}
+              IRIS SW {formatNok(rates.softwarePerCameraYearNok)} / kunde-kamera
+              / år · win-rate A {Math.round(rates.winProb.A * 100)} % / B{" "}
               {Math.round(rates.winProb.B * 100)} % / C{" "}
-              {Math.round(rates.winProb.C * 100)} %
+              {Math.round(rates.winProb.C * 100)} % · kameraer selges ikke
             </p>
           </div>
         </div>
@@ -391,10 +405,12 @@ function ProspectProfile({ companyId }: { companyId: string }) {
             </span>
           </p>
           <p className="text-stone-700">
-            <span className="text-stone-500">Edge:</span>{" "}
-            {rev.base.edgeUnits
-              .map((u) => `${u.count}× ${edgeLabel(u.sku)}`)
-              .join(" + ")}
+            <span className="text-stone-500">HW:</span>{" "}
+            {describeCompute(rev.base)}
+          </p>
+          <p className="text-stone-700">
+            <span className="text-stone-500">Kunde-kameraer:</span>{" "}
+            {rev.base.cameras} (selges ikke)
           </p>
         </div>
       </header>
@@ -518,8 +534,12 @@ function ProspectProfile({ companyId }: { companyId: string }) {
           </div>
         </Section>
 
-        <Section title="Omsetning & Jetson">
+        <Section title="Omsetning — IRIS + Echo">
           <p className="text-sm text-stone-600">{rev.commercial.notes}</p>
+          <p className="mt-1 text-xs text-stone-500">
+            {describeCompute(rev.base)} · {rev.base.cameras} kunde-kameraer
+            (lisensiert, ikke solgt)
+          </p>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             <MiniStat
               label="År 1 low"
@@ -555,20 +575,22 @@ function ProspectProfile({ companyId }: { companyId: string }) {
               </p>
               <ul className="mt-2 space-y-1 text-stone-700">
                 <li>
-                  Edge (
-                  {rev.base.edgeUnits
-                    .map((u) => `${u.count}× ${edgeLabel(u.sku)}`)
-                    .join(", ")}
-                  ): {formatNok(b.edgeSell)}
+                  Echo ×{rev.base.echoCount}: {formatNok(b.echoSell)}
                 </li>
                 <li>
-                  Kameraer ({rev.base.cameras} totalt,{" "}
-                  {Math.round(rev.base.cameras * rates.cameraAttachRate)} solgt):{" "}
-                  {formatNok(b.cameraSell)}
+                  Jetson
+                  {rev.base.jetsonUnits.length
+                    ? ` (${rev.base.jetsonUnits
+                        .map((u) => `${u.count}× ${edgeLabel(u.sku)}`)
+                        .join(", ")})`
+                    : " (ingen — RPi i Echo)"}
+                  : {formatNok(b.jetsonSell)}
                 </li>
-                <li>Install: {formatNok(b.install)}</li>
+                <li>Integrasjon: {formatNok(b.integration)}</li>
                 <li>Pilot: {formatNok(b.pilot)}</li>
-                <li>SW år 1: {formatNok(b.software)}</li>
+                <li>
+                  IRIS SW ({rev.base.cameras} cams): {formatNok(b.software)}
+                </li>
               </ul>
             </div>
             <div className="rounded-md bg-rose-50/70 p-3 text-sm">
@@ -576,8 +598,8 @@ function ProspectProfile({ companyId }: { companyId: string }) {
                 Ditt innkjøp COGS år 1
               </p>
               <ul className="mt-2 space-y-1 text-stone-700">
-                <li>Jetson edge: {formatNok(b.edgeCogs)}</li>
-                <li>Kameraer: {formatNok(b.cameraCogs)}</li>
+                <li>Echo: {formatNok(b.echoCogs)}</li>
+                <li>Jetson: {formatNok(b.jetsonCogs)}</li>
                 <li>Leveranse: {formatNok(b.servicesCogs)}</li>
                 <li className="font-medium text-stone-900">
                   Sum: {formatNok(rev.base.cogsYear1)}
