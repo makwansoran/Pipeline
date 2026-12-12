@@ -96,12 +96,17 @@ export function PlantDirectory() {
         plan.nextStep,
         plan.entryContact,
                         rev ? describeCompute(rev.base) : "",
+        company.address ?? "",
+        company.switchboard ?? "",
+        ...(company.techTried?.map((t) => `${t.name} ${t.note}`) ?? []),
         ...company.plantManagers.flatMap((p) => [
           p.name,
           p.title,
           p.site,
           p.email ?? "",
           p.phone ?? "",
+          p.linkedin ?? "",
+          p.address ?? "",
         ]),
       ]
         .join(" ")
@@ -441,6 +446,33 @@ function ProspectProfile({ companyId }: { companyId: string }) {
           <p className="mt-2 text-sm text-stone-600">
             Anlegg: {company.sites.join(" · ")}
           </p>
+          {(company.address || company.switchboard) && (
+            <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+              {company.address && (
+                <div>
+                  <dt className="text-xs font-medium tracking-wide text-stone-500 uppercase">
+                    Adresse
+                  </dt>
+                  <dd className="mt-0.5 text-stone-800">{company.address}</dd>
+                </div>
+              )}
+              {company.switchboard && company.switchboard !== "—" && (
+                <div>
+                  <dt className="text-xs font-medium tracking-wide text-stone-500 uppercase">
+                    Sentralbord
+                  </dt>
+                  <dd className="mt-0.5 text-stone-800">
+                    <a
+                      href={`tel:${company.switchboard.replace(/[^\d+]/g, "")}`}
+                      className="text-teal-900 underline-offset-2 hover:underline"
+                    >
+                      {company.switchboard}
+                    </a>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          )}
           {company.relatedEntities && company.relatedEntities.length > 0 && (
             <ul className="mt-2 space-y-0.5 text-xs text-stone-500">
               {company.relatedEntities.map((e) => (
@@ -452,6 +484,37 @@ function ProspectProfile({ companyId }: { companyId: string }) {
             </ul>
           )}
         </Section>
+
+        {company.techTried && company.techTried.length > 0 && (
+          <Section title="Teknologi de har testa / kjører">
+            <ul className="space-y-3">
+              {company.techTried.map((t) => (
+                <li
+                  key={t.name}
+                  className="rounded-md border border-stone-200 bg-stone-50/60 p-3"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="font-medium text-stone-950">{t.name}</p>
+                    <span className="rounded bg-stone-200/80 px-1.5 py-0.5 font-mono text-[10px] text-stone-700">
+                      {t.kind}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-sm text-stone-700">{t.note}</p>
+                  {t.url && (
+                    <a
+                      href={t.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-block text-xs text-teal-900 underline-offset-2 hover:underline"
+                    >
+                      Kilde
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
 
         <Section title="Use-cases">
           <ul className="space-y-3">
@@ -684,10 +747,19 @@ function ProspectProfile({ companyId }: { companyId: string }) {
                     </p>
                     <p className="text-sm text-stone-700">{pm.title}</p>
                     <p className="text-sm text-stone-600">{pm.site}</p>
+                    {pm.address && (
+                      <p className="mt-0.5 text-xs text-stone-500">
+                        {pm.address}
+                      </p>
+                    )}
                     <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                       {pm.email && (
                         <a
-                          href={`mailto:${pm.email}`}
+                          href={
+                            pm.email.includes("@") && !pm.email.includes(" ")
+                              ? `mailto:${pm.email}`
+                              : undefined
+                          }
                           className="text-teal-900 underline-offset-2 hover:underline"
                         >
                           {pm.email}
@@ -695,10 +767,20 @@ function ProspectProfile({ companyId }: { companyId: string }) {
                       )}
                       {pm.phone && (
                         <a
-                          href={`tel:${pm.phone.replace(/\s/g, "")}`}
+                          href={`tel:${pm.phone.replace(/[^\d+]/g, "")}`}
                           className="text-teal-900 underline-offset-2 hover:underline"
                         >
                           {pm.phone}
+                        </a>
+                      )}
+                      {pm.linkedin && (
+                        <a
+                          href={pm.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-teal-900 underline-offset-2 hover:underline"
+                        >
+                          LinkedIn
                         </a>
                       )}
                     </div>

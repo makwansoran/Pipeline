@@ -6,9 +6,19 @@ export type PlantContact = {
   site: string;
   email?: string;
   phone?: string;
+  linkedin?: string;
+  address?: string;
   confidence: Confidence;
   notes?: string;
   sources: { label: string; url: string }[];
+};
+
+export type TechTried = {
+  name: string;
+  /** e.g. software, sorting, MES, partner */
+  kind: string;
+  note: string;
+  url?: string;
 };
 
 export type Relationship = "prospect" | "customer";
@@ -21,6 +31,11 @@ export type CompanyRecord = {
   form: "AS" | "ASA" | "SA" | "IKS" | "municipal" | "group";
   sector: string;
   sites: string[];
+  /** Primary visit / HQ address when known. */
+  address?: string;
+  switchboard?: string;
+  /** Vendors / tech they have tested or run (ops software, sorting, MES, etc.). */
+  techTried?: TechTried[];
   /** Default prospect. Customer = closed / live install. */
   relationship?: Relationship;
   relatedEntities?: { name: string; orgNr: string; role: string }[];
@@ -38,6 +53,15 @@ export const companies: CompanyRecord[] = [
     form: "AS",
     sector: "Snacks / næringsmiddel",
     sites: ["Disenå, Sør-Odal"],
+    address: "Maarudvegen 130, 2114 Disenå",
+    switchboard: "+47 62 96 82 00",
+    techTried: [
+      {
+        name: "Intersnack / nordisk fabrikkstandard",
+        kind: "konsern",
+        note: "Del av Intersnack — fabrikk følger konsern ops/digitalisering; My Moen i nordisk ledelse.",
+      },
+    ],
     plantManagers: [
       {
         name: "My Moen",
@@ -46,6 +70,10 @@ export const companies: CompanyRecord[] = [
         confidence: "high",
         notes:
           "Bekreftet som fabrikksjef i Dagbladet (okt 2025) og LinkedIn (fra okt 2023). Maarud.no lister Maria Brennodden under «Fabrikk», men hun er markeds-/kommunikasjonssjef.",
+        email: "mymaria.moen@maarud.no",
+        phone: "+47 62 96 82 00 (sentral)",
+        linkedin: "https://linkedin.com/in/mymarialidberg",
+        address: "Maarudvegen 130, 2114 Disenå",
         sources: [
           {
             label: "Dagbladet (okt 2025)",
@@ -67,6 +95,16 @@ export const companies: CompanyRecord[] = [
     form: "AS",
     sector: "Energigjenvinning / avfall",
     sites: ["Langemyr, Kristiansand"],
+    address: "Setesdalsveien 205, 4618 Kristiansand",
+    switchboard: "+47 958 46 000",
+    techTried: [
+      {
+        name: "Sirk Norge driftsnettverk",
+        kind: "bransje",
+        note: "Deltar i driftsoperator-samlinger; WtE-bransjeteknologi.",
+        url: "https://www.sirknorge.no/",
+      },
+    ],
     plantManagers: [
       {
         name: "Tore Jan Hodnemyr",
@@ -75,6 +113,9 @@ export const companies: CompanyRecord[] = [
         email: "tjh@returkraft.no",
         confidence: "high",
         notes: "Oppført i Returkrafts ledergruppe på selskapets nettside.",
+        phone: "+47 917 86 370",
+        linkedin: "https://linkedin.com/in/tore-jan-hodnemyr-4b1a8484",
+        address: "Setesdalsveien 205, 4618 Kristiansand",
         sources: [
           {
             label: "Returkraft – Om oss",
@@ -96,6 +137,15 @@ export const companies: CompanyRecord[] = [
     form: "AS",
     sector: "Snacks / næringsmiddel",
     sites: ["Mjåvann, Kristiansand"],
+    address: "Mjåvannssløyfen 244, 4628 Kristiansand S",
+    switchboard: "+47 38 18 57 10",
+    techTried: [
+      {
+        name: "Scandza / Jordanes",
+        kind: "konsern",
+        note: "Eid via Scandza/Jordanes — gruppe-IT og fabrikkstandard relevant for roll-out.",
+      },
+    ],
     plantManagers: [
       {
         name: "Eivind Jokumsen",
@@ -104,6 +154,10 @@ export const companies: CompanyRecord[] = [
         confidence: "high",
         notes:
           "Fabrikksjef siden sep 2024. Tellef Dannevig er produksjonssjef (fra jan 2026).",
+        email: "post@sorlandschips.no (firma)",
+        phone: "+47 38 18 57 10 (sentral)",
+        linkedin: "https://linkedin.com/in/eivind-jokumsen-20a7b453",
+        address: "Mjåvannssløyfen 244, 4628 Kristiansand S",
         sources: [
           {
             label: "MatvareWatch (des 2025)",
@@ -125,6 +179,16 @@ export const companies: CompanyRecord[] = [
     form: "AS",
     sector: "Mineral / kalk",
     sites: ["Tromsdalen", "Hylla", "Verdal Havn", "Transport"],
+    address: "Tromsdalen / Hylla / Verdal Havn (Franzefoss Minerals-konsern)",
+    switchboard: "—",
+    techTried: [
+      {
+        name: "Franzefoss Minerals",
+        kind: "konsern",
+        note: "Søster til Franzefoss Minerals — felles tech-standard.",
+        url: "https://kalk.no/",
+      },
+    ],
     relatedEntities: [
       {
         name: "FRANZEFOSS MINERALS AS",
@@ -212,6 +276,15 @@ export const companies: CompanyRecord[] = [
     form: "AS",
     sector: "Plast / sprøytestøping",
     sites: ["Åndalsnes"],
+    address: "Raumavegen 43, 6300 Åndalsnes",
+    switchboard: "+47 71 22 01 00",
+    techTried: [
+      {
+        name: "Robotceller / sprøytestøping-automasjon",
+        kind: "automasjon",
+        note: "Høyt automatisert — tech-forward; vurder eksisterende cellestyresystem før IRIS.",
+      },
+    ],
     plantManagers: [
       {
         name: "Roger Grande",
@@ -238,6 +311,8 @@ export const companies: CompanyRecord[] = [
         email: "per@plasto.no",
         confidence: "high",
         notes: "Oppført på plasto.no kontaktside (operativ produksjonskontakt).",
+        linkedin: "https://linkedin.com/in/per-johnny-d%C3%B8ving-7831621a",
+        address: "Raumavegen 43, 6300 Åndalsnes",
         sources: [
           {
             label: "Plasto – Kontakt",
@@ -255,6 +330,15 @@ export const companies: CompanyRecord[] = [
     form: "AS",
     sector: "Belysning / industri",
     sites: ["Molde (Glamox Production Molde)"],
+    address: "Birger Hatlebakks veg 15, 6415 Molde",
+    switchboard: "+47 71 25 27 77",
+    techTried: [
+      {
+        name: "Digitalisering / kontinuerlig forbedring",
+        kind: "ops",
+        note: "Fabrikksjef profilerer digitalisering og lean — naturlig å koble IRIS til eksisterende driftsbilde.",
+      },
+    ],
     plantManagers: [
       {
         name: "Christer Alexander Bjørshol",
@@ -264,6 +348,9 @@ export const companies: CompanyRecord[] = [
         confidence: "high",
         notes:
           "Fabrikksjef siden aug 2021. Magne Sandvik var tidligere fabrikksjef; LinkedIn-tittel kan være utdatert.",
+        phone: "+47 71 25 27 77 (fabrikk)",
+        linkedin: "https://linkedin.com/in/christer-alexander-bj%C3%B8rshol-664b542",
+        address: "Birger Hatlebakks veg 15, 6415 Molde",
         sources: [
           {
             label: "Romsdals Budstikke (2023)",
@@ -285,6 +372,20 @@ export const companies: CompanyRecord[] = [
     form: "AS",
     sector: "Byggevarer / våtromspanel",
     sites: ["Lyngdal"],
+    address: "Industriveien 2, 4580 Lyngdal",
+    switchboard: "+47 38 34 33 00",
+    techTried: [
+      {
+        name: "Proficy MES / OEE",
+        kind: "MES",
+        note: "MES/OEE-fokus — IRIS bør integrere som forklaring på stopp, ikke konkurrere med MES.",
+      },
+      {
+        name: "LEAN / ML / robotikk (plant-profil)",
+        kind: "automasjon",
+        note: "Gabrielsen profiler digitalisering, ML og robotikk på LinkedIn.",
+      },
+    ],
     relatedEntities: [
       {
         name: "FIBO GROUP AS",
@@ -299,6 +400,10 @@ export const companies: CompanyRecord[] = [
         site: "Lyngdal",
         confidence: "high",
         notes: "Bekreftet i lokalpresse sep 2026 og LinkedIn (siden 2009).",
+        email: "info@fibo.no (firma)",
+        phone: "+47 38 34 33 00 (sentral)",
+        linkedin: "https://linkedin.com/in/gunnar-gabrielsen-a8b3987a",
+        address: "Industriveien 2, 4580 Lyngdal",
         sources: [
           {
             label: "Lyngdals Avis (sep 2026)",
@@ -320,6 +425,15 @@ export const companies: CompanyRecord[] = [
     form: "AS",
     sector: "Byggevarer / membran",
     sites: ["Eidanger (Porsgrunn)", "Notodden", "Skifer Rogne"],
+    address: "Prestemoen 9, 3946 Porsgrunn (Eidanger)",
+    switchboard: "+47 35 57 57 00",
+    techTried: [
+      {
+        name: "Isola kompetansesenter / multi-fabrikk",
+        kind: "konsern",
+        note: "Eidanger hub + Notodden + Skifer — speil tech mellom fabrikker.",
+      },
+    ],
     relatedEntities: [
       {
         name: "ISOLA HOLDING AS",
@@ -336,6 +450,9 @@ export const companies: CompanyRecord[] = [
         confidence: "high",
         notes:
           "Oppført på Isola.no fabrikkside. LinkedIn: fabrikksjef fra feb 2026.",
+        phone: "+47 35 57 57 00 (Eidanger)",
+        linkedin: "https://linkedin.com/in/morten-schelver-6b543739",
+        address: "Prestemoen 9, 3946 Porsgrunn",
         sources: [
           {
             label: "Isola – Eidanger",
@@ -349,6 +466,9 @@ export const companies: CompanyRecord[] = [
         site: "Notodden",
         email: "th.dale@isola.no",
         confidence: "high",
+        phone: "+47 35 57 57 00 (sentral)",
+        linkedin: "https://linkedin.com/in/thor-haakon-dale-1303b42a",
+        address: "Lienfossveien 5, 3678 Notodden",
         sources: [
           {
             label: "Isola – Notodden",
@@ -403,6 +523,16 @@ export const companies: CompanyRecord[] = [
     form: "SA",
     sector: "Potet / næringsmiddel (samvirke)",
     sites: ["Gjøvik", "Brumunddal", "Klepp/Jæren", "Sundnes (Inderøy)"],
+    address: "Bryggevegen 3–5, 2821 Gjøvik",
+    switchboard: "+47 61 13 11 00",
+    techTried: [
+      {
+        name: "Oseberg / Microsoft (historisk)",
+        kind: "IT",
+        note: "Har brukt Microsoft-løsninger via Oseberg — IT-landskap å kartlegge ved survey.",
+        url: "https://www.oseberg.no/",
+      },
+    ],
     plantManagers: [
       {
         name: "Frode Lien",
@@ -413,6 +543,8 @@ export const companies: CompanyRecord[] = [
         confidence: "high",
         notes:
           "Fabrikksjef Gjøvik fra jan 2024. Lars Frederiksen er direktør produksjon og kvalitet (overordnet alle 4 fabrikker).",
+        linkedin: "https://linkedin.com/in/frode-lien-21222735",
+        address: "Bryggevegen 3–5, 2821 Gjøvik",
         sources: [
           {
             label: "Matbransjen.no – styret",
@@ -428,10 +560,13 @@ export const companies: CompanyRecord[] = [
         name: "Tove Fjørtoft",
         title: "Fabrikksjef",
         site: "Jæren (Klepp); også kontakt for Sundnes (mai 2025)",
-        phone: "+47 909 25 322",
+        phone: "+47 51 78 63 01 (Jæren)",
         confidence: "high",
         notes:
           "LinkedIn: Plant Manager Jæren. Oppført som fabrikksjef-kontakt også for Sundnes-stilling mai 2025 — kan ha multi-site ansvar.",
+        email: "tove.fjortoft@hoff.no",
+        linkedin: "https://linkedin.com/in/tove-fj%C3%B8rtoft-83828b73",
+        address: "Lalandsvegen 21, 4353 Klepp Stasjon",
         sources: [
           {
             label: "LinkedIn – Tove Fjørtoft",
@@ -628,6 +763,15 @@ export const companies: CompanyRecord[] = [
     form: "IKS",
     sector: "Interkommunal renovasjon / avfall",
     sites: ["Heggvin avfallsanlegg (Hamar)", "Kretsløpspark / gjenvinningsstasjoner"],
+    address: "Holmefaret 16, 2309 Hamar (HQ) · Heggvin: Stabekkvegen 235, 2324 Vang",
+    switchboard: "+47 62 54 37 00",
+    techTried: [
+      {
+        name: "Heggvin deponi / avfallssystemer",
+        kind: "anlegg",
+        note: "Eget deponi + gjenvinningsstasjoner — brann/jam er primær IRIS-fit.",
+      },
+    ],
     relatedEntities: [
       {
         name: "SIRKULA NÆRING AS",
@@ -650,6 +794,8 @@ export const companies: CompanyRecord[] = [
         confidence: "high",
         notes:
           "Oppført som driftssjef på sirkula.no ansatte-side og som kontakt for Heggvin.",
+        linkedin: "https://linkedin.com/in/stigfjerdingen",
+        address: "Stabekkvegen 235, 2324 Vang (Heggvin) · HQ Holmefaret 16, 2309 Hamar",
         sources: [
           {
             label: "Sirkula – Ansatte",
@@ -682,6 +828,9 @@ export const companies: CompanyRecord[] = [
         phone: "+47 916 89 824",
         confidence: "high",
         notes: "Toppledelse — kobles inn ved større anskaffelse.",
+        email: "grethe.olsbye@sirkula.no",
+        linkedin: "https://linkedin.com/in/grethe-olsbye-14b583148",
+        address: "Holmefaret 16, 2309 Hamar",
         sources: [
           {
             label: "Sirkula – Ansatte",
@@ -699,6 +848,16 @@ export const companies: CompanyRecord[] = [
     form: "AS",
     sector: "Mineral / kalk / dolomitt",
     sites: ["Ballangen", "Hole (Hamar)", "Eydehavn", "Rud (HQ)"],
+    address: "Rud (HQ) · verk: Ballangen, Hole, Eydehavn",
+    switchboard: "—",
+    techTried: [
+      {
+        name: "Franzefoss / Verdalskalk konsern",
+        kind: "konsern",
+        note: "Samme kalkkonsern — flåte-salg med Verdalskalk.",
+        url: "https://kalk.no/",
+      },
+    ],
     relatedEntities: [
       {
         name: "VERDALSKALK AS",
@@ -793,6 +952,28 @@ export const companies: CompanyRecord[] = [
       "Hommelvik",
       "Frogner / Ausenfjellet",
     ],
+    address: "HQ Dokkvegen 8, 3920 Porsgrunn · Holtskogen 19/31, 1825 Tomter",
+    switchboard: "—",
+    techTried: [
+      {
+        name: "TOMRA",
+        kind: "sorting",
+        note: "65 % eier av Holtskogen plastsortering (Områ) — verdensledende sorteringsteknologi.",
+        url: "https://www.tomra.com/",
+      },
+      {
+        name: "Plastretur",
+        kind: "partner",
+        note: "35 % eier Holtskogen / Områ.",
+        url: "https://www.plastretur.no/",
+      },
+      {
+        name: "Battery 2 Life / Enova-støttet batteri",
+        kind: "pilot",
+        note: "Ausenfjellet Battery Center — diagnostikk/demontering/gjenbruk av elbilbatterier.",
+        url: "https://www.stenarecycling.com/",
+      },
+    ],
     plantManagers: [
       {
         name: "Tom Roger Fossum",
@@ -801,6 +982,10 @@ export const companies: CompanyRecord[] = [
         confidence: "high",
         notes:
           "Fabrikksjef fra jan 2025 på nasjonalt plastsorteringsanlegg. Sterkt IRIS-case (jam + brann i sortering).",
+        email: "info@omraa.no",
+        phone: "+47 91 85 57 66",
+        linkedin: "https://linkedin.com/in/tom-roger-fossum-3a148a79",
+        address: "Holtskogen 19, 1825 Tomter (Områ / plastsortering)",
         sources: [
           {
             label: "Kretsløpet (jan 2025)",
@@ -817,6 +1002,10 @@ export const companies: CompanyRecord[] = [
         title: "Plant manager / Production & technical manager",
         site: "Skien shredder",
         confidence: "high",
+        email: "snorre.kolseth@stenarecycling.com",
+        phone: "+47 901 66 132",
+        linkedin: "https://linkedin.com/in/snorre-kolseth-00855a92",
+        address: "Havnevegen 80, 3739 Skien",
         sources: [
           {
             label: "LinkedIn – Snorre Kolseth",
@@ -829,7 +1018,9 @@ export const companies: CompanyRecord[] = [
         title: "Plant Manager",
         site: "Battery Center Norway, Oslo",
         confidence: "high",
-        notes: "Høyenergi-batterier — brannrisiko er kjerne-HMS.",
+        notes: "Høyenergi-batterier — brannrisiko er kjerne-HMS. Landskontakt high-energy batterier: Jon Emil Furuseth +47 957 77 988.",
+        linkedin: "https://linkedin.com/in/kristoffer-appelgren-177671192",
+        address: "Ausenfjellet / Battery Center Norway, Oslo",
         sources: [
           {
             label: "LinkedIn – Kristoffer Appelgren",
@@ -844,6 +1035,7 @@ export const companies: CompanyRecord[] = [
         email: "ole.marius.forsland@stenarecycling.com",
         phone: "+47 981 10 266",
         confidence: "high",
+        address: "Havnevegen 313, 7550 Hommelvik",
         sources: [
           {
             label: "Stena – Hommelvik",
@@ -865,6 +1057,33 @@ export const companies: CompanyRecord[] = [
       "Fetsund (Veolia PET Norge) — LIVE KUNDE",
       "Norrköping (Veolia PET Svenska) — NESTE",
       "Frauenfeld / RecyPET AG (CH) — senere",
+    ],
+    address: "Heiasvingen 61, 1900 Fetsund · Norrköping: Hanholmsvägen 67, 602 38",
+    switchboard: "+47 994 91 113 (Fetsund mobil/sentral) · +47 919 23 610",
+    techTried: [
+      {
+        name: "Falcony",
+        kind: "software",
+        note: "Testet/innført: incident, skiftrapport, kalibrering, goods reception — Beck: «kun to systemer driver anlegget, Falcony er ett».",
+        url: "https://www.falcony.io/case-studies/veolia-pet",
+      },
+      {
+        name: "Infinitum",
+        kind: "partner",
+        note: "DRS/pantesystem — eier bygg på Heia, leverer PET-baller vegg-i-vegg.",
+        url: "https://infinitum.no/",
+      },
+      {
+        name: "STADLER",
+        kind: "sorting",
+        note: "Høyytelses PET-flaskesortering på Fetsund; Ostendarp (Veolia) ros samarbeid.",
+        url: "https://w-stadler.de/",
+      },
+      {
+        name: "URRC / Veolia PET-prosess",
+        kind: "prosess",
+        note: "Bottle-to-bottle food-grade rPET-teknologi (Europe-patent via Veolia).",
+      },
     ],
     relatedEntities: [
       {
@@ -896,7 +1115,9 @@ export const companies: CompanyRecord[] = [
         phone: "+47 994 91 113",
         confidence: "high",
         notes:
-          "Closa kunde. Inntekter og leveranseomfang fylles inn når du gir tall. Nøkkel for intro til Norrköping.",
+          "Closa kunde. Inntekter/scope fylles inn snart. Har testa Falcony (ops/HMS). Partner Infinitum + STADLER. Nøkkel for Norrköping-intro.",
+        linkedin: "https://linkedin.com/in/torben-beck-943a204",
+        address: "Heiasvingen 61, 1900 Fetsund",
         sources: [
           {
             label: "Proff – Veolia PET Norge",
