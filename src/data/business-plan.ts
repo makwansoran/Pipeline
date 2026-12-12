@@ -4,6 +4,17 @@ export type UseCase = "jam" | "overspill" | "fire_smoke";
 
 export type Priority = "A" | "B" | "C";
 
+export type MultisitePlan = {
+  /** First paid / reference site after pilot. */
+  hubSite: string;
+  /** Named sister sites to roll out to. */
+  expansionSites: string[];
+  /** How Spectr lands site 2+ (playbook). */
+  playbook: string;
+  /** Rough year-2 site count goal. */
+  year2Sites: string;
+};
+
 export type AccountPlan = {
   companyId: string;
   priority: Priority;
@@ -22,6 +33,8 @@ export type AccountPlan = {
   objections: string[];
   nextStep: string;
   estimatedCameras: string;
+  /** Scale from hub to the group's other plants. */
+  multisite: MultisitePlan;
 };
 
 export type GtmPlan = {
@@ -91,8 +104,9 @@ export const gtm: GtmPlan = {
     },
     {
       name: "Fleet / multi-site",
-      includes: "Samme IRIS+Echo-pakke på flere fabrikker hos samme konsern",
-      when: "Hoff, Isola, Lerøy, Franzefoss+Verdalskalk, Stena",
+      includes:
+        "Samme IRIS+Echo-pakke på flere fabrikker hos samme konsern — egen multisite-plan per konto",
+      when: "Veolia PET, Stena, Hoff, Isola, Lerøy, Franzefoss+Verdalskalk",
     },
   ],
   salesMotion: [
@@ -100,9 +114,11 @@ export const gtm: GtmPlan = {
     "2. Kartlegg eksisterende kameraer (RTSP) — Spectr selger ikke kameraer.",
     "3. 1–2 cams → Echo alene (RPi); 3+ → Echo + Jetson AGX Orin (IRIS).",
     "4. Gratis 14-dagers pilot med avtalt suksessmål — deretter betalt avtale.",
-    "5. Referanse + ekspansjon til søsteranlegg i samme konsern.",
+    "5. Referanse + ekspansjon til søsteranlegg (multisite-plan per konto).",
   ],
   pipelineOrder: [
+    "veolia-pet-norge",
+    "veolia-pet-svenska",
     "stena",
     "sirkula",
     "maarud",
@@ -126,8 +142,10 @@ export const gtm: GtmPlan = {
     "Du må kjøpe inn Echo-BOM + Jetson når brukt — COGS modellert per prospekt.",
     "Pilot er gratis i 14 dager — ingen pilotavgift i omsetningsmodellen; HW/SW faktureres ved konvertering.",
     "Listepriser ex MVA; FX 10,5 NOK/USD; Jetson-påslag ~35 %; SW 22 kNOK per kunde-kamera/år.",
+    "Veolia PET Norge (Fetsund) er closa kunde — inntekter fylles inn snart. Neste: Veolia PET Svenska Norrköping.",
     "Sirkula og Stena er prioritet A (aktiv dialog). Øvrig kommunal/tung prosess (REG, Celsio, Finnfjord) — B/C.",
     "Franzefoss Minerals og Verdalskalk selges som flåte når mulig (samme konsern).",
+    "Hver konto har multisite-plan: hub → navngitte ekspansjonsanlegg → year-2 mål.",
   ],
 };
 
@@ -177,6 +195,16 @@ export const accountPlans: AccountPlan[] = [
     nextStep:
       "Kort LinkedIn/epost til My Moen: tilbud om 90-min linjerunde med fokus på én flaskehalslinje.",
     estimatedCameras: "8–20 ved full fabrikk",
+    multisite: {
+      hubSite: "Disenå (Maarud)",
+      expansionSites: [
+        "Intersnack nordiske søsterfabrikker (via My Moen / nordisk ops)",
+        "Eventuelt andre Intersnack snacks-linjer i regionen",
+      ],
+      playbook:
+        "Lås KPI på én chips-linje → konsernstandard for jam/overspill → pitch nordisk ops med Disenå som referanse.",
+      year2Sites: "2–3 fabrikker i Intersnack-nord",
+    },
   },
   {
     companyId: "sorlandschips",
@@ -210,6 +238,15 @@ export const accountPlans: AccountPlan[] = [
     objections: ["Kapasitet/bemanning til å følge opp pilot", "Budsjett i mindre enhet"],
     nextStep: "Ring/epost Jokumsen — referer til flaskehals-/datafangst-arbeidet deres.",
     estimatedCameras: "4–12",
+    multisite: {
+      hubSite: "Mjåvann (Sørlandschips)",
+      expansionSites: [
+        "Andre Scandza / Jordanes produksjonsenheter med linje/pakking",
+      ],
+      playbook:
+        "Kort beslutningsvei lokalt → bruk Mjåvann som case inn mot Scandza-gruppe for neste snacks-/matfabrikk.",
+      year2Sites: "1–2 søsteranlegg i Scandza",
+    },
   },
   {
     companyId: "plasto",
@@ -243,6 +280,16 @@ export const accountPlans: AccountPlan[] = [
     objections: ["De har allerede mye automasjon — må vise additiv verdi", "IT/OT-sikkerhet"],
     nextStep: "Kontakt Døving + Stenerud med «ubemannet natt»-pitch.",
     estimatedCameras: "6–15",
+    multisite: {
+      hubSite: "Åndalsnes (Plasto)",
+      expansionSites: [
+        "Ytterligere celler/haller på samme campus",
+        "Eventuelle søsterenheter i eierstrukturen",
+      ],
+      playbook:
+        "Pilot på 1–2 ubemannede celler → standard Echo+IRIS-pakke for alle natt-/helg-celler på samme anlegg, deretter eier-flåte.",
+      year2Sites: "Full Åndalsnes + 0–1 søster",
+    },
   },
   {
     companyId: "fibo",
@@ -276,6 +323,16 @@ export const accountPlans: AccountPlan[] = [
     objections: ["MES allerede på plass — unngå dobbeltarbeid", "Støv/false smoke"],
     nextStep: "Møte Gabrielsen: «kamera som OEE-sensor for synlige stopp».",
     estimatedCameras: "6–16",
+    multisite: {
+      hubSite: "Lyngdal (Fibo)",
+      expansionSites: [
+        "Flere linjer / soner i Lyngdal",
+        "Eventuelle Fibo-relaterte produksjonssteder i konsernet",
+      ],
+      playbook:
+        "Koble jam-alarmer til eksisterende MES/OEE → utvid sone for sone i Lyngdal før ekstern multi-site.",
+      year2Sites: "Lyngdal full + vurdering konsern",
+    },
   },
   {
     companyId: "glamox",
@@ -309,6 +366,16 @@ export const accountPlans: AccountPlan[] = [
     objections: ["Konsern-IT", "Eksisterende HSE-systemer"],
     nextStep: "Epost Bjørshol med konkret soneforslag (montasje + lakk).",
     estimatedCameras: "10–25",
+    multisite: {
+      hubSite: "Molde (Glamox Production)",
+      expansionSites: [
+        "Andre Glamox produksjonssteder i konsernet",
+        "Lakk / montasje-soner på nye sites med samme playbook",
+      ],
+      playbook:
+        "Molde-referanse (jam + lakk brann) → Glamox ops/produksjon for speiling til neste fabrikk.",
+      year2Sites: "2 Glamox-produksjonssteder",
+    },
   },
   {
     companyId: "returkraft",
@@ -345,6 +412,15 @@ export const accountPlans: AccountPlan[] = [
     ],
     nextStep: "Kontakt Hodnemyr via tjh@ — tilbud om bunker-kamera assessment.",
     estimatedCameras: "6–20",
+    multisite: {
+      hubSite: "Langemyr, Kristiansand",
+      expansionSites: [
+        "Andre eierkommuners / partner WtE-anlegg via driftssamarbeid",
+      ],
+      playbook:
+        "Bevis brann/røyk i mottak/bunker → del erfaring i Sirk Norge / eierkrets for neste energigjenvinningsanlegg.",
+      year2Sites: "1 hub + 1 partner-site",
+    },
   },
   {
     companyId: "isola",
@@ -378,6 +454,13 @@ export const accountPlans: AccountPlan[] = [
     objections: ["Byggemarkedssyklus / kostnadskontroll", "To ulike prosesstyper"],
     nextStep: "Velg Notodden først (nyere investering) — epost Dale.",
     estimatedCameras: "8–30 totalt begge fabrikker",
+    multisite: {
+      hubSite: "Notodden eller Eidanger (første fabrikk)",
+      expansionSites: ["Eidanger / Notodden (søster)", "Skifer Rogne"],
+      playbook:
+        "Én fabrikk-pilot → Isola-produksjonsstandard → mirror til søsterfabrikk innen 90 dager.",
+      year2Sites: "2–3 Isola-fabrikker",
+    },
   },
   {
     companyId: "hoff",
@@ -415,6 +498,13 @@ export const accountPlans: AccountPlan[] = [
     objections: ["Samvirke-budsjett", "Fire ulike anlegg"],
     nextStep: "Ring Lien — foreslå Gjøvik mottak som første sone.",
     estimatedCameras: "20–50 flåte",
+    multisite: {
+      hubSite: "Gjøvik",
+      expansionSites: ["Brumunddal", "Klepp / Jæren", "Sundnes (Inderøy)"],
+      playbook:
+        "Gjøvik hub med mottak + én linje → HOFF-produksjonsdirektør for flåteavtale på alle fire potetfabrikker.",
+      year2Sites: "3–4 HOFF-fabrikker",
+    },
   },
   {
     companyId: "verdalskalk",
@@ -449,6 +539,13 @@ export const accountPlans: AccountPlan[] = [
     nextStep:
       "Kontakt Nonset + Storli med bånd-/knuse-case; koordiner flåte med Franzefoss-prospekt.",
     estimatedCameras: "10–40 flåte",
+    multisite: {
+      hubSite: "Tromsdalen (brudd/transport)",
+      expansionSites: ["Hylla ovn", "Verdal Havn", "Franzefoss Ballangen / Hole / Eydehavn"],
+      playbook:
+        "Tromsdalen KPI → konsernstandard med Franzefoss Minerals (samme eier) → felles innkjøp Echo/IRIS.",
+      year2Sites: "Verdalskalk full + 1–2 Franzefoss-verk",
+    },
   },
   {
     companyId: "leroy",
@@ -487,6 +584,17 @@ export const accountPlans: AccountPlan[] = [
     objections: ["Konserninnkjøp", "Mattrygghet/hygienekrav", "Mange selskapsenheter"],
     nextStep: "Start Austevoll (lean-kultur) — Bjånesøy.",
     estimatedCameras: "50+ ved bred flåte",
+    multisite: {
+      hubSite: "Austevoll eller Hitra (første fabrikk)",
+      expansionSites: [
+        "Hitra / Austevoll (søster)",
+        "Whitefish-fabrikker i nord",
+        "Flere Lerøy Seafood ASA-anlegg via Lerøy Way",
+      ],
+      playbook:
+        "Land én fabrikk → dokumenter jam/overspill → rull via Lerøy Way / konsern ops til neste slakteri/foredling.",
+      year2Sites: "3–6 Lerøy-anlegg",
+    },
   },
   {
     companyId: "oslo-reg",
@@ -529,6 +637,13 @@ export const accountPlans: AccountPlan[] = [
     ],
     nextStep: "Informasjonsmøte Oudmayer (REG jam/brann) — separat spor Norling (Celsio).",
     estimatedCameras: "10–40 totalt over tid",
+    multisite: {
+      hubSite: "Klemetsrud utsortering (REG)",
+      expansionSites: ["Haraldrud", "Celsio energigjenvinning (relatert)", "Andre Oslo-renovasjonsanlegg"],
+      playbook:
+        "Begrenset REG-pilot → kommunal referanse → utvid til Haraldrud / Celsio med samme brann/jam-pakke.",
+      year2Sites: "2–3 Oslo-anlegg",
+    },
   },
   {
     companyId: "finnfjord",
@@ -566,6 +681,16 @@ export const accountPlans: AccountPlan[] = [
     ],
     nextStep: "Introduksjon til Wintervoll — be om driftskontakt for kamera-pilot.",
     estimatedCameras: "8–25",
+    multisite: {
+      hubSite: "Finnsnes (Finnfjord)",
+      expansionSites: [
+        "Flere soner på samme smelteverk",
+        "Eventuelle partner-/konsernanlegg i tungindustri",
+      ],
+      playbook:
+        "Teknisk proof i én sone → utvid kamera-coverage på verk → bruk som tungindustri-referanse eksternt.",
+      year2Sites: "Full Finnfjord-dekning",
+    },
   },
   {
     companyId: "stena",
@@ -612,6 +737,19 @@ export const accountPlans: AccountPlan[] = [
     nextStep:
       "Kontakt Fossum — konkret Holtskogen-soneforslag (infeed + sortering).",
     estimatedCameras: "25–80 flåte",
+    multisite: {
+      hubSite: "Holtskogen plastsortering",
+      expansionSites: [
+        "Skien shredder",
+        "Battery Center Norway (Oslo)",
+        "Hommelvik",
+        "Frogner / Ausenfjellet",
+        "Andre Stena Metall-filialer (Norge/Sverige)",
+      ],
+      playbook:
+        "Holtskogen referanse (jam + brann) → norsk driftsledelse → site-for-site Echo/IRIS; Battery Center med ekstra brannfokus.",
+      year2Sites: "4–6 Stena-sites Norge",
+    },
   },
   {
     companyId: "franzefoss",
@@ -656,6 +794,13 @@ export const accountPlans: AccountPlan[] = [
     nextStep:
       "Parallelt med Verdalskalk: intro til Eek om felles maskinsyn-standard.",
     estimatedCameras: "15–45 (eks. Verdalskalk)",
+    multisite: {
+      hubSite: "Ballangen eller Hole",
+      expansionSites: ["Hole / Ballangen (søster)", "Eydehavn", "Verdalskalk Tromsdalen / Hylla / Havn"],
+      playbook:
+        "Ett verk → Hanne Markussen Eek / konsern → felles standard med Verdalskalk (samme kalkkonsern).",
+      year2Sites: "3 Franzefoss-verk + Verdalskalk-kobling",
+    },
   },
   {
     companyId: "sirkula",
@@ -700,6 +845,129 @@ export const accountPlans: AccountPlan[] = [
     nextStep:
       "Epost/ring Fjerdingen (stig.fjerdingen@sirkula.no) — Heggvin brann/jam-assessment.",
     estimatedCameras: "6–20",
+    multisite: {
+      hubSite: "Heggvin avfallsanlegg",
+      expansionSites: [
+        "Kretsløpspark / større gjenvinningsstasjoner",
+        "Eventuelt andre IKS-partneranlegg i Innlandet",
+      ],
+      playbook:
+        "Heggvin proof (brann/jam) → Sirkula AD/representantskap → rull til prioriterte stasjoner med samme Echo-pakke.",
+      year2Sites: "Heggvin + 2–4 stasjoner",
+    },
+  },
+  {
+    companyId: "veolia-pet-norge",
+    priority: "A",
+    thesis:
+      "Closa kunde. Fetsund PET-recycling (Veolia PET) er referanseinstallasjon — jam/overspill på vask/flakes-linjer og brann/røyk i mottak/plast. Brukes til å åpne Norrköping og øvrige Veolia PET-sites.",
+    plantReality:
+      "Heiasvingen 61, Fetsund. >20 kt washed flakes/år, ~13 kt food-grade. Torben Beck plant manager/DL. Eies 100 % av Veolia PET Germany. Inntekter og leveranseomfang fylles inn når du gir tall.",
+    useCases: [
+      {
+        id: "jam",
+        fit: "primary",
+        angle:
+          "Vaske-/flakes-/ekstruderlinjer — stopp stopper bottle-to-bottle-flow.",
+      },
+      {
+        id: "overspill",
+        fit: "secondary",
+        angle: "Materiallekkasje i mottak, transport og silo/flakes-håndtering.",
+      },
+      {
+        id: "fire_smoke",
+        fit: "primary",
+        angle: "PET/plastmottak og prosess — brannrisiko i plastgjenvinning.",
+      },
+    ],
+    entryContact: "Torben Beck (plant manager / DL) — allerede kunde",
+    buyingCommittee: [
+      "Plant manager Fetsund",
+      "Veolia PET Germany (Bockmühl m.fl.)",
+      "Konsern ved multi-site",
+    ],
+    offer:
+      "Live kunde Fetsund — dokumenter scope/KPI; bruk som referanse til Norrköping.",
+    pilotScope:
+      "Allerede closa — ingen ny gratis-pilot. Oppfølging/utvidelse på Fetsund etter behov.",
+    successMetric:
+      "Stabil drift på Fetsund + skriftlig/intern referanse som åpner Norrköping.",
+    objections: [
+      "Konsernstandard vs. lokal Fetsund-løsning",
+      "Inntekts-/scope-tall mangler i porteføljen inntil du leverer dem",
+    ],
+    nextStep:
+      "Motta inntekter + hva som er levert på Fetsund → oppdater commercial. Parallelt: intro Norrköping via Beck/Bockmühl.",
+    estimatedCameras: "8–20 (placeholder til tall kommer)",
+    multisite: {
+      hubSite: "Fetsund (Veolia PET Norge) — LIVE KUNDE",
+      expansionSites: [
+        "Norrköping — Veolia PET Svenska (NESTE)",
+        "Frauenfeld — RecyPET AG (Sveits)",
+        "Øvrige Veolia PET Germany-sites i Europa",
+      ],
+      playbook:
+        "Fetsund som proof → Veolia PET Germany / site lead Norrköping → speil Echo+IRIS-pakke (jam + brann) til Sverige, deretter CH.",
+      year2Sites: "Fetsund + Norrköping (+ vurdering Frauenfeld)",
+    },
+  },
+  {
+    companyId: "veolia-pet-svenska",
+    priority: "A",
+    thesis:
+      "Neste Veolia PET-site etter closa Fetsund. Norrköping food-grade rPET (~28–30 kt) med Returpack-sortering vegg-i-vegg — samme jam/brann-case som Norge, med konsern-referanse.",
+    plantReality:
+      "Hanholmsvägen 67, Norrköping. Drift siden 2006, modernisert for mer food-grade. Søster til Fetsund under Veolia PET Germany. Plant manager å bekrefte; Ostendarp ledet moderniseringsprosjekt.",
+    useCases: [
+      {
+        id: "jam",
+        fit: "primary",
+        angle:
+          "Samme bottle-to-bottle-linjer som Fetsund — stopp synlig på transport/vask/ekstruder.",
+      },
+      {
+        id: "fire_smoke",
+        fit: "primary",
+        angle: "Plastmottak og prosess — overfør Fetsund brann/røyk-oppsett.",
+      },
+      {
+        id: "overspill",
+        fit: "secondary",
+        angle: "Flakes/granulat-håndtering og overføringspunkter.",
+      },
+    ],
+    entryContact:
+      "Via Torben Beck / Stephan Bockmühl → site lead Norrköping (+ Ostendarp teknisk)",
+    buyingCommittee: [
+      "Plant manager Norrköping",
+      "Veolia PET Germany",
+      "Lokal HMS / vedlikehold",
+    ],
+    offer:
+      "Gratis 14-dagers Norrköping-pilot med Fetsund som referanse (jam + brann/røyk).",
+    pilotScope:
+      "14 dager gratis på kundens kameraer — Echo (+ Orin hvis >2 strømmer); speil Fetsund-soner.",
+    successMetric:
+      "Teknisk mirror av Fetsund-KPI innen 14 dager + beslutning om betalt site-avtale.",
+    objections: [
+      "Svensk site / annet språk og innkjøp",
+      "Plant manager ikke bekreftet ennå",
+      "Konsern vil kanskje standardisere senere",
+    ],
+    nextStep:
+      "Be Beck/Bockmühl om intro til Norrköping plant lead — book survey med Fetsund-clips som bevis.",
+    estimatedCameras: "10–24",
+    multisite: {
+      hubSite: "Norrköping (etter Fetsund-referanse)",
+      expansionSites: [
+        "Frauenfeld (RecyPET AG)",
+        "Andre Veolia PET Europe-anlegg",
+      ],
+      playbook:
+        "Norrköping = site #2 i Veolia PET-flåten → Germany HQ for Europe-standard (IRIS+Echo).",
+      year2Sites: "Norge + Sverige (+ 1 EU-site)",
+    },
   },
 ];
 

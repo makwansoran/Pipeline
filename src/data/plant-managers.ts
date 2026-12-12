@@ -11,6 +11,8 @@ export type PlantContact = {
   sources: { label: string; url: string }[];
 };
 
+export type Relationship = "prospect" | "customer";
+
 export type CompanyRecord = {
   id: string;
   brand: string;
@@ -19,6 +21,8 @@ export type CompanyRecord = {
   form: "AS" | "ASA" | "SA" | "IKS" | "municipal" | "group";
   sector: string;
   sites: string[];
+  /** Default prospect. Customer = closed / live install. */
+  relationship?: Relationship;
   relatedEntities?: { name: string; orgNr: string; role: string }[];
   plantManagers: PlantContact[];
 };
@@ -844,6 +848,132 @@ export const companies: CompanyRecord[] = [
           {
             label: "Stena – Hommelvik",
             url: "https://www.stenarecycling.com/no/kontakt-oss/finn-en-filial/filialer/hommelvik-havneveien/",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "veolia-pet-norge",
+    brand: "Veolia PET Norge",
+    legalName: "VEOLIA PET NORGE AS",
+    orgNr: "924 421 916",
+    form: "AS",
+    sector: "PET-gjenvinning / bottle-to-bottle",
+    relationship: "customer",
+    sites: ["Fetsund (Heia) — PET-vask/flakes/granulat"],
+    relatedEntities: [
+      {
+        name: "VEOLIA PET GERMANY GMBH",
+        orgNr: "—",
+        role: "100 % eier / Veolia PET-konsern",
+      },
+      {
+        name: "VEOLIA PET SVENSKA AB",
+        orgNr: "—",
+        role: "Søsteranlegg Norrköping (neste site)",
+      },
+      {
+        name: "RecyPET AG (Frauenfeld, CH)",
+        orgNr: "—",
+        role: "Søsteranlegg i Veolia PET Europe",
+      },
+    ],
+    plantManagers: [
+      {
+        name: "Torben Beck",
+        title: "Plant Manager / Daglig leder",
+        site: "Fetsund",
+        phone: "+47 994 91 113",
+        confidence: "high",
+        notes:
+          "Kunde — deal closa. Inntekter og leveranseomfang fylles inn når du gir tall. DL og plant manager.",
+        sources: [
+          {
+            label: "Proff – Veolia PET Norge",
+            url: "https://www.proff.no/selskap/veolia-pet-norge-as/fetsund/plast/IFADKIK07RP",
+          },
+          {
+            label: "LinkedIn – Torben Beck",
+            url: "https://linkedin.com/in/torben-beck-943a204",
+          },
+          {
+            label: "Veolia PET Norge",
+            url: "https://www.veolia.de/veolia-pet-norge-eng",
+          },
+        ],
+      },
+      {
+        name: "Stephan Christian Bockmühl",
+        title: "Styrets leder",
+        site: "Veolia PET Germany / konsern",
+        confidence: "high",
+        notes: "Konsern — relevant for multi-site til Sverige/Sveits.",
+        sources: [
+          {
+            label: "Proff – roller",
+            url: "https://www.proff.no/selskap/veolia-pet-norge-as/fetsund/plast/IFADKIK07RP",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "veolia-pet-svenska",
+    brand: "Veolia PET Svenska",
+    legalName: "VEOLIA PET SVENSKA AB",
+    orgNr: "— (SE)",
+    form: "AS",
+    sector: "PET-gjenvinning / bottle-to-bottle",
+    relationship: "prospect",
+    sites: ["Norrköping — Hanholmsvägen 67 (food-grade rPET)"],
+    relatedEntities: [
+      {
+        name: "VEOLIA PET NORGE AS",
+        orgNr: "924 421 916",
+        role: "Søster — closa kunde / referanse Fetsund",
+      },
+      {
+        name: "VEOLIA PET GERMANY GMBH",
+        orgNr: "—",
+        role: "Eier / Veolia PET-konsern",
+      },
+      {
+        name: "AB Svenska Returpack",
+        orgNr: "—",
+        role: "Feedstock-partner (PET-sortering i nærheten)",
+      },
+    ],
+    plantManagers: [
+      {
+        name: "Plant / site lead Norrköping",
+        title: "Plant Manager (å bekrefte)",
+        site: "Norrköping",
+        confidence: "unknown",
+        notes:
+          "Neste Veolia PET-site etter Fetsund. Bruk Torben Beck / Bockmühl som intro. Kapasitet ~28–30 kt/år food-grade rPET.",
+        sources: [
+          {
+            label: "Veolia PET Svenska",
+            url: "https://www.plastiloop.veolia.com/veolia-pet-svenska-sweden",
+          },
+          {
+            label: "Veolia PET locations",
+            url: "https://www.veolia.de/veolia-pet-germany-gmbh-locations",
+          },
+        ],
+      },
+      {
+        name: "Jan Ostendarp",
+        title: "Prosjektleder modernisering (Veolia PET Germany)",
+        site: "Norrköping / Frauenfeld-prosjekter",
+        confidence: "medium",
+        notes:
+          "Styrte modernisering Norrköping/Frauenfeld (food-grade kapasitet). Mulig teknisk inngang.",
+        sources: [
+          {
+            label: "Veolia PET Europe modernisering",
+            url: "https://www.veolia.de/solutions/PET-Recycling-in-Europa",
           },
         ],
       },

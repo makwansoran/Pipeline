@@ -128,9 +128,10 @@ export function PlantDirectory() {
           Kundeportefølje
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-stone-700">
-          Full plan per prospekt: kontakter, jam / overspill / brann-røyk, Echo
-          + IRIS (software) på kundens kameraer. Oppdatert{" "}
-          {formatResearchDate()} (Europe/Oslo).
+          Full plan per prospekt: kontakter, jam / overspill / brann-røyk,
+          multisite-skala, Echo + IRIS på kundens kameraer. Veolia PET Norge er
+          closa kunde — neste Norrköping. Oppdatert {formatResearchDate()}{" "}
+          (Europe/Oslo).
         </p>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -231,10 +232,14 @@ export function PlantDirectory() {
                               "rounded px-1.5 py-0.5 font-mono text-[10px]",
                               active
                                 ? "bg-teal-800 text-teal-50"
-                                : "bg-stone-200 text-stone-700"
+                                : company.relationship === "customer"
+                                  ? "bg-emerald-200 text-emerald-950"
+                                  : "bg-stone-200 text-stone-700"
                             )}
                           >
-                            {plan.priority}
+                            {company.relationship === "customer"
+                              ? "Kunde"
+                              : plan.priority}
                           </span>
                         </span>
                         {rev && (
@@ -244,7 +249,9 @@ export function PlantDirectory() {
                               active ? "text-teal-100/90" : "text-stone-500"
                             )}
                           >
-                            {formatNokMillions(rev.base.revenueYear1)} · år 1
+                            {company.relationship === "customer"
+                              ? "Live · tall snart"
+                              : `${formatNokMillions(rev.base.revenueYear1)} · år 1`}
                           </span>
                         )}
                       </button>
@@ -376,15 +383,25 @@ function ProspectProfile({ companyId }: { companyId: string }) {
             </p>
             <p className="text-sm text-stone-600">{company.sector}</p>
           </div>
-          <Badge
-            variant="outline"
-            className={cn(
-              "rounded-md border font-normal",
-              priorityStyles[plan.priority]
+          <div className="flex flex-wrap gap-2">
+            {company.relationship === "customer" && (
+              <Badge
+                variant="outline"
+                className="rounded-md border border-emerald-800/30 bg-emerald-800/15 font-normal text-emerald-950"
+              >
+                Kunde — closa
+              </Badge>
             )}
-          >
-            {priorityLabel[plan.priority]}
-          </Badge>
+            <Badge
+              variant="outline"
+              className={cn(
+                "rounded-md border font-normal",
+                priorityStyles[plan.priority]
+              )}
+            >
+              {priorityLabel[plan.priority]}
+            </Badge>
+          </div>
         </div>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-stone-800">
           {plan.thesis}
@@ -533,6 +550,45 @@ function ProspectProfile({ companyId }: { companyId: string }) {
               Neste steg
             </p>
             <p className="mt-1 text-sm text-teal-950">{plan.nextStep}</p>
+          </div>
+        </Section>
+
+        <Section title="Multisite — skala til flere anlegg">
+          <dl className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <dt className="text-xs font-medium tracking-wide text-stone-500 uppercase">
+                Hub / første site
+              </dt>
+              <dd className="mt-1 text-sm text-stone-800">
+                {plan.multisite.hubSite}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-medium tracking-wide text-stone-500 uppercase">
+                Year-2 mål
+              </dt>
+              <dd className="mt-1 text-sm text-stone-800">
+                {plan.multisite.year2Sites}
+              </dd>
+            </div>
+          </dl>
+          <div className="mt-4">
+            <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
+              Ekspansjonsanlegg
+            </p>
+            <ul className="mt-1.5 space-y-1 text-sm text-stone-700">
+              {plan.multisite.expansionSites.map((site) => (
+                <li key={site}>• {site}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-4 rounded-md border border-stone-200 bg-stone-50/80 p-4">
+            <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
+              Playbook
+            </p>
+            <p className="mt-1 text-sm text-stone-800">
+              {plan.multisite.playbook}
+            </p>
           </div>
         </Section>
 

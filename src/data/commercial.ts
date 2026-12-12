@@ -316,6 +316,28 @@ export const accountCommercials: AccountCommercial[] = [
     jetsonCountBase: 1,
     notes: "Echo + Thor T4000. Kunde-kameraer.",
   },
+  {
+    companyId: "veolia-pet-norge",
+    camerasLow: 6,
+    camerasBase: 12,
+    camerasHigh: 20,
+    echoCountBase: 1,
+    jetsonSku: "agx_orin",
+    jetsonCountBase: 1,
+    notes:
+      "CLOSA KUNDE (Fetsund). Placeholder-kameraer/HW til du gir faktiske inntekter og scope — tallene her er ikke endelige.",
+  },
+  {
+    companyId: "veolia-pet-svenska",
+    camerasLow: 8,
+    camerasBase: 14,
+    camerasHigh: 24,
+    echoCountBase: 1,
+    jetsonSku: "agx_orin",
+    jetsonCountBase: 1,
+    notes:
+      "Neste site etter Fetsund. Echo + AGX Orin. Speil Norge-oppsett; kunde-kameraer.",
+  },
 ];
 
 export type DealScenario = {
@@ -474,7 +496,9 @@ function buildAccountRevenue(ac: AccountCommercial): AccountRevenue {
   const low = buildScenario(ac, "low");
   const base = buildScenario(ac, "base");
   const high = buildScenario(ac, "high");
-  const winProb = rates.winProb[plan.priority];
+  // Closed customers count at 100 %; pipeline uses priority win-rates.
+  const winProb =
+    company.relationship === "customer" ? 1 : rates.winProb[plan.priority];
   return {
     companyId: ac.companyId,
     brand: company.brand,
