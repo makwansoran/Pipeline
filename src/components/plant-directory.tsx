@@ -19,6 +19,15 @@ import {
   type Priority,
   type UseCase,
 } from "@/data/business-plan";
+import {
+  edgeCatalog,
+  edgeLabel,
+  formatNok,
+  formatNokMillions,
+  portfolio,
+  rates,
+  USD_NOK,
+} from "@/data/commercial";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,7 +40,7 @@ import {
 } from "@/components/ui/select";
 import { cn } from "cn";
 
-type Tab = "plan" | "accounts" | "contacts";
+type Tab = "plan" | "accounts" | "revenue" | "contacts";
 
 const confidenceStyles: Record<Confidence, string> = {
   high: "bg-emerald-700/15 text-emerald-900 border-emerald-700/25",
@@ -150,6 +159,7 @@ export function PlantDirectory() {
             [
               ["plan", "GTM"],
               ["accounts", "Kontoplaner"],
+              ["revenue", "Omsetning"],
               ["contacts", "Kontakter"],
             ] as const
           ).map(([id, label]) => (
@@ -171,7 +181,7 @@ export function PlantDirectory() {
           ))}
         </div>
 
-        {tab !== "plan" && (
+        {tab !== "plan" && tab !== "revenue" && (
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
             <label className="flex flex-1 flex-col gap-1.5 text-sm text-stone-700">
               Søk
@@ -227,6 +237,7 @@ export function PlantDirectory() {
       {tab === "accounts" && (
         <AccountsSection accounts={orderedAccounts} empty={orderedAccounts.length === 0} />
       )}
+      {tab === "revenue" && <RevenueSection />}
       {tab === "contacts" && (
         <ContactsSection
           companies={filteredCompanies}
@@ -234,6 +245,247 @@ export function PlantDirectory() {
           totalContacts={totalContacts}
         />
       )}
+    </div>
+  );
+}
+
+function RevenueSection() {
+  const t = portfolio.totals;
+  const ordered = gtm.pipelineOrder
+    .map((id) => portfolio.accounts.find((a) => a.companyId === id))
+    .filter(Boolean);
+
+  return (
+    <div className="flex flex-col gap-8">
+      <section className="space-y-3 rounded-lg border border-stone-300/90 bg-white/75 p-5 sm:p-6">
+        <h2 className="font-heading text-2xl text-stone-950">
+          Portefølje — potensielt salg
+        </h2>
+        <p className="max-w-3xl text-sm leading-relaxed text-stone-700">
+          Base-case hvis alle 12 kontoer lukkes: ca.{" "}
+          <strong className="font-medium text-stone-950">
+            {formatNokMillions(t.ifAllCloseYear1)}
+          </strong>{" "}
+          år 1 (HW + install + pilot + 1 år SW), og ca.{" "}
+          <strong className="font-medium text-stone-950">
+            {formatNokMillions(t.ifAllCloseYear3)}
+          </strong>{" "}
+          kumulert over 3 år. Forventet verdi med win-rate (A 40 % / B 25 % / C
+          15 %): ca.{" "}
+          <strong className="font-medium text-stone-950">
+            {formatNokMillions(t.expectedYear1)}
+          </strong>{" "}
+          år 1. Tall ex MVA. Du må kjøpe Jetson-hardware inn — se COGS under.
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Stat
+            label="År 1 hvis alle lukkes"
+            value={formatNokMillions(t.ifAllCloseYear1)}
+          />
+          <Stat
+            label="Forventet år 1 (EV)"
+            value={formatNokMillions(t.expectedYear1)}
+          />
+          <Stat
+            label="3 år kumulert (alle)"
+            value={formatNokMillions(t.ifAllCloseYear3)}
+          />
+          <Stat
+            label="Upside år 1 (high)"
+            value={formatNokMillions(t.upsideYear1)}
+          />
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <Stat
+            label="HW-innkjøp år 1 (alle)"
+            value={formatNokMillions(t.hardwareBuyYear1IfAll)}
+            hint="Jetson + kamera-COGS du må legge ut"
+          />
+          <Stat
+            label="Forventet HW-innkjøp"
+            value={formatNokMillions(t.expectedHardwareBuy)}
+            hint="EV × win-rate"
+          />
+          <Stat
+            label="Bruttomargin år 1 (alle)"
+            value={`${Math.round(t.ifAllCloseGrossMargin * 100)} %`}
+            hint={`COGS ${formatNokMillions(t.ifAllCloseCogsYear1)}`}
+          />
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-heading text-2xl text-stone-950">
+          Jetson — innkjøp (COGS)
+        </h2>
+        <p className="text-sm text-stone-600">
+          NVIDIA-liste (USD) × {USD_NOK} NOK/USD + carrier/PSU/industri-kasse.
+          Enkeltstykk, ikke 1KU-volum. Påslag til kunde ~35 %.
+        </p>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {edgeCatalog.map((e) => (
+            <li
+              key={e.sku}
+              className="rounded-lg border border-stone-300/90 bg-white/70 p-4"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="font-medium text-stone-950">{e.label}</p>
+                <p className="font-mono text-xs text-stone-500">
+                  ${e.nvidiaListUsd.toLocaleString("en-US")} liste
+                </p>
+              </div>
+              <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
+                <div>
+                  <dt className="text-xs text-stone-500">Din COGS</dt>
+                  <dd className="font-medium text-stone-900">
+                    {formatNok(e.cogsNok)}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-stone-500">Salg til kunde</dt>
+                  <dd className="font-medium text-stone-900">
+                    {formatNok(e.sellNok)}
+                  </dd>
+                </div>
+              </dl>
+              <p className="mt-2 text-xs text-stone-600">{e.when}</p>
+              <p className="mt-1 text-xs text-stone-500">{e.camerasPerUnit}</p>
+              <p className="mt-2 text-xs leading-relaxed text-stone-500">
+                {e.nvidiaNote}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-heading text-2xl text-stone-950">
+          Enhetsøkonomi (base)
+        </h2>
+        <ul className="grid gap-2 text-sm text-stone-700 sm:grid-cols-2">
+          <li>SW-lisens: {formatNok(rates.softwarePerCameraYearNok)} / kamera / år</li>
+          <li>Kamera salg: {formatNok(rates.cameraSellNok)} (COGS {formatNok(rates.cameraCogsNok)})</li>
+          <li>Kamera-attach: {Math.round(rates.cameraAttachRate * 100)} % (resten kunde-eid)</li>
+          <li>Install (snitt): {formatNok(rates.installPerCameraNok)} / kamera × 0,7</li>
+          <li>Pilot services: {formatNok(rates.pilotServicesNok)}</li>
+          <li>Win-rate: A {Math.round(rates.winProb.A * 100)} % · B {Math.round(rates.winProb.B * 100)} % · C {Math.round(rates.winProb.C * 100)} %</li>
+        </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-heading text-2xl text-stone-950">Per konto</h2>
+        <ul className="flex flex-col gap-4">
+          {ordered.map((row) => {
+            if (!row) return null;
+            const b = row.base.breakdown;
+            return (
+              <li
+                key={row.companyId}
+                className="rounded-lg border border-stone-300/90 bg-white/75 p-4 sm:p-5"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h3 className="font-heading text-xl text-stone-950">
+                      {row.brand}
+                    </h3>
+                    <p className="mt-1 text-sm text-stone-600">
+                      {row.base.cameras} kameraer ·{" "}
+                      {row.base.edgeUnits
+                        .map((u) => `${u.count}× ${edgeLabel(u.sku)}`)
+                        .join(" + ")}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <Badge
+                      variant="outline"
+                      className={cn(
+                        "rounded-md border font-normal",
+                        priorityStyles[row.priority]
+                      )}
+                    >
+                      {row.priority} · {Math.round(row.winProb * 100)} % win
+                    </Badge>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                  <Stat
+                    label="År 1 base"
+                    value={formatNok(row.base.revenueYear1)}
+                  />
+                  <Stat
+                    label="Low – high år 1"
+                    value={`${formatNokMillions(row.low.revenueYear1)} – ${formatNokMillions(row.high.revenueYear1)}`}
+                  />
+                  <Stat
+                    label="Forventet (EV)"
+                    value={formatNok(row.expectedYear1)}
+                  />
+                </div>
+
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-md bg-stone-50 p-3 text-sm">
+                    <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
+                      Inntektsfordeling år 1
+                    </p>
+                    <ul className="mt-2 space-y-1 text-stone-700">
+                      <li>Edge HW: {formatNok(b.edgeSell)}</li>
+                      <li>Kameraer: {formatNok(b.cameraSell)}</li>
+                      <li>Install: {formatNok(b.install)}</li>
+                      <li>Pilot: {formatNok(b.pilot)}</li>
+                      <li>SW år 1: {formatNok(b.software)}</li>
+                    </ul>
+                  </div>
+                  <div className="rounded-md bg-rose-50/60 p-3 text-sm">
+                    <p className="text-xs font-medium tracking-wide text-rose-900/70 uppercase">
+                      Ditt innkjøp (COGS) år 1
+                    </p>
+                    <ul className="mt-2 space-y-1 text-stone-700">
+                      <li>Jetson edge: {formatNok(b.edgeCogs)}</li>
+                      <li>Kameraer: {formatNok(b.cameraCogs)}</li>
+                      <li>Leveranse/services: {formatNok(b.servicesCogs)}</li>
+                      <li className="font-medium text-stone-900">
+                        Sum COGS: {formatNok(row.base.cogsYear1)}
+                      </li>
+                      <li>
+                        GM: {Math.round(row.base.grossMarginYear1 * 100)} % · 3
+                        år kum: {formatNok(row.base.revenueYear3Cumulative)}
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <p className="mt-3 text-xs text-stone-500">
+                  {row.commercial.notes}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <p className="text-xs leading-relaxed text-stone-500">
+        Estimater for planlegging — ikke tilbud. NVIDIA-priser endret seg
+        kraftig juli 2026; innhent distributor-offer før binding. MVA, frakt,
+        toll og montasje på anlegg kommer i tillegg der relevant.
+      </p>
+    </div>
+  );
+}
+
+function Stat({
+  label,
+  value,
+  hint,
+}: {
+  label: string;
+  value: string;
+  hint?: string;
+}) {
+  return (
+    <div className="rounded-md border border-stone-200 bg-stone-50/80 p-3">
+      <p className="text-xs text-stone-500">{label}</p>
+      <p className="mt-1 font-medium text-stone-950">{value}</p>
+      {hint && <p className="mt-0.5 text-xs text-stone-500">{hint}</p>}
     </div>
   );
 }

@@ -6,7 +6,8 @@ Salgsverktøy for **maskinsyn** (jam / stopp, overspill, brann & røyk) mot nors
 
 1. **GTM** — tilbud, ICP, pakker, salgsmotion, pipeline-rekkefølge  
 2. **Kontoplaner** — thesis, use-case fit, buying committee, pilot, neste steg per kunde  
-3. **Kontakter** — fabrikksjef / driftssjef med konfidens og kilder  
+3. **Omsetning** — potensielt salg, Jetson COGS (Nano / AGX Orin / Thor), EV per konto  
+4. **Kontakter** — fabrikksjef / driftssjef med konfidens og kilder  
 
 ### Kunder
 

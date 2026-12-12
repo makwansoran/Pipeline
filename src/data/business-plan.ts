@@ -117,7 +117,8 @@ export const gtm: GtmPlan = {
   assumptions: [
     "Salg går via drift (fabrikk-/driftssjef), ikke IT først — IT kobles inn for nettverk/kamera.",
     "Pilot kan kjøre på eksisterende IP-kamera der bildekvalitet holder; ellers anbefales 1–2 dedikerte kameraer.",
-    "Pris nevnes ikke her — tilpasses pilotomfang; fokus er ROI-hypotese per anlegg.",
+    "Du må kjøpe inn NVIDIA Jetson (Nano / Orin Nano, AGX Orin, Thor) — COGS er modellert i Omsetning-fanen.",
+    "Listepriser ex MVA; FX 10,5 NOK/USD; HW-påslag ~35 %; 60 % kamera-attach; SW 22 kNOK/kamera/år.",
     "Kommunale og tung prosess (REG, Celsio, Finnfjord) har lengre anskaffelse — planlegg som B/C.",
   ],
 };
