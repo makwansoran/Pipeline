@@ -1,0 +1,579 @@
+import { companies, type CompanyRecord } from "./plant-managers";
+
+export type UseCase = "jam" | "overspill" | "fire_smoke";
+
+export type Priority = "A" | "B" | "C";
+
+export type AccountPlan = {
+  companyId: string;
+  priority: Priority;
+  thesis: string;
+  plantReality: string;
+  useCases: {
+    id: UseCase;
+    fit: "primary" | "secondary" | "low";
+    angle: string;
+  }[];
+  entryContact: string;
+  buyingCommittee: string[];
+  offer: string;
+  pilotScope: string;
+  successMetric: string;
+  objections: string[];
+  nextStep: string;
+  estimatedCameras: string;
+};
+
+export type GtmPlan = {
+  product: string;
+  offerSummary: string;
+  icp: string[];
+  valueProps: { title: string; body: string }[];
+  packaging: { name: string; includes: string; when: string }[];
+  salesMotion: string[];
+  pipelineOrder: string[];
+  assumptions: string[];
+};
+
+export const useCaseLabel: Record<UseCase, string> = {
+  jam: "Jam / stopp",
+  overspill: "Overspill",
+  fire_smoke: "Brann / røyk",
+};
+
+export const priorityLabel: Record<Priority, string> = {
+  A: "Prioritet A — pilot nå",
+  B: "Prioritet B — neste bølge",
+  C: "Prioritet C — senere / kompleks",
+};
+
+export const gtm: GtmPlan = {
+  product: "Spectr IRIS maskinsyn",
+  offerSummary:
+    "Lokal maskinsyn på eksisterende eller nye kameraer: jam/stopp i produksjon, overspill, og brann/røyk — med stabile hendelser til drift, ikke rå bilde-spam.",
+  icp: [
+    "Norsk prosess-/produksjonsanlegg med kamera eller vilje til å sette opp kamera",
+    "Synlige linjer, transportører, mottak, pakking eller energi-/avfallsprosess",
+    "Beslutningstaker nær drift: fabrikksjef, driftssjef, produksjonssjef",
+    "Smerte rundt uoppdagede stopp, søl, brannrisiko eller bemannet overvåkning",
+  ],
+  valueProps: [
+    {
+      title: "Jam / produksjonsstopp",
+      body: "Oppdager opphopning, blokkering og stille stopp på transportører og linjer før operatør ser det — kortere MTTR og færre nattskift-tap.",
+    },
+    {
+      title: "Overspill",
+      body: "Varsler ved søl, overløp og materiallekkasje i mottak, silo, pakking og overføringspunkter — mindre svinn, renhold og HMS-risiko.",
+    },
+    {
+      title: "Brann / røyk",
+      body: "Lokal deteksjon med temporal bekreftelse (dwell) for færre falske alarmer fra damp, støv og sveising — tidlig varsel der røykopptak og folk er tynne.",
+    },
+  ],
+  packaging: [
+    {
+      name: "Site survey (1–2 dager)",
+      includes: "Kamerarunde, ROI-skisser, hard negatives, prioritert use-case",
+      when: "Første møte etter fabrikksjef-interesse",
+    },
+    {
+      name: "Pilot (4–8 kameraer)",
+      includes: "1 primær use-case + valgfri sekundær, edge-boks, alarm til drift",
+      when: "Etter survey — betalbar eller kreditert mot årskontrakt",
+    },
+    {
+      name: "Plant roll-out",
+      includes: "Flere soner, jam + overspill + brann/røyk, modellkalibrering",
+      when: "Pilot KPI grønn",
+    },
+    {
+      name: "Fleet / multi-site",
+      includes: "Samme skill-pakke på flere fabrikker hos samme konsern",
+      when: "Hoff, Isola, Lerøy, Franzefoss/Verdalskalk",
+    },
+  ],
+  salesMotion: [
+    "1. Åpne med fabrikksjef / driftssjef — én konkret smerte (stopp, søl eller brann).",
+    "2. 20-min site walk eller video-gjennomgang av 2–3 kamerasoner.",
+    "3. Skriftlig survey-forslag med ROI-hypotese (timer stopp / tonn svinn / FA-budsjett).",
+    "4. Pilotkontrakt med akseptkriterier (tid-til-alarm, falske alarmer/uke, oppetid).",
+    "5. Referanse + ekspansjon til søsteranlegg i samme konsern.",
+  ],
+  pipelineOrder: [
+    "maarud",
+    "sorlandschips",
+    "plasto",
+    "fibo",
+    "glamox",
+    "returkraft",
+    "isola",
+    "hoff",
+    "verdalskalk",
+    "leroy",
+    "oslo-reg",
+    "finnfjord",
+  ],
+  assumptions: [
+    "Salg går via drift (fabrikk-/driftssjef), ikke IT først — IT kobles inn for nettverk/kamera.",
+    "Pilot kan kjøre på eksisterende IP-kamera der bildekvalitet holder; ellers anbefales 1–2 dedikerte kameraer.",
+    "Pris nevnes ikke her — tilpasses pilotomfang; fokus er ROI-hypotese per anlegg.",
+    "Kommunale og tung prosess (REG, Celsio, Finnfjord) har lengre anskaffelse — planlegg som B/C.",
+  ],
+};
+
+export const accountPlans: AccountPlan[] = [
+  {
+    companyId: "maarud",
+    priority: "A",
+    thesis:
+      "Høyvolum snacks-linje med kjent moderniseringstrykk — sterkt case for jam + overspill på potet/chips-linjer, brann/røyk som sikkerhetslag i steking/olje.",
+    plantReality:
+      "Én hovedfabrikk Disenå (~200+ ansatte), døgnproduksjon, Intersnack-eierskap. My Moen er fabrikksjef og del av nordisk ledelse.",
+    useCases: [
+      {
+        id: "jam",
+        fit: "primary",
+        angle:
+          "Stopp på frye/krydder/pakkelinjer = direkte volumtap. Maskinsyn ser opphopning før skiftleder.",
+      },
+      {
+        id: "overspill",
+        fit: "primary",
+        angle:
+          "Potetmottak, olje/fett og krydderdosering — søl gir matsvinn, hygiene og vasketid.",
+      },
+      {
+        id: "fire_smoke",
+        fit: "secondary",
+        angle:
+          "Varm steking og olje — tidlig røykvarsel der damp/oljedisig ellers forvirrer vanlige sensorer.",
+      },
+    ],
+    entryContact: "My Moen (fabrikksjef)",
+    buyingCommittee: [
+      "Fabrikksjef",
+      "Teknisk sjef / vedlikehold",
+      "HMS",
+      "Nordisk ops (Intersnack) ved større roll-out",
+    ],
+    offer: "Pilot på 1 chips-linje: jam + overspill; valgfri røyksone ved fryer.",
+    pilotScope: "4–6 kameraer (mottak → steking → pakking), 6–8 ukers KPI-pilot.",
+    successMetric:
+      "≥30 % raskere oppdagelse av stopp vs. manuell; ≤X falske overspill-alarmer/uke; røyk-FA innen avtalt budsjett.",
+    objections: [
+      "Matproduksjon = hygiene/sonerestriksjoner for installasjon",
+      "Eksisterende SCADA/IWS — må integrere, ikke konkurrere",
+    ],
+    nextStep:
+      "Kort LinkedIn/epost til My Moen: tilbud om 90-min linjerunde med fokus på én flaskehalslinje.",
+    estimatedCameras: "8–20 ved full fabrikk",
+  },
+  {
+    companyId: "sorlandschips",
+    priority: "A",
+    thesis:
+      "Mindre, raskere beslutning enn Maarud — samme snacks-use-cases. Jokumsen har teknisk bakgrunn (tidligere teknisk/vedlikeholdssjef).",
+    plantReality:
+      "~40 ansatte, høy kapasitetsutnyttelse, Scandza/Jordanes. Aktivt flaskehals- og datafangstfokus.",
+    useCases: [
+      {
+        id: "jam",
+        fit: "primary",
+        angle: "Kontinuerlig drift man–lør — stopp koster umiddelbart volum.",
+      },
+      {
+        id: "overspill",
+        fit: "primary",
+        angle: "Nytt potetmottak + krydderbytte — søl og manuell dosering er kjente friksjonspunkter.",
+      },
+      {
+        id: "fire_smoke",
+        fit: "secondary",
+        angle: "Steking/olje — samme logikk som Maarud, mindre anlegg.",
+      },
+    ],
+    entryContact: "Eivind Jokumsen (fabrikksjef)",
+    buyingCommittee: ["Fabrikksjef", "Produksjonssjef", "Daglig leder (Scandza)"],
+    offer: "Kompakt pilot: jam på pakkelinje + overspill potetmottak.",
+    pilotScope: "3–5 kameraer, 4–6 uker.",
+    successMetric: "Dokumenterte unngåtte stoppminutter; mindre vask etter søl-hendelser.",
+    objections: ["Kapasitet/bemanning til å følge opp pilot", "Budsjett i mindre enhet"],
+    nextStep: "Ring/epost Jokumsen — referer til flaskehals-/datafangst-arbeidet deres.",
+    estimatedCameras: "4–12",
+  },
+  {
+    companyId: "plasto",
+    priority: "A",
+    thesis:
+      "Høyt automatisert sprøytestøping med ubemannede perioder — jam og overspill (material/avgating) treffer direkte; brann/røyk viktig når folk ikke er på gulvet.",
+    plantReality:
+      "Åndalsnes, robot-tett, 24/7 uten bemanning i deler av produksjonen. Tech-forward familiebedrift.",
+    useCases: [
+      {
+        id: "jam",
+        fit: "primary",
+        angle: "Robotcelle/transportør-stopp uten folk på huset = lang downtime før noen ser det.",
+      },
+      {
+        id: "overspill",
+        fit: "secondary",
+        angle: "Granulat/silo og pakking — søl og feilfylling.",
+      },
+      {
+        id: "fire_smoke",
+        fit: "primary",
+        angle: "Ubemannet natt/helg — visuelt brann/røyk-lag der menneskelig tilsyn mangler.",
+      },
+    ],
+    entryContact: "Per Johnny Døving (produksjonsleder) + Knut Johan Stenerud (teknologi)",
+    buyingCommittee: ["Produksjonsleder", "Teknologisjef", "Adm.dir."],
+    offer: "Pilot på 1–2 ubemannede celler: jam + brann/røyk.",
+    pilotScope: "3–6 kameraer, Edge på lokal nett.",
+    successMetric: "Alarm ved stopp <2 min uten operatør; null savnet røyktest i avtalt sone.",
+    objections: ["De har allerede mye automasjon — må vise additiv verdi", "IT/OT-sikkerhet"],
+    nextStep: "Kontakt Døving + Stenerud med «ubemannet natt»-pitch.",
+    estimatedCameras: "6–15",
+  },
+  {
+    companyId: "fibo",
+    priority: "A",
+    thesis:
+      "Prosessfabrikk med MES/OEE-fokus — Gabrielsen snakker allerede effektivitet og digitalisering. Jam + overspill kobles naturlig til OEE.",
+    plantReality:
+      "Lyngdal, våtromspanel, høy eksport, lean-historikk, Proficy MES.",
+    useCases: [
+      {
+        id: "jam",
+        fit: "primary",
+        angle: "Linjestopp og flaskehalser synlige i OEE — maskinsyn forklarer «hvorfor».",
+      },
+      {
+        id: "overspill",
+        fit: "secondary",
+        angle: "Lim/lakk/panelhåndtering — materialtap og kvalitet.",
+      },
+      {
+        id: "fire_smoke",
+        fit: "secondary",
+        angle: "Prosessvarme/støv — tidlig røyk i produksjonshall.",
+      },
+    ],
+    entryContact: "Gunnar Gabrielsen (fabrikksjef)",
+    buyingCommittee: ["Fabrikksjef", "Vedlikehold", "IT/MES-eier"],
+    offer: "Jam-pilot på kritisk linje med snapshot inn i eksisterende driftsbilde.",
+    pilotScope: "4–8 kameraer, integrasjon mot alarm/epost først (MES senere).",
+    successMetric: "Redusert ukjent stopptid; OEE-forklaring per hendelse.",
+    objections: ["MES allerede på plass — unngå dobbeltarbeid", "Støv/false smoke"],
+    nextStep: "Møte Gabrielsen: «kamera som OEE-sensor for synlige stopp».",
+    estimatedCameras: "6–16",
+  },
+  {
+    companyId: "glamox",
+    priority: "A",
+    thesis:
+      "Stor montasje-/delproduksjon i Molde med lean-historikk — jam på montasjelinjer og maling/overføring; brann i lakk/pulverlakk.",
+    plantReality:
+      "~200 ansatte GPM, kompleks variantproduksjon, Bjørshol har bred ops-ansvar.",
+    useCases: [
+      {
+        id: "jam",
+        fit: "primary",
+        angle: "Montasje- og delproduksjon med mange work centers — synlige køer/stopp.",
+      },
+      {
+        id: "overspill",
+        fit: "secondary",
+        angle: "Pulverlakk / væskelakk — søl og overspray-soner.",
+      },
+      {
+        id: "fire_smoke",
+        fit: "primary",
+        angle: "Lakk/ovn — brannrisiko der tradisjonelle detektorer er trege eller støyete.",
+      },
+    ],
+    entryContact: "Christer Bjørshol (fabrikksjef)",
+    buyingCommittee: ["Fabrikksjef", "Vedlikehold", "HSE/QA", "SPL-divisjon"],
+    offer: "Pilot: montasjelinje jam + lakk-sone brann/røyk.",
+    pilotScope: "5–8 kameraer.",
+    successMetric: "Stopp-deteksjon vs. planlagt output; røyk-FA innen budsjett i lakk.",
+    objections: ["Konsern-IT", "Eksisterende HSE-systemer"],
+    nextStep: "Epost Bjørshol med konkret soneforslag (montasje + lakk).",
+    estimatedCameras: "10–25",
+  },
+  {
+    companyId: "returkraft",
+    priority: "B",
+    thesis:
+      "Energigjenvinning — brann/røyk og unormal røyk/flamme i mottak/bunker er A-problem; jam på kran/transport; overspill mindre relevant.",
+    plantReality:
+      "Kristiansand WtE, interkommunalt eid, Hodnemyr driftssjef siden 2011, sterk driftskultur.",
+    useCases: [
+      {
+        id: "fire_smoke",
+        fit: "primary",
+        angle: "Bunker/mottak-brann er bransjekjent risiko — visuelt lag som komplement til punktdetektorer.",
+      },
+      {
+        id: "jam",
+        fit: "secondary",
+        angle: "Mate-/transportstopp før ovn — tidlig varsel til kontrollrom.",
+      },
+      {
+        id: "overspill",
+        fit: "low",
+        angle: "Begrenset — eventuelt ask/slaghåndtering senere.",
+      },
+    ],
+    entryContact: "Tore Jan Hodnemyr (driftssjef)",
+    buyingCommittee: ["Driftssjef", "Vedlikeholdssjef", "HMS", "AD"],
+    offer: "Bunker/mottak brann-røyk pilot med hard-negative kalibrering (damp).",
+    pilotScope: "3–6 kameraer mot mottak/bunker, dwell-tune mot falske alarmer.",
+    successMetric: "Tid-til-alarm på avtalt test; FA/kamera-uke under avtale.",
+    objections: [
+      "Damp/kondens = falske røykalarmer (må adresseres eksplisitt)",
+      "Offentlig eierskap / anskaffelse",
+    ],
+    nextStep: "Kontakt Hodnemyr via tjh@ — tilbud om bunker-kamera assessment.",
+    estimatedCameras: "6–20",
+  },
+  {
+    companyId: "isola",
+    priority: "B",
+    thesis:
+      "To norske fabrikker (asfaltbasert Eidanger + plast Platon Notodden) — multi-site potensial. Prosessvarme/brann + jam på ekstrudering/transport.",
+    plantReality:
+      "Eidanger HQ + Notodden eksporterer. Nye investeringer Notodden. Separate fabrikksjefer.",
+    useCases: [
+      {
+        id: "fire_smoke",
+        fit: "primary",
+        angle: "Asfalt/varmeprosess Eidanger og plastproduksjon Notodden — brannrisiko.",
+      },
+      {
+        id: "jam",
+        fit: "primary",
+        angle: "Ekstrudering/bane/pakking — synlige stopp.",
+      },
+      {
+        id: "overspill",
+        fit: "secondary",
+        angle: "Råvare/granulat og belegg — søl.",
+      },
+    ],
+    entryContact: "Start Notodden (Dale) eller Eidanger (Schelver) — én pilotfabrikk",
+    buyingCommittee: ["Fabrikksjef", "Teknisk sjef", "Holding ved multi-site"],
+    offer: "Én fabrikk-pilot, deretter mirror til søsterfabrikk.",
+    pilotScope: "4–8 kameraer på valgt fabrikk.",
+    successMetric: "Pilot KPI + beslutning om fabrikk #2 innen 90 dager.",
+    objections: ["Byggemarkedssyklus / kostnadskontroll", "To ulike prosesstyper"],
+    nextStep: "Velg Notodden først (nyere investering) — epost Dale.",
+    estimatedCameras: "8–30 totalt begge fabrikker",
+  },
+  {
+    companyId: "hoff",
+    priority: "B",
+    thesis:
+      "Fire potetfabrikker — klassisk jam/overspill i mottak og linje; flåte-salg via produksjonsdirektør etter én pilothub.",
+    plantReality:
+      "Gjøvik, Brumunddal, Jæren, Sundnes. Frode Lien (Gjøvik) + Tove Fjørtoft (Jæren/Sundnes). Lars Frederiksen overordnet produksjon.",
+    useCases: [
+      {
+        id: "jam",
+        fit: "primary",
+        angle: "Pommes/proseslinjer — opphopning og stopp.",
+      },
+      {
+        id: "overspill",
+        fit: "primary",
+        angle: "Potetmottak og stivelse/væske — søl og overløp er dyrt i renhold og råvare.",
+      },
+      {
+        id: "fire_smoke",
+        fit: "secondary",
+        angle: "Tørke/prosessvarme der det finnes — sekundært til mat-use-cases.",
+      },
+    ],
+    entryContact: "Frode Lien (Gjøvik) — hub for pilot",
+    buyingCommittee: [
+      "Fabrikksjef Gjøvik",
+      "Direktør produksjon (Frederiksen)",
+      "Øvrige fabrikksjefer",
+    ],
+    offer: "Gjøvik-pilot mottak + én linje; deretter Jæren/Sundnes.",
+    pilotScope: "4–7 kameraer Gjøvik.",
+    successMetric: "Redusert mottaksøl/stopp; beslutning om site 2.",
+    objections: ["Samvirke-budsjett", "Fire ulike anlegg"],
+    nextStep: "Ring Lien — foreslå Gjøvik mottak som første sone.",
+    estimatedCameras: "20–50 flåte",
+  },
+  {
+    companyId: "verdalskalk",
+    priority: "B",
+    thesis:
+      "Flere anlegg (brudd, knusing, Hylla ovn, havn) — støv/overspill og jam på transport; brann mindre enn prosessvarme/HMS, men ovn/energi relevant.",
+    plantReality:
+      "Franzefoss Minerals, flere driftssjefer per område. Stor utvidelse Tromsdalen over tid.",
+    useCases: [
+      {
+        id: "overspill",
+        fit: "primary",
+        angle: "Knusing/fraksjonering/havn — materialspill og båndlekkasje.",
+      },
+      {
+        id: "jam",
+        fit: "primary",
+        angle: "Transportbånd og matepunkter mellom brudd–verk–havn.",
+      },
+      {
+        id: "fire_smoke",
+        fit: "secondary",
+        angle: "Hylla kalkovn / energisoner — røyk/unormal flamme som komplement.",
+      },
+    ],
+    entryContact: "Kjell Ivar Nonset (Tromsdalen) eller Arnt Martin Storli (DL)",
+    buyingCommittee: ["Driftssjefer", "Vedlikehold", "Daglig leder", "Franzefoss konsern"],
+    offer: "Pilot på ett transportsegment Tromsdalen → verk.",
+    pilotScope: "4–6 utendørs/innendørs kameraer, støv-robust oppsett.",
+    successMetric: "Oppdaget båndstopp/søl før skift; FA under kontroll i støv.",
+    objections: ["Støv/vær utendørs", "Konsernstandard Franzefoss"],
+    nextStep: "Kontakt Nonset + Storli med bånd-/knuse-case.",
+    estimatedCameras: "10–40 flåte",
+  },
+  {
+    companyId: "leroy",
+    priority: "B",
+    thesis:
+      "Mange slakteri/foredlingsanlegg — jam og overspill i filet/pakking er sterk; brann sekundært. Land med én fabrikk (Austevoll eller Hitra), deretter Lerøy Way-flåte.",
+    plantReality:
+      "ASA med mange datterselskaper. Austevoll lean-prisvinner; Hitra stort industrianlegg; whitefish-fabrikker i nord.",
+    useCases: [
+      {
+        id: "jam",
+        fit: "primary",
+        angle: "Filet-/pakkelinjer med høy takt — synlig kø og stopp.",
+      },
+      {
+        id: "overspill",
+        fit: "primary",
+        angle: "Væske/is/fiskesøl — hygiene, svinn, HMS.",
+      },
+      {
+        id: "fire_smoke",
+        fit: "low",
+        angle: "Lavere enn mat-linje use-cases; eventuelt tekniske rom.",
+      },
+    ],
+    entryContact: "Per Kristian Bjånesøy (Austevoll) eller Pål Kleven (Hitra)",
+    buyingCommittee: [
+      "Fabrikksjef",
+      "Produksjonsdirektør",
+      "Lerøy Way / CI",
+      "Konsern ops",
+    ],
+    offer: "Austevoll eller Hitra: jam + overspill på én linje.",
+    pilotScope: "5–8 kameraer, hygiene-vennlig montasje.",
+    successMetric: "Stopp/søl KPI; internt case for Lerøy Way.",
+    objections: ["Konserninnkjøp", "Mattrygghet/hygienekrav", "Mange selskapsenheter"],
+    nextStep: "Start Austevoll (lean-kultur) — Bjånesøy.",
+    estimatedCameras: "50+ ved bred flåte",
+  },
+  {
+    companyId: "oslo-reg",
+    priority: "C",
+    thesis:
+      "To spor: REG sortering (jam/brann i avfall) og Celsio WtE (brann/røyk). Offentlig anskaffelse = lengre løp, men sterkt referansecase.",
+    plantReality:
+      "REG: Oudmayer fabrikksjef sortering. Celsio: Norling leder drift Klemetsrud WtE (eget selskap).",
+    useCases: [
+      {
+        id: "fire_smoke",
+        fit: "primary",
+        angle: "Avfallsbunker og WtE — brann er kjerne-HMS.",
+      },
+      {
+        id: "jam",
+        fit: "primary",
+        angle: "Optisk sortering / transport — jam stopper hele kjeden.",
+      },
+      {
+        id: "overspill",
+        fit: "secondary",
+        angle: "Mindre enn jam/brann; eventuelt lekkasje/søl i mottak.",
+      },
+    ],
+    entryContact: "Mads Oudmayer (REG) og Anders Norling (Celsio) — separate deals",
+    buyingCommittee: [
+      "Fabrikksjef/drift",
+      "Seksjonssjef",
+      "Etats-/selskapsledelse",
+      "Anskaffelse",
+    ],
+    offer: "FoU/innovasjons- eller begrenset pilot under eksisterende ramme — ikke stor anskaffelse først.",
+    pilotScope: "2–4 kameraer én sone (sortering ELLER bunker).",
+    successMetric: "Teknisk proof + intern champion før formell anskaffelse.",
+    objections: [
+      "Offentlig anskaffelse",
+      "Lange beslutningslinjer",
+      "Eksisterende leverandører",
+    ],
+    nextStep: "Informasjonsmøte Oudmayer (REG jam/brann) — separat spor Norling (Celsio).",
+    estimatedCameras: "10–40 totalt over tid",
+  },
+  {
+    companyId: "finnfjord",
+    priority: "C",
+    thesis:
+      "Tung ferrosilisium + energigjenvinning — brann/røyk og unormal prosess synlig; jam på materialhåndtering. Mangler klar fabrikksjef-kontakt = lengre innledning via CEO/vedlikehold.",
+    plantReality:
+      "Finnsnes, 3 ovner, stor dampturbin, ~150 årsverk. CEO Wintervoll; vedlikehold Larssen.",
+    useCases: [
+      {
+        id: "fire_smoke",
+        fit: "primary",
+        angle: "Smelteverk/energi — tidlig visuelt lag for unormal røyk/flamme.",
+      },
+      {
+        id: "jam",
+        fit: "secondary",
+        angle: "Råvare/transport til ovn.",
+      },
+      {
+        id: "overspill",
+        fit: "low",
+        angle: "Begrenset vs. brann/prosess.",
+      },
+    ],
+    entryContact: "Geir Henning Wintervoll (CEO) / Lars-Magne Larssen (vedlikehold)",
+    buyingCommittee: ["CEO", "Vedlikehold", "HMS", "Produksjon (når navngitt)"],
+    offer: "Teknisk workshop + kamera-assessment før kommersiell pilot.",
+    pilotScope: "2–4 kameraer energigjenvinning/mottak — bevis først.",
+    successMetric: "Interesse + navngitt driftskontakt + survey-avtale.",
+    objections: [
+      "Uklar plant-manager",
+      "Tung industri / spesialmiljø",
+      "Stor capex-kultur vs. software-pilot",
+    ],
+    nextStep: "Introduksjon til Wintervoll — be om driftskontakt for kamera-pilot.",
+    estimatedCameras: "8–25",
+  },
+];
+
+export function getAccountPlan(companyId: string): AccountPlan | undefined {
+  return accountPlans.find((p) => p.companyId === companyId);
+}
+
+export function getCompany(companyId: string): CompanyRecord | undefined {
+  return companies.find((c) => c.id === companyId);
+}
+
+export function fitLabel(fit: "primary" | "secondary" | "low"): string {
+  switch (fit) {
+    case "primary":
+      return "Primær";
+    case "secondary":
+      return "Sekundær";
+    case "low":
+      return "Lav";
+  }
+}

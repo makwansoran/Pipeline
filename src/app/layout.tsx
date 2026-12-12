@@ -15,9 +15,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Plant managers · Spectr IRIS",
+  title: "Business plan · Spectr IRIS",
   description:
-    "Directory of plant and operations managers at Norwegian industrial sites for Spectr IRIS outreach.",
+    "GTM and account plans for selling Spectr IRIS machine vision (jam, overspill, fire/smoke) to Norwegian industrial plants.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
