@@ -16,7 +16,7 @@ export type CompanyRecord = {
   brand: string;
   legalName: string;
   orgNr: string;
-  form: "AS" | "ASA" | "SA" | "municipal" | "group";
+  form: "AS" | "ASA" | "SA" | "IKS" | "municipal" | "group";
   sector: string;
   sites: string[];
   relatedEntities?: { name: string; orgNr: string; role: string }[];
@@ -121,6 +121,13 @@ export const companies: CompanyRecord[] = [
     form: "AS",
     sector: "Mineral / kalk",
     sites: ["Tromsdalen", "Hylla", "Verdal Havn", "Transport"],
+    relatedEntities: [
+      {
+        name: "FRANZEFOSS MINERALS AS",
+        orgNr: "882 153 002",
+        role: "Konsern / morselskap (se eget prospekt)",
+      },
+    ],
     plantManagers: [
       {
         name: "Kjell Ivar Nonset",
@@ -604,6 +611,239 @@ export const companies: CompanyRecord[] = [
           {
             label: "LinkedIn – Anders Norling",
             url: "https://linkedin.com/in/anders-norling-8410872",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "sirkula",
+    brand: "Sirkula",
+    legalName: "SIRKULA IKS",
+    orgNr: "916 923 082",
+    form: "IKS",
+    sector: "Interkommunal renovasjon / avfall",
+    sites: ["Heggvin avfallsanlegg (Hamar)", "Kretsløpspark / gjenvinningsstasjoner"],
+    relatedEntities: [
+      {
+        name: "SIRKULA NÆRING AS",
+        orgNr: "—",
+        role: "Datterselskap (tomt/infrastruktur)",
+      },
+      {
+        name: "HEGGVIN ALUN AS",
+        orgNr: "—",
+        role: "Datterselskap (alunskiferdeponi)",
+      },
+    ],
+    plantManagers: [
+      {
+        name: "Stig Fjerdingen",
+        title: "Driftssjef",
+        site: "Sirkula drift / Heggvin",
+        email: "stig.fjerdingen@sirkula.no",
+        phone: "+47 456 10 911",
+        confidence: "high",
+        notes:
+          "Oppført som driftssjef på sirkula.no ansatte-side og som kontakt for Heggvin.",
+        sources: [
+          {
+            label: "Sirkula – Ansatte",
+            url: "https://www.sirkula.no/om-sirkula/ansatte/",
+          },
+          {
+            label: "Sirkula Bedrift – Kontakt Heggvin",
+            url: "https://bedrift.sirkula.no/om-sirkula-bedrift/kontakt/",
+          },
+        ],
+      },
+      {
+        name: "Britt Solvår Morken",
+        title: "Driftssjef innsamling og kundekontakt",
+        site: "Innsamling / kundekontakt",
+        phone: "+47 926 03 764",
+        confidence: "high",
+        notes: "Ikke plant manager for prosessanlegg — relevant for innsamlingskjeden.",
+        sources: [
+          {
+            label: "Sirkula – Ansatte",
+            url: "https://www.sirkula.no/om-sirkula/ansatte/",
+          },
+        ],
+      },
+      {
+        name: "Grethe Olsbye",
+        title: "Administrerende direktør",
+        site: "Sirkula IKS",
+        phone: "+47 916 89 824",
+        confidence: "high",
+        notes: "Toppledelse — kobles inn ved større anskaffelse.",
+        sources: [
+          {
+            label: "Sirkula – Ansatte",
+            url: "https://www.sirkula.no/om-sirkula/ansatte/",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "franzefoss",
+    brand: "Franzefoss Minerals",
+    legalName: "FRANZEFOSS MINERALS AS",
+    orgNr: "882 153 002",
+    form: "AS",
+    sector: "Mineral / kalk / dolomitt",
+    sites: ["Ballangen", "Hole (Hamar)", "Eydehavn", "Rud (HQ)"],
+    relatedEntities: [
+      {
+        name: "VERDALSKALK AS",
+        orgNr: "959 959 625",
+        role: "Søsterselskap / konsern (eget prospekt)",
+      },
+    ],
+    plantManagers: [
+      {
+        name: "Bent Hugo Jakobsen",
+        title: "Driftssjef Ballangen",
+        site: "Ballangen (dolomitt)",
+        phone: "+47 951 59 617",
+        confidence: "high",
+        sources: [
+          {
+            label: "Franzefoss – Kontakt",
+            url: "https://kalk.no/kontakt/",
+          },
+          {
+            label: "Franzefoss – Ballangen",
+            url: "https://kalk.no/selskap-og-anlegg/franzefoss-minerals/ballangen/",
+          },
+        ],
+      },
+      {
+        name: "Hans Martin Slåtsveen",
+        title: "Driftssjef Hole",
+        site: "Hole / Hamar",
+        phone: "+47 958 29 744",
+        confidence: "high",
+        sources: [
+          {
+            label: "Franzefoss – Kontakt",
+            url: "https://kalk.no/kontakt/",
+          },
+        ],
+      },
+      {
+        name: "Jan Gunnar Kaldal",
+        title: "Driftssjef Eydehavn",
+        site: "Eydehavn",
+        phone: "+47 911 23 633",
+        confidence: "high",
+        sources: [
+          {
+            label: "Franzefoss – Kontakt",
+            url: "https://kalk.no/kontakt/",
+          },
+        ],
+      },
+      {
+        name: "Kurt Barosen",
+        title: "Mine & Plant Manager",
+        site: "Ballangen",
+        confidence: "medium",
+        notes:
+          "LinkedIn: Mine & Plant Manager Ballangen siden 2016. Offisiell kontaktside lister Bent Hugo Jakobsen som driftssjef — verifiser rollefordeling.",
+        sources: [
+          {
+            label: "LinkedIn – Kurt Barosen",
+            url: "https://linkedin.com/in/kurt-barosen-180006b7",
+          },
+        ],
+      },
+      {
+        name: "Hanne Markussen Eek",
+        title: "Daglig leder",
+        site: "Franzefoss Minerals (konsern)",
+        confidence: "high",
+        notes: "Overordnet — relevant for flåte/konsernavtale med Verdalskalk.",
+        sources: [
+          {
+            label: "Nybe / Brreg-roller",
+            url: "https://nybe.no/selskap/882153002/",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "stena",
+    brand: "Stena Recycling",
+    legalName: "STENA RECYCLING AS",
+    orgNr: "983 594 506",
+    form: "AS",
+    sector: "Gjenvinning / materialgjenvinning",
+    sites: [
+      "Holtskogen (plastsortering / Områ)",
+      "Skien shredder",
+      "Battery Center Norway (Oslo)",
+      "Hommelvik",
+      "Frogner / Ausenfjellet",
+    ],
+    plantManagers: [
+      {
+        name: "Tom Roger Fossum",
+        title: "Fabrikksjef / Plant Manager",
+        site: "Holtskogen plastsorteringsanlegg (TOMRA/Plastretur, Stena-drift)",
+        confidence: "high",
+        notes:
+          "Fabrikksjef fra jan 2025 på nasjonalt plastsorteringsanlegg. Sterkt IRIS-case (jam + brann i sortering).",
+        sources: [
+          {
+            label: "Kretsløpet (jan 2025)",
+            url: "https://www.kretslopet.no/folk-og-selskaper/fabrikksjefen-pa-plass-pa-holtskogen/129978",
+          },
+          {
+            label: "LinkedIn – Tom Roger Fossum",
+            url: "https://linkedin.com/in/tom-roger-fossum-3a148a79",
+          },
+        ],
+      },
+      {
+        name: "Snorre Kolseth",
+        title: "Plant manager / Production & technical manager",
+        site: "Skien shredder",
+        confidence: "high",
+        sources: [
+          {
+            label: "LinkedIn – Snorre Kolseth",
+            url: "https://linkedin.com/in/snorre-kolseth-00855a92",
+          },
+        ],
+      },
+      {
+        name: "Kristoffer Appelgren",
+        title: "Plant Manager",
+        site: "Battery Center Norway, Oslo",
+        confidence: "high",
+        notes: "Høyenergi-batterier — brannrisiko er kjerne-HMS.",
+        sources: [
+          {
+            label: "LinkedIn – Kristoffer Appelgren",
+            url: "https://linkedin.com/in/kristoffer-appelgren-177671192",
+          },
+        ],
+      },
+      {
+        name: "Ole Marius Forsland",
+        title: "Driftssjef",
+        site: "Hommelvik (Trondheim)",
+        email: "ole.marius.forsland@stenarecycling.com",
+        phone: "+47 981 10 266",
+        confidence: "high",
+        sources: [
+          {
+            label: "Stena – Hommelvik",
+            url: "https://www.stenarecycling.com/no/kontakt-oss/finn-en-filial/filialer/hommelvik-havneveien/",
           },
         ],
       },

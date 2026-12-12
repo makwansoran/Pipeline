@@ -235,6 +235,39 @@ export const accountCommercials: AccountCommercial[] = [
     edgeCountBase: 1,
     notes: "Tung smelte/energi — Thor T4000; Nano kun lab.",
   },
+  {
+    companyId: "stena",
+    camerasLow: 16,
+    camerasBase: 36,
+    camerasHigh: 80,
+    edgeSku: "agx_orin",
+    edgeCountBase: 2,
+    secondaryEdgeSku: "thor_t4000",
+    secondaryEdgeCount: 1,
+    notes:
+      "2× AGX Orin (Holtskogen + Skien) + 1× Thor T4000 som batteri/shredder-hub i base. Upside = flere filialer.",
+  },
+  {
+    companyId: "franzefoss",
+    camerasLow: 10,
+    camerasBase: 20,
+    camerasHigh: 40,
+    edgeSku: "agx_orin",
+    edgeCountBase: 2,
+    secondaryEdgeSku: "orin_nano",
+    secondaryEdgeCount: 1,
+    notes:
+      "2× AGX Orin på hovedverk + Orin Nano på minste site. Koordiner med Verdalskalk-flåte.",
+  },
+  {
+    companyId: "sirkula",
+    camerasLow: 4,
+    camerasBase: 10,
+    camerasHigh: 18,
+    edgeSku: "agx_orin",
+    edgeCountBase: 1,
+    notes: "Én AGX Orin på Heggvin; Orin Nano mulig på mindre stasjon senere.",
+  },
 ];
 
 export type DealScenario = {

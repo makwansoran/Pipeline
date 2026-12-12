@@ -90,7 +90,7 @@ export const gtm: GtmPlan = {
     {
       name: "Fleet / multi-site",
       includes: "Samme skill-pakke på flere fabrikker hos samme konsern",
-      when: "Hoff, Isola, Lerøy, Franzefoss/Verdalskalk",
+      when: "Hoff, Isola, Lerøy, Franzefoss+Verdalskalk, Stena",
     },
   ],
   salesMotion: [
@@ -106,20 +106,24 @@ export const gtm: GtmPlan = {
     "plasto",
     "fibo",
     "glamox",
+    "stena",
     "returkraft",
     "isola",
     "hoff",
     "verdalskalk",
+    "franzefoss",
     "leroy",
+    "sirkula",
     "oslo-reg",
     "finnfjord",
   ],
   assumptions: [
     "Salg går via drift (fabrikk-/driftssjef), ikke IT først — IT kobles inn for nettverk/kamera.",
     "Pilot kan kjøre på eksisterende IP-kamera der bildekvalitet holder; ellers anbefales 1–2 dedikerte kameraer.",
-    "Du må kjøpe inn NVIDIA Jetson (Nano / Orin Nano, AGX Orin, Thor) — COGS er modellert i Omsetning-fanen.",
+    "Du må kjøpe inn NVIDIA Jetson (Nano / Orin Nano, AGX Orin, Thor) — COGS er modellert per prospekt.",
     "Listepriser ex MVA; FX 10,5 NOK/USD; HW-påslag ~35 %; 60 % kamera-attach; SW 22 kNOK/kamera/år.",
-    "Kommunale og tung prosess (REG, Celsio, Finnfjord) har lengre anskaffelse — planlegg som B/C.",
+    "Kommunale/IKS og tung prosess (Sirkula, REG, Celsio, Finnfjord) har lengre anskaffelse — planlegg som B/C.",
+    "Franzefoss Minerals og Verdalskalk selges som flåte når mulig (samme konsern).",
   ],
 };
 
@@ -438,7 +442,8 @@ export const accountPlans: AccountPlan[] = [
     pilotScope: "4–6 utendørs/innendørs kameraer, støv-robust oppsett.",
     successMetric: "Oppdaget båndstopp/søl før skift; FA under kontroll i støv.",
     objections: ["Støv/vær utendørs", "Konsernstandard Franzefoss"],
-    nextStep: "Kontakt Nonset + Storli med bånd-/knuse-case.",
+    nextStep:
+      "Kontakt Nonset + Storli med bånd-/knuse-case; koordiner flåte med Franzefoss-prospekt.",
     estimatedCameras: "10–40 flåte",
   },
   {
@@ -557,6 +562,140 @@ export const accountPlans: AccountPlan[] = [
     ],
     nextStep: "Introduksjon til Wintervoll — be om driftskontakt for kamera-pilot.",
     estimatedCameras: "8–25",
+  },
+  {
+    companyId: "stena",
+    priority: "A",
+    thesis:
+      "Nasjonalt plastsorteringsanlegg på Holtskogen + shredder/batteri-sites — jam i sortering/transport og brann i avfall/batteri er direkte IRIS-fit. Flåtepotensial på tvers av filialer.",
+    plantReality:
+      "Stena Metall-konsernet. Fossum fabrikksjef Holtskogen (TOMRA/Plastretur, Stena-drift). Kolseth Skien shredder; Appelgren Battery Center; Forsland Hommelvik.",
+    useCases: [
+      {
+        id: "jam",
+        fit: "primary",
+        angle:
+          "Optisk/mekanisk sortering og shredder-mate — stopp stopper hele linjen.",
+      },
+      {
+        id: "fire_smoke",
+        fit: "primary",
+        angle:
+          "Avfallsbunker, shredder og batterihåndtering — brann er kjent bransjerisiko.",
+      },
+      {
+        id: "overspill",
+        fit: "secondary",
+        angle: "Materiallekkasje på transportører og mottak.",
+      },
+    ],
+    entryContact: "Tom Roger Fossum (Holtskogen) — deretter Kolseth / Appelgren",
+    buyingCommittee: [
+      "Fabrikksjef/plant manager",
+      "HMS",
+      "Norsk driftsledelse",
+      "Stena Metall / konsern ved flåte",
+    ],
+    offer: "Holtskogen-pilot: jam + brann/røyk på sorteringslinjer.",
+    pilotScope: "5–8 kameraer Holtskogen, deretter Skien eller Battery Center.",
+    successMetric:
+      "Stopp-deteksjon + røyk-FA innen budsjett; intern referanse for neste filial.",
+    objections: [
+      "Konserninnkjøp Sverige/Norge",
+      "Eksisterende sikkerhets-/kamera-leverandører",
+      "Støv/refleksjoner i sorteringshall",
+    ],
+    nextStep:
+      "Kontakt Fossum — konkret Holtskogen-soneforslag (infeed + sortering).",
+    estimatedCameras: "25–80 flåte",
+  },
+  {
+    companyId: "franzefoss",
+    priority: "B",
+    thesis:
+      "Tre–fire produksjonsanlegg (Ballangen, Hole, Eydehavn) + Verdalskalk i samme kalkkonsern — overspill/jam på knusing/transport; flåte med Verdalskalk.",
+    plantReality:
+      "Franzefoss Minerals AS (Rud). Driftssjefer per anlegg publisert på kalk.no. DL Hanne Markussen Eek. Verdalskalk er søsterprospekt.",
+    useCases: [
+      {
+        id: "overspill",
+        fit: "primary",
+        angle: "Knusing, silo, lasting — materialspill og båndlekkasje.",
+      },
+      {
+        id: "jam",
+        fit: "primary",
+        angle: "Transportbånd og matepunkter i verk/brudd.",
+      },
+      {
+        id: "fire_smoke",
+        fit: "secondary",
+        angle: "Prosess-/ovnssoner der relevant; sekundært til støv/transport.",
+      },
+    ],
+    entryContact:
+      "Bent Hugo Jakobsen (Ballangen) eller Hans Martin Slåtsveen (Hole) + Eek for flåte",
+    buyingCommittee: [
+      "Driftssjefer",
+      "Daglig leder",
+      "Vedlikehold",
+      "Franzefoss konsern / Verdalskalk",
+    ],
+    offer: "Pilot på ett anlegg (Ballangen eller Hole), deretter mirror + Verdalskalk.",
+    pilotScope: "4–8 kameraer på valgt verk; støv-robust oppsett.",
+    successMetric: "Pilot KPI + beslutning om site 2 / Verdalskalk-kobling.",
+    objections: [
+      "Støv/vær",
+      "Overlapp med Verdalskalk-prospekt — koordiner budskap",
+      "Konsernbudsjett",
+    ],
+    nextStep:
+      "Parallelt med Verdalskalk: intro til Eek om felles maskinsyn-standard.",
+    estimatedCameras: "15–45 (eks. Verdalskalk)",
+  },
+  {
+    companyId: "sirkula",
+    priority: "B",
+    thesis:
+      "IKS med Heggvin avfallsanlegg/deponi — brann i mottak/avfall og jam på håndteringslinjer. Offentlig anskaffelse, men klar driftssjef.",
+    plantReality:
+      "Hamar-regionen (Hamar, Ringsaker, Stange, Løten). Stig Fjerdingen driftssjef. Grethe Olsbye AD. Flere gjenvinningsstasjoner + Heggvin.",
+    useCases: [
+      {
+        id: "fire_smoke",
+        fit: "primary",
+        angle: "Mottak/bunker/deponi-nært — brann i avfall er kjent risiko.",
+      },
+      {
+        id: "jam",
+        fit: "secondary",
+        angle: "Mate-/sorteringslinjer og intern transport på Heggvin.",
+      },
+      {
+        id: "overspill",
+        fit: "low",
+        angle: "Begrenset vs. brann/jam.",
+      },
+    ],
+    entryContact: "Stig Fjerdingen (driftssjef)",
+    buyingCommittee: [
+      "Driftssjef",
+      "AD",
+      "HMS",
+      "Representantskap / anskaffelse",
+    ],
+    offer:
+      "Begrenset Heggvin-pilot (innovasjon/FOU-spor) før formell anskaffelse.",
+    pilotScope: "3–6 kameraer mottak/sortering Heggvin.",
+    successMetric: "Teknisk proof + intern champion før anbud.",
+    objections: [
+      "IKS / offentlig anskaffelse",
+      "Budsjett via eierkommuner",
+      "Damp/støv falske alarmer",
+    ],
+    nextStep:
+      "Epost/ring Fjerdingen (stig.fjerdingen@sirkula.no) — Heggvin brann/jam-assessment.",
+    estimatedCameras: "6–20",
   },
 ];
 
