@@ -125,9 +125,16 @@ export type EdgeSku = ComputeSku;
 export const rates = {
   /** IRIS software license per customer camera stream / year. */
   softwarePerCameraYearNok: 22_000,
-  /** Site integration / commissioning (per connected camera), not camera HW. */
+  /** Site integration / commissioning (per connected camera), billed after pilot converts. */
   integrationPerCameraNok: 3_500,
-  pilotServicesNok: 85_000,
+  /** Customer-facing pilot is free. */
+  pilotCustomerPriceNok: 0,
+  pilotDays: 14,
+  /**
+   * Internal cost Spectr absorbs during free pilot (travel/setup) — not billed.
+   * Kept low; full integration billed on conversion.
+   */
+  pilotAbsorbedCogsNok: 25_000,
   servicesCogsRatio: 0.4,
   winProb: { A: 0.4, B: 0.25, C: 0.15 } as Record<Priority, number>,
 };
@@ -325,11 +332,13 @@ export type DealScenario = {
     echoSell: number;
     jetsonSell: number;
     integration: number;
+    /** Always 0 — pilot is gratis 14 dager. */
     pilot: number;
     software: number;
     echoCogs: number;
     jetsonCogs: number;
     servicesCogs: number;
+    pilotAbsorbedCogs: number;
   };
 };
 
@@ -403,14 +412,14 @@ export function buildScenario(
   const integration = Math.round(
     cameras * rates.integrationPerCameraNok * 0.7
   );
-  const pilot = rates.pilotServicesNok;
+  const pilot = rates.pilotCustomerPriceNok; // gratis
+  const pilotAbsorbedCogs = rates.pilotAbsorbedCogsNok;
   const software = cameras * rates.softwarePerCameraYearNok;
-  const servicesCogs = Math.round(
-    (integration + pilot) * rates.servicesCogsRatio
-  );
+  const servicesCogs =
+    Math.round(integration * rates.servicesCogsRatio) + pilotAbsorbedCogs;
 
-  const revenueYear1 =
-    echoSell + jetsonSell + integration + pilot + software;
+  // Year-1 = paid conversion after free 14-day pilot (no pilot fee).
+  const revenueYear1 = echoSell + jetsonSell + integration + software;
   const revenueYear3Cumulative = revenueYear1 + software * 2;
   const cogsYear1 = echoCogs + jetsonCogs + servicesCogs;
   const grossMarginYear1 =
@@ -435,6 +444,7 @@ export function buildScenario(
       echoCogs,
       jetsonCogs,
       servicesCogs,
+      pilotAbsorbedCogs,
     },
   };
 }

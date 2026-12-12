@@ -78,16 +78,16 @@ export const gtm: GtmPlan = {
       when: "Første møte etter fabrikksjef-interesse",
     },
     {
-      name: "Pilot (1–2 kameraer)",
+      name: "Gratis pilot — 14 dager",
       includes:
-        "Echo (RPi kjører modell) + IRIS-skill, alarm på radio — kundens kameraer",
-      when: "Første betalbare proof på aktiv A-konto (Stena/Sirkula)",
+        "Echo (RPi for 1–2 cams) + IRIS-skill på kundens kameraer, alarm på radio. Ingen faktura i prøveperioden.",
+      when: "Standard inngang — spesielt A-kontoer (Stena/Sirkula)",
     },
     {
-      name: "Plant (3+ kameraer)",
+      name: "Plant etter konvertering",
       includes:
-        "Echo + Jetson AGX Orin for IRIS, flere soner jam/overspill/brann-røyk",
-      when: "Etter Echo-pilot eller direkte på større anlegg",
+        "Betalt IRIS + Echo (og Jetson AGX Orin ved 3+ kameraer), flere soner",
+      when: "Etter 14 dager hvis KPI/interesse holder",
     },
     {
       name: "Fleet / multi-site",
@@ -99,7 +99,7 @@ export const gtm: GtmPlan = {
     "1. Åpne med fabrikksjef / driftssjef — én konkret smerte (stopp, søl eller brann).",
     "2. Kartlegg eksisterende kameraer (RTSP) — Spectr selger ikke kameraer.",
     "3. 1–2 cams → Echo alene (RPi); 3+ → Echo + Jetson AGX Orin (IRIS).",
-    "4. Pilotkontrakt med akseptkriterier (tid-til-alarm, falske alarmer/uke, radio-reach).",
+    "4. Gratis 14-dagers pilot med avtalt suksessmål — deretter betalt avtale.",
     "5. Referanse + ekspansjon til søsteranlegg i samme konsern.",
   ],
   pipelineOrder: [
@@ -124,6 +124,7 @@ export const gtm: GtmPlan = {
     "Echo har Raspberry Pi: kjører modeller lokalt ved 1–2 kameraer; radio (VHF/UHF/DMR) til crew (spectr.no/echo).",
     "3+ kameraer: Echo + Jetson AGX Orin for IRIS (spectr.no/iris). Nano/Orin Nano/Thor etter behov.",
     "Du må kjøpe inn Echo-BOM + Jetson når brukt — COGS modellert per prospekt.",
+    "Pilot er gratis i 14 dager — ingen pilotavgift i omsetningsmodellen; HW/SW faktureres ved konvertering.",
     "Listepriser ex MVA; FX 10,5 NOK/USD; Jetson-påslag ~35 %; SW 22 kNOK per kunde-kamera/år.",
     "Sirkula og Stena er prioritet A (aktiv dialog). Øvrig kommunal/tung prosess (REG, Celsio, Finnfjord) — B/C.",
     "Franzefoss Minerals og Verdalskalk selges som flåte når mulig (samme konsern).",
@@ -599,8 +600,8 @@ export const accountPlans: AccountPlan[] = [
       "Norsk driftsledelse",
       "Stena Metall / konsern ved flåte",
     ],
-    offer: "Holtskogen-pilot: jam + brann/røyk på sorteringslinjer.",
-    pilotScope: "5–8 kameraer Holtskogen, deretter Skien eller Battery Center.",
+    offer: "Gratis 14-dagers Holtskogen-pilot: jam + brann/røyk på sorteringslinjer.",
+    pilotScope: "14 dager gratis — 1–2 (Echo RPi) eller flere kunde-kameraer; deretter betalt + Skien/batteri.",
     successMetric:
       "Stopp-deteksjon + røyk-FA innen budsjett; intern referanse for neste filial.",
     objections: [
@@ -688,9 +689,9 @@ export const accountPlans: AccountPlan[] = [
       "Representantskap / anskaffelse",
     ],
     offer:
-      "Begrenset Heggvin-pilot (innovasjon/FOU-spor) før formell anskaffelse.",
-    pilotScope: "3–6 kameraer mottak/sortering Heggvin.",
-    successMetric: "Teknisk proof + intern champion før anbud.",
+      "Gratis 14-dagers Heggvin-pilot (jam/brann) før formell anskaffelse.",
+    pilotScope: "14 dager gratis på kundens kameraer (Echo; + Orin hvis >2 strømmer).",
+    successMetric: "Teknisk proof på 14 dager + intern champion før anbud.",
     objections: [
       "IKS / offentlig anskaffelse",
       "Budsjett via eierkommuner",

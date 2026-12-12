@@ -154,6 +154,7 @@ export function PlantDirectory() {
         <p className="text-xs text-stone-500">
           Spectr selger ikke kameraer — kun IRIS-software og Echo-hardware.
           1–2 kameraer: vision på Echo (RPi). 3+: Echo + Jetson AGX Orin.
+          Pilot: gratis 14 dager.
         </p>
       </header>
 
@@ -307,8 +308,9 @@ export function PlantDirectory() {
               ))}
             </ul>
             <p className="mt-2 text-xs text-stone-500">
-              IRIS SW {formatNok(rates.softwarePerCameraYearNok)} / kunde-kamera
-              / år · win-rate A {Math.round(rates.winProb.A * 100)} % / B{" "}
+              Pilot gratis {rates.pilotDays} dager · IRIS SW{" "}
+              {formatNok(rates.softwarePerCameraYearNok)} / kunde-kamera / år ·
+              win-rate A {Math.round(rates.winProb.A * 100)} % / B{" "}
               {Math.round(rates.winProb.B * 100)} % / C{" "}
               {Math.round(rates.winProb.C * 100)} % · kameraer selges ikke
             </p>
@@ -586,8 +588,11 @@ function ProspectProfile({ companyId }: { companyId: string }) {
                     : " (ingen — RPi i Echo)"}
                   : {formatNok(b.jetsonSell)}
                 </li>
-                <li>Integrasjon: {formatNok(b.integration)}</li>
-                <li>Pilot: {formatNok(b.pilot)}</li>
+                <li>Integrasjon (etter pilot): {formatNok(b.integration)}</li>
+                <li>
+                  Pilot ({rates.pilotDays} dager):{" "}
+                  <span className="font-medium text-teal-900">gratis</span>
+                </li>
                 <li>
                   IRIS SW ({rev.base.cameras} cams): {formatNok(b.software)}
                 </li>
@@ -600,7 +605,11 @@ function ProspectProfile({ companyId }: { companyId: string }) {
               <ul className="mt-2 space-y-1 text-stone-700">
                 <li>Echo: {formatNok(b.echoCogs)}</li>
                 <li>Jetson: {formatNok(b.jetsonCogs)}</li>
-                <li>Leveranse: {formatNok(b.servicesCogs)}</li>
+                <li>
+                  Gratis-pilot (absorbert):{" "}
+                  {formatNok(b.pilotAbsorbedCogs)}
+                </li>
+                <li>Leveranse: {formatNok(b.servicesCogs - b.pilotAbsorbedCogs)}</li>
                 <li className="font-medium text-stone-900">
                   Sum: {formatNok(rev.base.cogsYear1)}
                 </li>
