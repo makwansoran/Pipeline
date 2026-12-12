@@ -101,19 +101,19 @@ export const gtm: GtmPlan = {
     "5. Referanse + ekspansjon til søsteranlegg i samme konsern.",
   ],
   pipelineOrder: [
+    "stena",
+    "sirkula",
     "maarud",
     "sorlandschips",
     "plasto",
     "fibo",
     "glamox",
-    "stena",
     "returkraft",
     "isola",
     "hoff",
     "verdalskalk",
     "franzefoss",
     "leroy",
-    "sirkula",
     "oslo-reg",
     "finnfjord",
   ],
@@ -122,7 +122,7 @@ export const gtm: GtmPlan = {
     "Pilot kan kjøre på eksisterende IP-kamera der bildekvalitet holder; ellers anbefales 1–2 dedikerte kameraer.",
     "Du må kjøpe inn NVIDIA Jetson (Nano / Orin Nano, AGX Orin, Thor) — COGS er modellert per prospekt.",
     "Listepriser ex MVA; FX 10,5 NOK/USD; HW-påslag ~35 %; 60 % kamera-attach; SW 22 kNOK/kamera/år.",
-    "Kommunale/IKS og tung prosess (Sirkula, REG, Celsio, Finnfjord) har lengre anskaffelse — planlegg som B/C.",
+    "Sirkula og Stena er prioritet A (aktiv dialog). Øvrig kommunal/tung prosess (REG, Celsio, Finnfjord) har lengre anskaffelse — B/C.",
     "Franzefoss Minerals og Verdalskalk selges som flåte når mulig (samme konsern).",
   ],
 };
@@ -567,9 +567,9 @@ export const accountPlans: AccountPlan[] = [
     companyId: "stena",
     priority: "A",
     thesis:
-      "Nasjonalt plastsorteringsanlegg på Holtskogen + shredder/batteri-sites — jam i sortering/transport og brann i avfall/batteri er direkte IRIS-fit. Flåtepotensial på tvers av filialer.",
+      "Aktiv dialog. Nasjonalt plastsorteringsanlegg på Holtskogen + shredder/batteri-sites — jam i sortering/transport og brann i avfall/batteri er direkte IRIS-fit. Flåtepotensial på tvers av filialer.",
     plantReality:
-      "Stena Metall-konsernet. Fossum fabrikksjef Holtskogen (TOMRA/Plastretur, Stena-drift). Kolseth Skien shredder; Appelgren Battery Center; Forsland Hommelvik.",
+      "Stena Metall-konsernet. Fossum fabrikksjef Holtskogen (TOMRA/Plastretur, Stena-drift). Kolseth Skien shredder; Appelgren Battery Center; Forsland Hommelvik. Du er allerede i kontakt.",
     useCases: [
       {
         id: "jam",
@@ -655,11 +655,11 @@ export const accountPlans: AccountPlan[] = [
   },
   {
     companyId: "sirkula",
-    priority: "B",
+    priority: "A",
     thesis:
-      "IKS med Heggvin avfallsanlegg/deponi — brann i mottak/avfall og jam på håndteringslinjer. Offentlig anskaffelse, men klar driftssjef.",
+      "Aktiv dialog. IKS med Heggvin avfallsanlegg/deponi — brann i mottak/avfall og jam på håndteringslinjer. Offentlig anskaffelse, men klar driftssjef og åpen dør.",
     plantReality:
-      "Hamar-regionen (Hamar, Ringsaker, Stange, Løten). Stig Fjerdingen driftssjef. Grethe Olsbye AD. Flere gjenvinningsstasjoner + Heggvin.",
+      "Hamar-regionen (Hamar, Ringsaker, Stange, Løten). Stig Fjerdingen driftssjef. Grethe Olsbye AD. Flere gjenvinningsstasjoner + Heggvin. Du er allerede i kontakt.",
     useCases: [
       {
         id: "fire_smoke",
