@@ -117,8 +117,7 @@ export const gtm: GtmPlan = {
     "5. Referanse + ekspansjon til søsteranlegg (multisite-plan per konto).",
   ],
   pipelineOrder: [
-    "veolia-pet-norge",
-    "veolia-pet-svenska",
+    "veolia-pet",
     "stena",
     "sirkula",
     "maarud",
@@ -142,10 +141,10 @@ export const gtm: GtmPlan = {
     "Du må kjøpe inn Echo-BOM + Jetson når brukt — COGS modellert per prospekt.",
     "Pilot er gratis i 14 dager — ingen pilotavgift i omsetningsmodellen; HW/SW faktureres ved konvertering.",
     "Listepriser ex MVA; FX 10,5 NOK/USD; Jetson-påslag ~35 %; SW 22 kNOK per kunde-kamera/år.",
-    "Veolia PET Norge (Fetsund) er closa kunde — inntekter fylles inn snart. Neste: Veolia PET Svenska Norrköping.",
+    "Alle prospekter er multisite: hub-site først, deretter navngitte søsteranlegg.",
+    "Veolia PET er ett prospekt: Fetsund closa kunde; neste Norrköping; deretter Frauenfeld. Inntekter Fetsund fylles inn snart.",
     "Sirkula og Stena er prioritet A (aktiv dialog). Øvrig kommunal/tung prosess (REG, Celsio, Finnfjord) — B/C.",
     "Franzefoss Minerals og Verdalskalk selges som flåte når mulig (samme konsern).",
-    "Hver konto har multisite-plan: hub → navngitte ekspansjonsanlegg → year-2 mål.",
   ],
 };
 
@@ -857,49 +856,51 @@ export const accountPlans: AccountPlan[] = [
     },
   },
   {
-    companyId: "veolia-pet-norge",
+    companyId: "veolia-pet",
     priority: "A",
     thesis:
-      "Closa kunde. Fetsund PET-recycling (Veolia PET) er referanseinstallasjon — jam/overspill på vask/flakes-linjer og brann/røyk i mottak/plast. Brukes til å åpne Norrköping og øvrige Veolia PET-sites.",
+      "Ett multisite-prospekt i Veolia PET-konsernet: Fetsund er closa kunde/referanse; neste er Norrköping (Svenska); deretter Frauenfeld og øvrige Europe-sites. Samme jam + brann/røyk-case på bottle-to-bottle-linjer.",
     plantReality:
-      "Heiasvingen 61, Fetsund. >20 kt washed flakes/år, ~13 kt food-grade. Torben Beck plant manager/DL. Eies 100 % av Veolia PET Germany. Inntekter og leveranseomfang fylles inn når du gir tall.",
+      "Fetsund (Heia): >20 kt flakes, ~13 kt food-grade — Torben Beck PM/DL, live. Norrköping: ~28–30 kt food-grade rPET, Returpack vegg-i-vegg, plant lead å bekrefte. Eies via Veolia PET Germany. Fetsund-inntekter fylles inn når du gir tall.",
     useCases: [
       {
         id: "jam",
         fit: "primary",
         angle:
-          "Vaske-/flakes-/ekstruderlinjer — stopp stopper bottle-to-bottle-flow.",
-      },
-      {
-        id: "overspill",
-        fit: "secondary",
-        angle: "Materiallekkasje i mottak, transport og silo/flakes-håndtering.",
+          "Vaske-/flakes-/ekstruderlinjer på alle PET-sites — stopp stopper bottle-to-bottle-flow.",
       },
       {
         id: "fire_smoke",
         fit: "primary",
-        angle: "PET/plastmottak og prosess — brannrisiko i plastgjenvinning.",
+        angle: "Plastmottak og prosess — speil Fetsund brann/røyk til Norrköping/CH.",
+      },
+      {
+        id: "overspill",
+        fit: "secondary",
+        angle: "Materiallekkasje i mottak, transport og flakes/granulat-håndtering.",
       },
     ],
-    entryContact: "Torben Beck (plant manager / DL) — allerede kunde",
+    entryContact:
+      "Torben Beck (Fetsund, kunde) → Bockmühl / site lead Norrköping",
     buyingCommittee: [
-      "Plant manager Fetsund",
-      "Veolia PET Germany (Bockmühl m.fl.)",
-      "Konsern ved multi-site",
+      "Plant manager per site",
+      "Veolia PET Germany",
+      "HMS / vedlikehold lokalt",
     ],
     offer:
-      "Live kunde Fetsund — dokumenter scope/KPI; bruk som referanse til Norrköping.",
+      "Live Fetsund + gratis 14-dagers Norrköping-pilot med Fetsund som referanse.",
     pilotScope:
-      "Allerede closa — ingen ny gratis-pilot. Oppfølging/utvidelse på Fetsund etter behov.",
+      "Fetsund closa. Norrköping: 14 dager gratis på kundens kameraer — Echo (+ Orin hvis >2); speil Fetsund-soner.",
     successMetric:
-      "Stabil drift på Fetsund + skriftlig/intern referanse som åpner Norrköping.",
+      "Fetsund stabil + Norrköping mirror-KPI innen 14 dager → betalt site #2.",
     objections: [
-      "Konsernstandard vs. lokal Fetsund-løsning",
-      "Inntekts-/scope-tall mangler i porteføljen inntil du leverer dem",
+      "Svensk site / annet innkjøpsspor",
+      "Norrköping plant manager ikke bekreftet",
+      "Fetsund-inntekter mangler i modellen inntil du leverer dem",
     ],
     nextStep:
-      "Motta inntekter + hva som er levert på Fetsund → oppdater commercial. Parallelt: intro Norrköping via Beck/Bockmühl.",
-    estimatedCameras: "8–20 (placeholder til tall kommer)",
+      "Motta Fetsund-inntekter/scope. Parallelt: Beck/Bockmühl intro til Norrköping — survey med Fetsund-clips.",
+    estimatedCameras: "20–45 flåte (Fetsund + Norrköping; placeholder)",
     multisite: {
       hubSite: "Fetsund (Veolia PET Norge) — LIVE KUNDE",
       expansionSites: [
@@ -908,65 +909,8 @@ export const accountPlans: AccountPlan[] = [
         "Øvrige Veolia PET Germany-sites i Europa",
       ],
       playbook:
-        "Fetsund som proof → Veolia PET Germany / site lead Norrköping → speil Echo+IRIS-pakke (jam + brann) til Sverige, deretter CH.",
+        "Fetsund proof → Germany HQ / Norrköping site lead → speil Echo+IRIS (jam + brann) til Sverige, deretter CH som site #3.",
       year2Sites: "Fetsund + Norrköping (+ vurdering Frauenfeld)",
-    },
-  },
-  {
-    companyId: "veolia-pet-svenska",
-    priority: "A",
-    thesis:
-      "Neste Veolia PET-site etter closa Fetsund. Norrköping food-grade rPET (~28–30 kt) med Returpack-sortering vegg-i-vegg — samme jam/brann-case som Norge, med konsern-referanse.",
-    plantReality:
-      "Hanholmsvägen 67, Norrköping. Drift siden 2006, modernisert for mer food-grade. Søster til Fetsund under Veolia PET Germany. Plant manager å bekrefte; Ostendarp ledet moderniseringsprosjekt.",
-    useCases: [
-      {
-        id: "jam",
-        fit: "primary",
-        angle:
-          "Samme bottle-to-bottle-linjer som Fetsund — stopp synlig på transport/vask/ekstruder.",
-      },
-      {
-        id: "fire_smoke",
-        fit: "primary",
-        angle: "Plastmottak og prosess — overfør Fetsund brann/røyk-oppsett.",
-      },
-      {
-        id: "overspill",
-        fit: "secondary",
-        angle: "Flakes/granulat-håndtering og overføringspunkter.",
-      },
-    ],
-    entryContact:
-      "Via Torben Beck / Stephan Bockmühl → site lead Norrköping (+ Ostendarp teknisk)",
-    buyingCommittee: [
-      "Plant manager Norrköping",
-      "Veolia PET Germany",
-      "Lokal HMS / vedlikehold",
-    ],
-    offer:
-      "Gratis 14-dagers Norrköping-pilot med Fetsund som referanse (jam + brann/røyk).",
-    pilotScope:
-      "14 dager gratis på kundens kameraer — Echo (+ Orin hvis >2 strømmer); speil Fetsund-soner.",
-    successMetric:
-      "Teknisk mirror av Fetsund-KPI innen 14 dager + beslutning om betalt site-avtale.",
-    objections: [
-      "Svensk site / annet språk og innkjøp",
-      "Plant manager ikke bekreftet ennå",
-      "Konsern vil kanskje standardisere senere",
-    ],
-    nextStep:
-      "Be Beck/Bockmühl om intro til Norrköping plant lead — book survey med Fetsund-clips som bevis.",
-    estimatedCameras: "10–24",
-    multisite: {
-      hubSite: "Norrköping (etter Fetsund-referanse)",
-      expansionSites: [
-        "Frauenfeld (RecyPET AG)",
-        "Andre Veolia PET Europe-anlegg",
-      ],
-      playbook:
-        "Norrköping = site #2 i Veolia PET-flåten → Germany HQ for Europe-standard (IRIS+Echo).",
-      year2Sites: "Norge + Sverige (+ 1 EU-site)",
     },
   },
 ];

@@ -128,10 +128,9 @@ export function PlantDirectory() {
           Kundeportefølje
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-stone-700">
-          Full plan per prospekt: kontakter, jam / overspill / brann-røyk,
-          multisite-skala, Echo + IRIS på kundens kameraer. Veolia PET Norge er
-          closa kunde — neste Norrköping. Oppdatert {formatResearchDate()}{" "}
-          (Europe/Oslo).
+          Multisite-prospekter: hub + ekspansjon, jam / overspill / brann-røyk,
+          Echo + IRIS på kundens kameraer. Veolia PET = Fetsund (kunde) →
+          Norrköping. Oppdatert {formatResearchDate()} (Europe/Oslo).
         </p>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

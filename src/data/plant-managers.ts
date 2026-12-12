@@ -854,40 +854,49 @@ export const companies: CompanyRecord[] = [
     ],
   },
   {
-    id: "veolia-pet-norge",
-    brand: "Veolia PET Norge",
-    legalName: "VEOLIA PET NORGE AS",
-    orgNr: "924 421 916",
-    form: "AS",
+    id: "veolia-pet",
+    brand: "Veolia PET",
+    legalName: "Veolia PET (Norge + Svenska + Europe)",
+    orgNr: "924 421 916 (NO) · SE-selskap",
+    form: "group",
     sector: "PET-gjenvinning / bottle-to-bottle",
     relationship: "customer",
-    sites: ["Fetsund (Heia) — PET-vask/flakes/granulat"],
+    sites: [
+      "Fetsund (Veolia PET Norge) — LIVE KUNDE",
+      "Norrköping (Veolia PET Svenska) — NESTE",
+      "Frauenfeld / RecyPET AG (CH) — senere",
+    ],
     relatedEntities: [
       {
-        name: "VEOLIA PET GERMANY GMBH",
-        orgNr: "—",
-        role: "100 % eier / Veolia PET-konsern",
+        name: "VEOLIA PET NORGE AS",
+        orgNr: "924 421 916",
+        role: "Closa kunde — Fetsund hub",
       },
       {
         name: "VEOLIA PET SVENSKA AB",
         orgNr: "—",
-        role: "Søsteranlegg Norrköping (neste site)",
+        role: "Neste site — Norrköping",
       },
       {
-        name: "RecyPET AG (Frauenfeld, CH)",
+        name: "VEOLIA PET GERMANY GMBH",
         orgNr: "—",
-        role: "Søsteranlegg i Veolia PET Europe",
+        role: "Eier / konsern",
+      },
+      {
+        name: "RecyPET AG (Frauenfeld)",
+        orgNr: "—",
+        role: "Søsteranlegg Sveits",
       },
     ],
     plantManagers: [
       {
         name: "Torben Beck",
         title: "Plant Manager / Daglig leder",
-        site: "Fetsund",
+        site: "Fetsund (Norge)",
         phone: "+47 994 91 113",
         confidence: "high",
         notes:
-          "Kunde — deal closa. Inntekter og leveranseomfang fylles inn når du gir tall. DL og plant manager.",
+          "Closa kunde. Inntekter og leveranseomfang fylles inn når du gir tall. Nøkkel for intro til Norrköping.",
         sources: [
           {
             label: "Proff – Veolia PET Norge",
@@ -908,7 +917,7 @@ export const companies: CompanyRecord[] = [
         title: "Styrets leder",
         site: "Veolia PET Germany / konsern",
         confidence: "high",
-        notes: "Konsern — relevant for multi-site til Sverige/Sveits.",
+        notes: "Konsern — multi-site Norge → Sverige → CH.",
         sources: [
           {
             label: "Proff – roller",
@@ -916,42 +925,13 @@ export const companies: CompanyRecord[] = [
           },
         ],
       },
-    ],
-  },
-  {
-    id: "veolia-pet-svenska",
-    brand: "Veolia PET Svenska",
-    legalName: "VEOLIA PET SVENSKA AB",
-    orgNr: "— (SE)",
-    form: "AS",
-    sector: "PET-gjenvinning / bottle-to-bottle",
-    relationship: "prospect",
-    sites: ["Norrköping — Hanholmsvägen 67 (food-grade rPET)"],
-    relatedEntities: [
-      {
-        name: "VEOLIA PET NORGE AS",
-        orgNr: "924 421 916",
-        role: "Søster — closa kunde / referanse Fetsund",
-      },
-      {
-        name: "VEOLIA PET GERMANY GMBH",
-        orgNr: "—",
-        role: "Eier / Veolia PET-konsern",
-      },
-      {
-        name: "AB Svenska Returpack",
-        orgNr: "—",
-        role: "Feedstock-partner (PET-sortering i nærheten)",
-      },
-    ],
-    plantManagers: [
       {
         name: "Plant / site lead Norrköping",
         title: "Plant Manager (å bekrefte)",
-        site: "Norrköping",
+        site: "Norrköping (Sverige)",
         confidence: "unknown",
         notes:
-          "Neste Veolia PET-site etter Fetsund. Bruk Torben Beck / Bockmühl som intro. Kapasitet ~28–30 kt/år food-grade rPET.",
+          "Neste site. Intro via Beck/Bockmühl. ~28–30 kt/år food-grade rPET.",
         sources: [
           {
             label: "Veolia PET Svenska",
@@ -966,10 +946,10 @@ export const companies: CompanyRecord[] = [
       {
         name: "Jan Ostendarp",
         title: "Prosjektleder modernisering (Veolia PET Germany)",
-        site: "Norrköping / Frauenfeld-prosjekter",
+        site: "Norrköping / Frauenfeld",
         confidence: "medium",
         notes:
-          "Styrte modernisering Norrköping/Frauenfeld (food-grade kapasitet). Mulig teknisk inngang.",
+          "Styrte modernisering Norrköping/Frauenfeld — teknisk inngang for speiling.",
         sources: [
           {
             label: "Veolia PET Europe modernisering",

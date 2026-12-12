@@ -317,26 +317,15 @@ export const accountCommercials: AccountCommercial[] = [
     notes: "Echo + Thor T4000. Kunde-kameraer.",
   },
   {
-    companyId: "veolia-pet-norge",
-    camerasLow: 6,
-    camerasBase: 12,
-    camerasHigh: 20,
-    echoCountBase: 1,
+    companyId: "veolia-pet",
+    camerasLow: 14,
+    camerasBase: 26,
+    camerasHigh: 44,
+    echoCountBase: 2,
     jetsonSku: "agx_orin",
-    jetsonCountBase: 1,
+    jetsonCountBase: 2,
     notes:
-      "CLOSA KUNDE (Fetsund). Placeholder-kameraer/HW til du gir faktiske inntekter og scope — tallene her er ikke endelige.",
-  },
-  {
-    companyId: "veolia-pet-svenska",
-    camerasLow: 8,
-    camerasBase: 14,
-    camerasHigh: 24,
-    echoCountBase: 1,
-    jetsonSku: "agx_orin",
-    jetsonCountBase: 1,
-    notes:
-      "Neste site etter Fetsund. Echo + AGX Orin. Speil Norge-oppsett; kunde-kameraer.",
+      "Ett multisite-prospekt: Fetsund live (placeholder til faktiske inntekter) + Norrköping neste. 2× Echo + 2× AGX Orin i base-flåte.",
   },
 ];
 
