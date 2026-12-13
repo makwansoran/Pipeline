@@ -84,15 +84,36 @@ function pickContact(
   return plantish ?? managers[0];
 }
 
+/** Canonical sellable hub per account — short site name for the sheet. */
+const HUB_SITE: Record<string, string> = {
+  maarud: "Disenå",
+  returkraft: "Kristiansand",
+  sorlandschips: "Mjåvann",
+  verdalskalk: "Tromsdalen",
+  plasto: "Åndalsnes",
+  glamox: "Molde",
+  fibo: "Lyngdal",
+  isola: "Eidanger",
+  finnfjord: "Finnsnes",
+  hoff: "Gjøvik",
+  leroy: "Austevoll",
+  "oslo-reg": "Klemetsrud",
+  sirkula: "Heggvin",
+  franzefoss: "Ballangen",
+  stena: "Holtskogen",
+  "veolia-pet-norge": "Fetsund",
+  "veolia-pet-sverige": "Norrköping",
+  recypet: "Frauenfeld",
+};
+
 function hubFor(companyId: string, plan: AccountPlan | undefined, sites: string[]): string {
+  if (HUB_SITE[companyId]) return HUB_SITE[companyId];
   const raw = plan?.multisite.hubSite ?? sites[0] ?? "";
-  // Drop "eller" alternatives — take first named site
-  const cleaned = raw
+  return raw
     .replace(/\s*[—–-].*$/, "")
     .replace(/\s+eller\s+.*/i, "")
     .replace(/\s*\(.*\)\s*$/, "")
-    .trim();
-  return cleaned || sites[0] || raw;
+    .trim() || sites[0] || raw;
 }
 
 function locationFor(
@@ -105,10 +126,9 @@ function locationFor(
     const ns = norm(s);
     return ns.includes(nHub) || nHub.includes(ns.split(" ")[0] ?? "");
   });
-  if (match && address) return `${match} · ${address}`;
   if (match) return match;
   if (address) return address;
-  return companySites.join("; ");
+  return hub;
 }
 
 const rows: SiteRow[] = [];
@@ -117,20 +137,8 @@ for (const c of companies) {
   const plan = getAccountPlan(c.id);
   if (!plan) continue;
 
-  let hub = hubFor(c.id, plan, c.sites);
+  const hub = hubFor(c.id, plan, c.sites);
   const contact = pickContact(c.plantManagers, plan, hub);
-
-  // Align site name to the chosen plant contact (not HQ / Germany / innsamling)
-  if (
-    contact?.site &&
-    !/konsern|germany|hq|overordnet|innsamling|styret/i.test(contact.site)
-  ) {
-    const short = contact.site
-      .replace(/\s*\(.*\)\s*/g, " ")
-      .split(/[/,·]/)[0]
-      ?.trim();
-    if (short && short.length < 40) hub = short;
-  }
 
   const isCustomer =
     c.relationship === "customer" ||
