@@ -46,7 +46,7 @@ export type CompanyRecord = {
 export const RESEARCH_AS_OF = "2026-12-12";
 
 export const companies: CompanyRecord[] = [
-  {
+{
     id: "maarud",
     brand: "Maarud",
     legalName: "MAARUD AS",
@@ -88,7 +88,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "returkraft",
     brand: "Returkraft",
     legalName: "RETURKRAFT AS",
@@ -130,7 +130,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "sorlandschips",
     brand: "Sørlandschips",
     legalName: "SØRLANDSCHIPS AS",
@@ -172,7 +172,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "verdalskalk",
     brand: "Verdalskalk",
     legalName: "VERDALSKALK AS",
@@ -269,7 +269,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "plasto",
     brand: "Plasto",
     legalName: "PLASTO AS",
@@ -323,7 +323,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "glamox",
     brand: "Glamox",
     legalName: "GLAMOX AS",
@@ -365,7 +365,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "fibo",
     brand: "Fibo",
     legalName: "FIBO AS",
@@ -418,7 +418,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "isola",
     brand: "Isola",
     legalName: "ISOLA AS",
@@ -483,7 +483,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "finnfjord",
     brand: "Finnfjord",
     legalName: "FINNFJORD AS",
@@ -516,7 +516,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "hoff",
     brand: "Hoff",
     legalName: "HOFF SA",
@@ -595,7 +595,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "leroy",
     brand: "Lerøy",
     legalName: "LERØY SEAFOOD GROUP ASA",
@@ -700,7 +700,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "oslo-reg",
     brand: "Oslo REG / Klemetsrud",
     legalName: "RENOVASJONS- OG GJENVINNINGSETATEN",
@@ -756,7 +756,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "sirkula",
     brand: "Sirkula",
     legalName: "SIRKULA IKS",
@@ -841,7 +841,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "franzefoss",
     brand: "Franzefoss Minerals",
     legalName: "FRANZEFOSS MINERALS AS",
@@ -939,7 +939,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "stena",
     brand: "Stena Recycling",
     legalName: "STENA RECYCLING AS",
@@ -1046,7 +1046,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "veolia-pet-norge",
     brand: "Veolia PET Norge",
     legalName: "VEOLIA PET NORGE AS",
@@ -1131,7 +1131,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "veolia-pet-sverige",
     brand: "Veolia PET Sverige",
     legalName: "VEOLIA PET SVENSKA AB",
@@ -1202,7 +1202,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "recypet",
     brand: "RecyPET",
     legalName: "RecyPET AG",
@@ -1265,7 +1265,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "interzero",
     brand: "Interzero",
     legalName: "Interzero Circular Solutions Germany GmbH",
@@ -1337,7 +1337,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "novelis",
     brand: "Novelis",
     legalName: "Novelis Inc. / Novelis Europe",
@@ -1381,7 +1381,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "reconomy",
     brand: "Reconomy",
     legalName: "Reconomy Group / Eurokey Recycling Ltd",
@@ -1439,7 +1439,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "cyclife",
     brand: "Cyclife",
     legalName: "Cyclife (EDF Group)",
@@ -1496,7 +1496,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "rdbplastic",
     brand: "RDB plastics GmbH",
     legalName: "RDB plastics GmbH (Interzero Material Supplies-kjede)",
@@ -1544,7 +1544,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "heidelberg",
     brand: "Heidelberg Materials",
     legalName: "Heidelberg Materials Sement Norge AS",
@@ -1586,82 +1586,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
-    id: "feld",
-    brand: "Maschinenbau Feld",
-    legalName: "Maschinen- und Industriebau FELD GmbH",
-    orgNr: "—",
-    form: "group",
-    sector: "Maskin / transportør / gripper",
-    sites: ["Oer / DE"],
-    address: "Oer, DE",
-    plantManagers: [
-      {
-        name: "Christian Rachler",
-        title: "Projektleiter",
-        site: "Oer",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "Maschinenbau Feld",
-            url: "https://maschinenbau-feld.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "igw",
-    brand: "IGW Ingenieure",
-    legalName: "IGW Ingenieure (Ingenieurgesellschaft Wetzstein)",
-    orgNr: "—",
-    form: "group",
-    sector: "Byggteknikk / TGA",
-    sites: ["Herrenberg"],
-    address: "Herrenberg, Baden-Württemberg, DE",
-    plantManagers: [
-      {
-        name: "Bogdan Lupu",
-        title: "Projektingenieur TGA",
-        site: "Herrenberg",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "IGW Ingenieure",
-            url: "https://igw-ingenieure.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "helios",
-    brand: "HELIOS Kunststofftechnik",
-    legalName: "HELIOS Gerätebau für Kunststofftechnik GmbH",
-    orgNr: "—",
-    form: "group",
-    sector: "Plast materialhåndtering",
-    sites: ["Rosenheim"],
-    address: "Rosenheim, DE",
-    plantManagers: [
-      {
-        name: "Werner Kaminsky",
-        title: "Marketingleiter",
-        site: "Rosenheim",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "HELIOS Kunststofftechnik",
-            url: "https://helios-systems.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
+{
     id: "prezero",
     brand: "PreZero International",
     legalName: "PreZero International",
@@ -1687,495 +1612,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
-    id: "abp",
-    brand: "ABP Maschinenbau",
-    legalName: "ABP Maschinenbau GmbH",
-    orgNr: "—",
-    form: "group",
-    sector: "Transportør / materialhåndtering / recycling",
-    sites: ["Magdeburg"],
-    address: "Magdeburg, DE",
-    plantManagers: [
-      {
-        name: "Axel Kapahnke",
-        title: "Leiter Konstruktion / Schweißaufsicht",
-        site: "Magdeburg",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "ABP Maschinenbau",
-            url: "https://abp-maschinenbau.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "aumund",
-    brand: "AUMUND Group",
-    legalName: "AUMUND Group",
-    orgNr: "—",
-    form: "group",
-    sector: "Bulk material handling",
-    sites: ["Rheinberg", "Global"],
-    address: "Rheinberg, DE",
-    plantManagers: [
-      {
-        name: "Pietro de Michieli",
-        title: "Managing Director",
-        site: "Rheinberg",
-        linkedin: "https://linkedin.com/in/pietro-de-michieli-b7a02645",
-        confidence: "high",
-        notes: "LinkedIn verifisert — CEO/MD AUMUND Group.",
-        sources: [
-          {
-            label: "AUMUND Group",
-            url: "https://aumund.com",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "brr",
-    brand: "BRR Baumaschinen",
-    legalName: "BRR - Baumaschinen Rhein-Ruhr GmbH",
-    orgNr: "—",
-    form: "group",
-    sector: "Anleggsmaskiner / handling",
-    sites: ["Herne"],
-    address: "Herne, DE",
-    plantManagers: [
-      {
-        name: "Sven Sauer",
-        title: "Geschäftsführer",
-        site: "Herne",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "BRR Baumaschinen",
-            url: "https://brr-baumaschinen.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "kraftanlagen",
-    brand: "Kraftanlagen Heidelberg",
-    legalName: "Kraftanlagen Heidelberg",
-    orgNr: "—",
-    form: "group",
-    sector: "Kjernekraft / prosessanlegg tjenester",
-    sites: ["Heidelberg"],
-    address: "Heidelberg, DE",
-    plantManagers: [
-      {
-        name: "Steffen Christmann",
-        title: "CEO Cyclife Germany / GF Kraftanlagen Heidelberg",
-        site: "Heidelberg / Cyclife Germany",
-        linkedin: "https://linkedin.com/in/steffen-christmann-a99510119",
-        confidence: "high",
-        notes: "LinkedIn verifisert. Kraftanlagen inn under Cyclife Germany juni 2026.",
-        sources: [
-          {
-            label: "Kraftanlagen Heidelberg",
-            url: "https://ka-heidelberg.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "stadler",
-    brand: "Stadler Anlagenbau",
-    legalName: "Stadler Anlagenbau GmbH",
-    orgNr: "—",
-    form: "group",
-    sector: "Automatiserte sorteringsanlegg (recycling)",
-    sites: ["Bottrop"],
-    address: "Bottrop, DE",
-    plantManagers: [
-      {
-        name: "Daniel Brei",
-        title: "Werksleiter",
-        site: "Altshausen (STADLER)",
-        linkedin: "https://linkedin.com/in/daniel-brei-a0730531b",
-        confidence: "high",
-        notes: "LinkedIn verifisert — Werksleiter STADLER Anlagenbau.",
-        sources: [
-          {
-            label: "Stadler Anlagenbau",
-            url: "https://w-stadler.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "terberg",
-    brand: "Terberg HS",
-    legalName: "Terberg HS GmbH",
-    orgNr: "—",
-    form: "group",
-    sector: "Avfallsbil / kommunal utstyr",
-    sites: ["Emstek"],
-    address: "Emstek, DE",
-    switchboard: "+49 4473 9310-0",
-    plantManagers: [
-      {
-        name: "Ulrich Zschenderlein",
-        title: "Managing Director",
-        site: "Emstek",
-        email: "u.zschenderlein@terberg.com",
-        phone: "+49 170 5649195",
-        linkedin: "https://linkedin.com/in/ulrich-zschenderlein-198926b6",
-        confidence: "high",
-        notes: "LinkedIn + mobil/e-post fra terberg-hs.de/kontakt.",
-        sources: [
-          {
-            label: "Terberg HS",
-            url: "https://terberg-hs.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "thiele",
-    brand: "THIELE",
-    legalName: "THIELE GmbH & Co. KG",
-    orgNr: "—",
-    form: "group",
-    sector: "Kjetting / transportør / bulk",
-    sites: ["Iserlohn"],
-    address: "Iserlohn, DE",
-    plantManagers: [
-      {
-        name: "Uwe Tillessen",
-        title: "Gruppenleiter Konstruktion Schüttgutprodukte",
-        site: "Iserlohn",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "THIELE",
-            url: "https://thiele.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "hubtex",
-    brand: "HUBTEX",
-    legalName: "HUBTEX Maschinenbau GmbH & Co. KG",
-    orgNr: "—",
-    form: "group",
-    sector: "Spesialtruck / materialhåndtering",
-    sites: ["Fulda"],
-    address: "Fulda, DE",
-    plantManagers: [
-      {
-        name: "Juan Cantalejo",
-        title: "Länderverkaufsleiter",
-        site: "Fulda / DE",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "HUBTEX",
-            url: "https://hubtex.com/de-de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "hannen-stein",
-    brand: "Hannen und Stein",
-    legalName: "Hannen und Stein GmbH & Co. KG",
-    orgNr: "—",
-    form: "group",
-    sector: "Teknisk industriforsyning",
-    sites: ["Krefeld"],
-    address: "Krefeld, DE",
-    plantManagers: [
-      {
-        name: "Nils Christall",
-        title: "Geschäftsführer",
-        site: "Krefeld",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "Hannen und Stein",
-            url: "https://hannen-und-stein.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "eceon",
-    brand: "ECEON Robotics",
-    legalName: "ECEON Robotics",
-    orgNr: "—",
-    form: "group",
-    sector: "Mobile roboter / materialhåndtering",
-    sites: ["Köln"],
-    address: "Köln, DE",
-    plantManagers: [
-      {
-        name: "Krasimir Milchev",
-        title: "Managing Director & CTO",
-        site: "Köln",
-        linkedin: "https://linkedin.com/in/krasi-milchev",
-        confidence: "high",
-        notes: "LinkedIn verifisert — MD & CTO ECEON.",
-        sources: [
-          {
-            label: "ECEON Robotics",
-            url: "https://eceon.tech",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "kordel",
-    brand: "Kordel Antriebstechnik",
-    legalName: "Kordel Antriebstechnik GmbH",
-    orgNr: "—",
-    form: "group",
-    sector: "Drivsystem / gear",
-    sites: ["Olfen"],
-    address: "Olfen, DE",
-    plantManagers: [
-      {
-        name: "Lars Schultejann",
-        title: "Technische Betriebsleitung",
-        site: "Olfen",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "Kordel Antriebstechnik",
-            url: "https://kordel.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "meier-ratio",
-    brand: "MEIER-RATIO",
-    legalName: "MEIER-RATIO GmbH",
-    orgNr: "—",
-    form: "group",
-    sector: "Hook loader / container handling",
-    sites: ["Dessau"],
-    address: "Dessau, Sachsen-Anhalt, DE",
-    switchboard: "+49 340 260460",
-    plantManagers: [
-      {
-        name: "Henning Meier",
-        title: "CEO",
-        site: "Dessau",
-        email: "info@meier-ratio.com",
-        phone: "+49 340 260460",
-        linkedin: "https://linkedin.com/in/henning-meier-0a713b154",
-        confidence: "high",
-        notes: "LinkedIn + firmatelefon/e-post fra impressum.",
-        sources: [
-          {
-            label: "MEIER-RATIO",
-            url: "https://meier-ratio.com",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "viastore",
-    brand: "viastore GROUP",
-    legalName: "viastore GROUP (Toyota Automated Logistics)",
-    orgNr: "—",
-    form: "group",
-    sector: "Lagerautomasjon",
-    sites: ["Stuttgart"],
-    address: "Stuttgart, DE",
-    plantManagers: [
-      {
-        name: "Annette Josefine Vogt",
-        title: "Product Owner",
-        site: "Stuttgart",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "viastore GROUP",
-            url: "https://viastore.com",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "jost",
-    brand: "JOST World",
-    legalName: "JOST World",
-    orgNr: "—",
-    form: "group",
-    sector: "Kjøretøy / hydraulikk / logistikk",
-    sites: ["Neu-Isenburg"],
-    address: "Neu-Isenburg, DE",
-    plantManagers: [
-      {
-        name: "Oliver Thomas",
-        title: "Head of Warehouse Operations",
-        site: "Neu-Isenburg",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "JOST World",
-            url: "https://jost-world.com",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "franken-sohn",
-    brand: "Franken & Sohn",
-    legalName: "Franken & Sohn",
-    orgNr: "—",
-    form: "group",
-    sector: "Metall / maskinbygging",
-    sites: ["Emden"],
-    address: "Emden, DE",
-    plantManagers: [
-      {
-        name: "Matthias Iken",
-        title: "Geschäftsführer",
-        site: "Emden",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "Franken & Sohn",
-            url: "https://franken-sohn.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "columbus-mckinnon",
-    brand: "Columbus McKinnon",
-    legalName: "Columbus McKinnon (Yale DE)",
-    orgNr: "—",
-    form: "group",
-    sector: "Løft / motion control",
-    sites: ["Wuppertal"],
-    address: "Wuppertal, DE",
-    plantManagers: [
-      {
-        name: "Anne Lungwitz",
-        title: "Director, Technical Infrastructure EMEA",
-        site: "EMEA / Wuppertal",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "Columbus McKinnon",
-            url: "https://columbusmckinnon.com/de/yale",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "seh",
-    brand: "SEH Engineering",
-    legalName: "SEH Engineering GmbH",
-    orgNr: "—",
-    form: "group",
-    sector: "Engineering / reconstruction",
-    sites: ["Hannover"],
-    address: "Hannover, DE",
-    plantManagers: [
-      {
-        name: "Martin Seidel",
-        title: "Technischer Leiter, Prokurist",
-        site: "Hannover",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "SEH Engineering",
-            url: "https://seh-engineering.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "kasto",
-    brand: "KASTO",
-    legalName: "KASTO Maschinenbau GmbH & Co. KG",
-    orgNr: "—",
-    form: "group",
-    sector: "Sag / metallager / handling",
-    sites: ["Achern"],
-    address: "Achern, DE",
-    plantManagers: [
-      {
-        name: "Andreas Fink",
-        title: "Werkleiter | Plant Manager & Senior Director",
-        site: "Schalkau (KASTO)",
-        linkedin: "https://linkedin.com/in/andreasfink2",
-        confidence: "high",
-        notes: "LinkedIn verifisert — produksjonssted Schalkau.",
-        sources: [
-          {
-            label: "KASTO",
-            url: "https://kasto.com/uk/home.html",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "hpc",
-    brand: "HPC AG",
-    legalName: "GINGER HPC / HPC AG",
-    orgNr: "—",
-    form: "group",
-    sector: "Miljø / geoteknikk / avfall",
-    sites: ["Harburg (Schwaben)"],
-    address: "Harburg (Schwaben), Bavaria, DE",
-    plantManagers: [
-      {
-        name: "Florian Schnetzer",
-        title: "Senior Consultant",
-        site: "Harburg",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "HPC AG",
-            url: "https://hpc.ag",
-          },
-        ],
-      },
-    ],
-  },
-  {
+{
     id: "currenta",
     brand: "CURRENTA GRUPPE",
     legalName: "CURRENTA GRUPPE",
@@ -2200,259 +1637,8 @@ export const companies: CompanyRecord[] = [
         ],
       },
     ],
-  },
-  {
-    id: "ssi-schaefer",
-    brand: "SSI SCHÄFER",
-    legalName: "SSI SCHÄFER Group",
-    orgNr: "—",
-    form: "group",
-    sector: "Lager / intralogistikk",
-    sites: ["Malmö / SE", "Global"],
-    address: "Malmö, SE",
-    plantManagers: [
-      {
-        name: "Roman Dienst",
-        title: "Product Owner Storage",
-        site: "Malmö / Storage",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "SSI SCHÄFER",
-            url: "https://ssi-schaefer.com",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "coperion",
-    brand: "Coperion",
-    legalName: "Coperion",
-    orgNr: "—",
-    form: "group",
-    sector: "Compounding / ekstrudering / material handling",
-    sites: ["Weingarten"],
-    address: "Weingarten, Baden-Württemberg, DE",
-    plantManagers: [
-      {
-        name: "Ulrich Bartel",
-        title: "Retired President Coperion",
-        site: "Weingarten",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "Coperion",
-            url: "https://coperion.com",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "element-logic",
-    brand: "Element Logic",
-    legalName: "Element Logic",
-    orgNr: "—",
-    form: "group",
-    sector: "Lagerautomasjon (AutoStore)",
-    sites: ["Kløfta / NO"],
-    address: "Kløfta, NO",
-    plantManagers: [
-      {
-        name: "Martin Hennig",
-        title: "IT Project Manager",
-        site: "Kløfta",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "Element Logic",
-            url: "https://elementlogic.net",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "k-hartwall",
-    brand: "K.Hartwall",
-    legalName: "K.Hartwall",
-    orgNr: "—",
-    form: "group",
-    sector: "Logistikkutstyr / supply chain",
-    sites: ["Helsinki"],
-    address: "Helsinki, Finland",
-    plantManagers: [
-      {
-        name: "Anastasiia Heiko",
-        title: "Logistics Coordinator",
-        site: "Helsinki",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "K.Hartwall",
-            url: "https://k-hartwall.com",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "newcold",
-    brand: "NewCold",
-    legalName: "NewCold",
-    orgNr: "—",
-    form: "group",
-    sector: "Automatisert kaldlager",
-    sites: ["Helsingborg / SE", "Global cold chain"],
-    address: "Helsingborg, SE · HQ Breda NL",
-    plantManagers: [
-      {
-        name: "Tobias Niedick",
-        title: "HR Manager Germany",
-        site: "Germany",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "NewCold",
-            url: "https://newcold.com",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "kloeckner",
-    brand: "Klöckner & Co",
-    legalName: "Klöckner & Co SE",
-    orgNr: "—",
-    form: "group",
-    sector: "Stål / metall / prosessering",
-    sites: ["Düsseldorf", "EU/US lagre og verk"],
-    address: "Düsseldorf, DE",
-    plantManagers: [
-      {
-        name: "Guido Kerkhoff",
-        title: "CEO",
-        site: "Düsseldorf HQ",
-        linkedin: "https://linkedin.com/in/guido-kerkhoff",
-        confidence: "high",
-        notes: "LinkedIn verifisert — CEO Klöckner & Co SE.",
-        sources: [
-          {
-            label: "Klöckner & Co",
-            url: "https://kloeckner.com",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "toyota-mh",
-    brand: "Toyota Material Handling DE",
-    legalName: "Toyota Material Handling Deutschland",
-    orgNr: "—",
-    form: "group",
-    sector: "Truck / logistikkløsninger",
-    sites: ["Deutschland"],
-    address: "Deutschland",
-    plantManagers: [
-      {
-        name: "Alona Khalizeva",
-        title: "Head of Logistics Solutions Integration",
-        site: "Deutschland",
-        linkedin: "https://linkedin.com/in/khalizeva",
-        confidence: "high",
-        notes: "LinkedIn verifisert — Head of Logistics Solutions Integration TMHDE.",
-        sources: [
-          {
-            label: "Toyota Material Handling DE",
-            url: "https://toyota-forklifts.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "wfe-ennepe",
-    brand: "WF Ennepe-Ruhr",
-    legalName: "Wirtschaftsförderung Ennepe-Ruhr",
-    orgNr: "—",
-    form: "group",
-    sector: "Næringsutvikling / partnerkanal",
-    sites: ["Ennepe-Ruhr"],
-    address: "Ennepe-Ruhr, DE",
-    plantManagers: [
-      {
-        name: "Carolin Kipp",
-        title: "Innovations- & Medienmanagement",
-        site: "Ennepe-Ruhr",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "WF Ennepe-Ruhr",
-            url: "https://en-agentur.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "berlin-consult",
-    brand: "BC Berlin-Consult",
-    legalName: "BC Berlin-Consult GmbH",
-    orgNr: "—",
-    form: "group",
-    sector: "Miljøkonsulent",
-    sites: ["Berlin"],
-    address: "Berlin, DE",
-    plantManagers: [
-      {
-        name: "Sameh Mahmoud",
-        title: "Senior Environmental Consultant",
-        site: "Berlin",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "BC Berlin-Consult",
-            url: "https://berlin-consult.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "lpr",
-    brand: "LPR - La Palette Rouge",
-    legalName: "LPR - La Palette Rouge",
-    orgNr: "—",
-    form: "group",
-    sector: "Pall-pool / transportlogistikk",
-    sites: ["Europa"],
-    address: "Europa",
-    plantManagers: [
-      {
-        name: "Gernot Nett",
-        title: "Delivery & Transport Organizer",
-        site: "DE / EU",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
-        sources: [
-          {
-            label: "LPR - La Palette Rouge",
-            url: "https://lpr.eu",
-          },
-        ],
-      },
-    ],
-  },
+  }
+
 ];
 
 export function confidenceLabel(c: Confidence): string {
