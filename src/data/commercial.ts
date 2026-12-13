@@ -34,6 +34,29 @@ export function revenuePerSiteYear1(): number {
   return sitePackage.oppstartNok + sitePackage.lisensYearNok;
 }
 
+/** What the customer buys for one operating site (ex MVA). */
+export const sitePackageLines = [
+  {
+    id: "oppstart",
+    label: "Oppstart",
+    detail: `inkl. Echo ${sitePackage.echoSellNok.toLocaleString("nb-NO")} kr`,
+    amountNok: sitePackage.oppstartNok,
+  },
+  {
+    id: "lisens",
+    label: "Lisens år 1",
+    detail: `${sitePackage.lisensMonthNok.toLocaleString("nb-NO")} kr/mnd · faktureres årlig`,
+    amountNok: sitePackage.lisensYearNok,
+  },
+] as const;
+
+export const sitePackageIncludes = [
+  `Inntil ${sitePackage.camerasIncluded} kamera (kunden eier kameraene)`,
+  "Echo-edge inkludert i oppstart",
+  `Jetson kjøpes av Spectr (COGS ${sitePackage.jetsonCogsLowNok / 1000}–${sitePackage.jetsonCogsHighNok / 1000}k — ikke på faktura)`,
+  `${sitePackage.pilotDays} dagers gratis pilot før kjøp`,
+] as const;
+
 export const rates = {
   ...sitePackage,
   pilotCustomerPriceNok: 0,
@@ -674,9 +697,17 @@ export function getAccountRevenue(
 function buildAccountRevenue(ac: AccountCommercial): AccountRevenue {
   const plan = accountPlans.find((p) => p.companyId === ac.companyId)!;
   const company = getCompany(ac.companyId)!;
-  const low = buildScenario(ac, "low");
-  const base = buildScenario(ac, "base");
-  const high = buildScenario(ac, "high");
+  // Pricing is per operating site — listed sites are the source of truth.
+  const operated = Math.max(1, company.sites.length);
+  const acSites: AccountCommercial = {
+    ...ac,
+    sitesLow: Math.min(ac.sitesLow, operated) || 1,
+    sitesBase: operated,
+    sitesHigh: Math.max(ac.sitesHigh, operated),
+  };
+  const low = buildScenario(acSites, "low");
+  const base = buildScenario(acSites, "base");
+  const high = buildScenario(acSites, "high");
   const winProb =
     company.relationship === "customer" ? 1 : sitePackage.winProb[plan.priority];
   return {
@@ -684,7 +715,7 @@ function buildAccountRevenue(ac: AccountCommercial): AccountRevenue {
     brand: company.brand,
     priority: plan.priority,
     winProb,
-    commercial: ac,
+    commercial: acSites,
     low,
     base,
     high,

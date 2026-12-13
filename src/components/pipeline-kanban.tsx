@@ -16,6 +16,9 @@ import {
   formatNok,
   formatNokMillions,
   revenuePerSiteYear1,
+  sitePackage,
+  sitePackageIncludes,
+  sitePackageLines,
 } from "@/data/commercial";
 import { useCaseLabel } from "@/data/business-plan";
 import { cn } from "cn";
@@ -107,12 +110,12 @@ export function PipelineKanban() {
           </h1>
         </div>
         <div className="flex flex-wrap gap-2 text-sm">
+          <Stat label="Pris / site" value={formatNok(perSite)} />
           <Stat
-            label="Potensial"
+            label="Sum alle sites"
             value={formatNokMillions(pipelineValue)}
           />
           <Stat label="Kunde" value={String(customerCount)} />
-          <Stat label="/ site" value={formatNok(perSite)} />
         </div>
       </header>
 
@@ -263,20 +266,29 @@ function KanbanCard({
         </span>
       </div>
 
-      <p className="mt-1 font-mono text-[11px] text-[#1e1f2b]">
-        {card.saleBaseLabel}
-        {card.rev.commercial.invoiceOverride && (
-          <span className="text-[#8a8a92]">
-            {" "}
-            · deretter{" "}
+      {card.rev.commercial.invoiceOverride ? (
+        <>
+          <p className="mt-1 font-mono text-[11px] text-[#1e1f2b]">
+            {formatNok(card.rev.commercial.invoiceOverride.year1Nok)} / site
+          </p>
+          <p className="truncate text-[10px] text-[#8a8a92]">
+            deretter{" "}
             {formatNok(card.rev.commercial.invoiceOverride.recurringYearNok)}
-            /år
-          </span>
-        )}
-      </p>
-      <p className="truncate text-[10px] text-[#8a8a92]">
-        {card.siteCount} anlegg · {card.contactName}
-      </p>
+            /år · {card.contactName}
+          </p>
+        </>
+      ) : (
+        <>
+          <p className="mt-1 font-mono text-[11px] text-[#1e1f2b]">
+            {formatNok(card.perSite)} / site
+          </p>
+          <p className="truncate text-[10px] text-[#8a8a92]">
+            {card.siteCount} site
+            {card.siteCount === 1 ? "" : "s"} → {card.saleBaseLabel} ·{" "}
+            {card.contactName}
+          </p>
+        </>
+      )}
 
       <button
         type="button"
@@ -344,35 +356,12 @@ function PlanSheet({
         </div>
 
         <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-4">
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            <MiniStat
-              label={
-                card.rev.commercial.invoiceOverride ? "Fakturert i år" : "År 1 base"
-              }
-              value={card.saleBaseLabel}
-            />
-            <MiniStat
-              label={
-                card.rev.commercial.invoiceOverride
-                  ? "Neste år (lisens)"
-                  : "År 1 high"
-              }
-              value={
-                card.rev.commercial.invoiceOverride
-                  ? formatNok(card.rev.commercial.invoiceOverride.recurringYearNok)
-                  : card.saleHigh > card.saleBase
-                    ? card.saleHighLabel
-                    : card.saleBaseLabel
-              }
-            />
-            <MiniStat
-              label="Sites base / high"
-              value={`${card.rev.commercial.sitesBase} / ${card.rev.commercial.sitesHigh}`}
-            />
-          </div>
-
-          {card.rev.commercial.invoiceOverride && (
-            <Section title="Fakturalinjer i år">
+          <Section title="Pris per site (ikke per selskap)">
+            <p className="mb-3 text-sm text-[#5c5c62]">
+              Vi selger én IRIS-pakke per anlegg de opererer. Selskapet er
+              bare samlingen av sites.
+            </p>
+            {card.rev.commercial.invoiceOverride ? (
               <ul className="space-y-1.5">
                 {card.rev.commercial.invoiceOverride.lines.map((line) => (
                   <li
@@ -386,14 +375,98 @@ function PlanSheet({
                   </li>
                 ))}
                 <li className="flex justify-between px-3 pt-1 text-sm font-medium">
-                  <span>Sum i år</span>
+                  <span>Sum site år 1</span>
                   <span className="font-mono">
                     {formatNok(card.rev.commercial.invoiceOverride.year1Nok)}
                   </span>
                 </li>
+                <li className="flex justify-between px-3 text-sm text-[#5c5c62]">
+                  <span>Neste år (lisens)</span>
+                  <span className="font-mono">
+                    {formatNok(
+                      card.rev.commercial.invoiceOverride.recurringYearNok,
+                    )}
+                    /år
+                  </span>
+                </li>
               </ul>
-            </Section>
-          )}
+            ) : (
+              <>
+                <ul className="space-y-1.5">
+                  {sitePackageLines.map((line) => (
+                    <li
+                      key={line.id}
+                      className="flex items-start justify-between gap-3 rounded-md border border-[#e6e6e8] bg-white px-3 py-2 text-sm"
+                    >
+                      <span>
+                        <span className="text-[#1e1f2b]">{line.label}</span>
+                        <span className="mt-0.5 block text-xs text-[#8a8a92]">
+                          {line.detail}
+                        </span>
+                      </span>
+                      <span className="shrink-0 font-mono text-[#1e1f2b]">
+                        {formatNok(line.amountNok)}
+                      </span>
+                    </li>
+                  ))}
+                  <li className="flex justify-between px-3 pt-1 text-sm font-medium">
+                    <span>Sum / site år 1</span>
+                    <span className="font-mono">{formatNok(card.perSite)}</span>
+                  </li>
+                  <li className="flex justify-between px-3 text-sm text-[#5c5c62]">
+                    <span>Lisens deretter</span>
+                    <span className="font-mono">
+                      {formatNok(sitePackage.lisensYearNok)}/år
+                    </span>
+                  </li>
+                </ul>
+                <ul className="mt-3 space-y-1 text-xs text-[#8a8a92]">
+                  {sitePackageIncludes.map((item) => (
+                    <li key={item}>· {item}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </Section>
+
+          <Section title={`Sites de opererer (${card.sites.length})`}>
+            <ul className="space-y-1.5">
+              {card.sites.map((site) => (
+                <li
+                  key={site}
+                  className="flex items-start justify-between gap-3 rounded-md border border-[#e6e6e8] bg-white px-3 py-2 text-sm"
+                >
+                  <span className="text-[#1e1f2b]">{site}</span>
+                  <span className="shrink-0 font-mono text-[#1e1f2b]">
+                    {card.rev.commercial.invoiceOverride
+                      ? formatNok(
+                          card.rev.commercial.invoiceOverride.year1Nok,
+                        )
+                      : formatNok(card.perSite)}
+                  </span>
+                </li>
+              ))}
+              <li className="flex justify-between px-3 pt-1 text-sm font-medium">
+                <span>
+                  {card.sites.length} ×{" "}
+                  {card.rev.commercial.invoiceOverride
+                    ? formatNok(card.rev.commercial.invoiceOverride.year1Nok)
+                    : formatNok(card.perSite)}
+                </span>
+                <span className="font-mono">{card.saleBaseLabel}</span>
+              </li>
+            </ul>
+            {card.rev.commercial.sitesHigh > card.sites.length && (
+              <p className="mt-2 text-xs text-[#8a8a92]">
+                Oppside: opptil {card.rev.commercial.sitesHigh} sites →{" "}
+                {card.saleHighLabel} (år 1)
+              </p>
+            )}
+            <p className="mt-2 text-xs text-[#8a8a92]">
+              Hub: {card.hubSite} · Utvid: {card.expansionSites.join(", ")}
+            </p>
+            <p className="text-xs text-[#8a8a92]">Playbook: {card.playbook}</p>
+          </Section>
 
           <Section title="Status">
             <div className="flex flex-wrap gap-1.5">
@@ -437,23 +510,6 @@ function PlanSheet({
                 value={card.objections.join(" · ") || "—"}
               />
             </dl>
-          </Section>
-
-          <Section title={`Anlegg (${card.sites.length})`}>
-            <ul className="grid gap-1.5 sm:grid-cols-2">
-              {card.sites.map((site) => (
-                <li
-                  key={site}
-                  className="rounded-md border border-[#e6e6e8] bg-white px-3 py-2 text-sm text-[#1e1f2b]"
-                >
-                  {site}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2 text-xs text-[#8a8a92]">
-              Hub: {card.hubSite} · Utvid: {card.expansionSites.join(", ")}
-            </p>
-            <p className="text-xs text-[#8a8a92]">Playbook: {card.playbook}</p>
           </Section>
 
           <Section title="Kontakter">
