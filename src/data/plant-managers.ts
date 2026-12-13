@@ -31,6 +31,8 @@ export type CompanyRecord = {
   form: "AS" | "ASA" | "SA" | "IKS" | "municipal" | "group";
   sector: string;
   sites: string[];
+  /** Domain used for logo lookup (Clearbit / favicon). */
+  logoDomain?: string;
   /** Primary visit / HQ address when known. */
   address?: string;
   switchboard?: string;
@@ -42,12 +44,24 @@ export type CompanyRecord = {
   plantManagers: PlantContact[];
 };
 
+/** Logo image URL for a company (Clearbit, with Google favicon fallback in UI). */
+export function companyLogoUrl(company: CompanyRecord): string | undefined {
+  if (!company.logoDomain) return undefined;
+  return `https://logo.clearbit.com/${company.logoDomain}`;
+}
+
+export function companyLogoFallback(company: CompanyRecord): string | undefined {
+  if (!company.logoDomain) return undefined;
+  return `https://www.google.com/s2/favicons?domain=${company.logoDomain}&sz=128`;
+}
+
 export const RESEARCH_AS_OF = "2026-12-12";
 
 export const companies: CompanyRecord[] = [
   {
     id: "maarud",
     brand: "Maarud",
+    logoDomain: "maarud.no",
     legalName: "MAARUD AS",
     orgNr: "992 873 108",
     form: "AS",
@@ -90,6 +104,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "returkraft",
     brand: "Returkraft",
+    logoDomain: "returkraft.no",
     legalName: "RETURKRAFT AS",
     orgNr: "991 590 463",
     form: "AS",
@@ -132,6 +147,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "sorlandschips",
     brand: "Sørlandschips",
+    logoDomain: "sorlandschips.no",
     legalName: "SØRLANDSCHIPS AS",
     orgNr: "990 379 491",
     form: "AS",
@@ -174,6 +190,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "verdalskalk",
     brand: "Verdalskalk",
+    logoDomain: "franzefoss.no",
     legalName: "VERDALSKALK AS",
     orgNr: "959 959 625",
     form: "AS",
@@ -271,6 +288,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "plasto",
     brand: "Plasto",
+    logoDomain: "plasto.no",
     legalName: "PLASTO AS",
     orgNr: "946 951 501",
     form: "AS",
@@ -325,6 +343,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "glamox",
     brand: "Glamox",
+    logoDomain: "glamox.com",
     legalName: "GLAMOX AS",
     orgNr: "912 007 782",
     form: "AS",
@@ -367,6 +386,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "fibo",
     brand: "Fibo",
+    logoDomain: "fibo.no",
     legalName: "FIBO AS",
     orgNr: "964 193 991",
     form: "AS",
@@ -420,6 +440,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "isola",
     brand: "Isola",
+    logoDomain: "isola.no",
     legalName: "ISOLA AS",
     orgNr: "928 764 745",
     form: "AS",
@@ -485,6 +506,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "finnfjord",
     brand: "Finnfjord",
+    logoDomain: "finnfjord.no",
     legalName: "FINNFJORD AS",
     orgNr: "934 039 254",
     form: "AS",
@@ -518,6 +540,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "hoff",
     brand: "Hoff",
+    logoDomain: "hoff.no",
     legalName: "HOFF SA",
     orgNr: "940 379 016",
     form: "SA",
@@ -597,6 +620,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "leroy",
     brand: "Lerøy",
+    logoDomain: "leroyseafood.com",
     legalName: "LERØY SEAFOOD GROUP ASA",
     orgNr: "975 350 940",
     form: "ASA",
@@ -702,6 +726,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "oslo-reg",
     brand: "Oslo REG / Klemetsrud",
+    logoDomain: "oslo.kommune.no",
     legalName: "RENOVASJONS- OG GJENVINNINGSETATEN",
     orgNr: "923 954 791",
     form: "municipal",
@@ -758,6 +783,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "sirkula",
     brand: "Sirkula",
+    logoDomain: "sirkula.no",
     legalName: "SIRKULA IKS",
     orgNr: "916 923 082",
     form: "IKS",
@@ -843,6 +869,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "franzefoss",
     brand: "Franzefoss Minerals",
+    logoDomain: "franzefoss.no",
     legalName: "FRANZEFOSS MINERALS AS",
     orgNr: "882 153 002",
     form: "AS",
@@ -941,6 +968,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "stena",
     brand: "Stena Recycling",
+    logoDomain: "stenarecycling.com",
     legalName: "STENA RECYCLING AS",
     orgNr: "983 594 506",
     form: "AS",
@@ -1048,6 +1076,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "veolia-pet-norge",
     brand: "Veolia PET Norge",
+    logoDomain: "veolia.com",
     legalName: "VEOLIA PET NORGE AS",
     orgNr: "924 421 916",
     form: "AS",
@@ -1133,6 +1162,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "veolia-pet-sverige",
     brand: "Veolia PET Sverige",
+    logoDomain: "veolia.com",
     legalName: "VEOLIA PET SVENSKA AB",
     orgNr: "— (SE)",
     form: "AS",
@@ -1204,6 +1234,7 @@ export const companies: CompanyRecord[] = [
   {
     id: "recypet",
     brand: "RecyPET",
+    logoDomain: "veolia.com",
     legalName: "RecyPET AG",
     orgNr: "— (CH)",
     form: "AS",
@@ -1259,6 +1290,272 @@ export const companies: CompanyRecord[] = [
           {
             label: "Veolia PET Europe",
             url: "https://www.veolia.de/solutions/PET-Recycling-in-Europa",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "interzero",
+    brand: "Interzero",
+    legalName: "Interzero Circular Solutions Germany GmbH",
+    orgNr: "— (DE)",
+    form: "group",
+    sector: "Plastgjenvinning / sortering / circular economy",
+    logoDomain: "interzero.de",
+    sites: [
+      "Liebenau (PET bottle-to-bottle)",
+      "Eisenhüttenstadt (plastgjenvinning)",
+      "Berlin / Braunschweig sortering",
+      "Oberhausen (pantetelling)",
+    ],
+    address: "Köln / Berlin HQ · anlegg i DE",
+    plantManagers: [
+      {
+        name: "Oscar Fernando Heredia Lazarin",
+        title: "Production Manager / PET",
+        site: "Liebenau",
+        confidence: "high",
+        linkedin: "https://linkedin.com/in/oscar-heredia-25ba81104",
+        notes: "PET-anlegg Liebenau — bottle-to-bottle.",
+        sources: [
+          {
+            label: "Interzero CIRCLE / Liebenau",
+            url: "https://www.interzero.de/",
+          },
+        ],
+      },
+      {
+        name: "Marcel Thor",
+        title: "Managing Director / Plant Manager",
+        site: "Eisenhüttenstadt",
+        confidence: "high",
+        notes: "Interzero Plastics Processing — Eisenhüttenstadt.",
+        sources: [
+          {
+            label: "Interzero Eisenhüttenstadt",
+            url: "https://www.interzero.de/en/blog/detail/interzero-site-eisenhuettenstadt-celebrating-its-30th-anniversary/",
+          },
+        ],
+      },
+      {
+        name: "Björn Schwich",
+        title: "Geschäftsführer / Head of Operations",
+        site: "Interzero Plastics Sorting",
+        confidence: "medium",
+        linkedin: "https://linkedin.com/in/bj%C3%B6rn-schwich-499629273",
+        sources: [
+          {
+            label: "LinkedIn – Björn Schwich",
+            url: "https://linkedin.com/in/bj%C3%B6rn-schwich-499629273",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "novelis",
+    brand: "Novelis",
+    legalName: "Novelis Inc. / Novelis Europe",
+    orgNr: "— (US/EU)",
+    form: "group",
+    sector: "Aluminiumgjenvinning / flatvals",
+    logoDomain: "novelis.com",
+    sites: [
+      "Latchford, UK (UBC-gjenvinning)",
+      "Nachterstedt, DE (Europas største Al-gjenvinning)",
+      "Voerde / Neuss, DE",
+      "Pieve, IT",
+    ],
+    address: "Europe HQ Zürich · Latchford WA4 1NN",
+    plantManagers: [
+      {
+        name: "Allan Sweeney",
+        title: "Plant Manager",
+        site: "Latchford Recycling Centre",
+        confidence: "high",
+        linkedin: "https://linkedin.com/in/allan-sweeney-333b147",
+        notes: "UBC-ekspansjon Latchford. Infinitum-partner for NO-bokser.",
+        sources: [
+          {
+            label: "Novelis Latchford",
+            url: "https://www.novelisrecycling.co.uk/",
+          },
+        ],
+      },
+      {
+        name: "Christian Grossmann",
+        title: "Plant Manager",
+        site: "Nachterstedt",
+        confidence: "high",
+        linkedin: "https://linkedin.com/in/christian-grossmann-71469872",
+        sources: [
+          {
+            label: "Novelis Nachterstedt",
+            url: "https://novelis.com/locations/",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "reconomy",
+    brand: "Reconomy",
+    legalName: "Reconomy Group / Eurokey Recycling Ltd",
+    orgNr: "— (UK)",
+    form: "group",
+    sector: "Circular economy / plastgjenvinning (Eurokey)",
+    logoDomain: "reconomy.com",
+    sites: [
+      "Kettering (Eurokey sortering)",
+      "Corby (nytt plastgjenvinningsanlegg)",
+    ],
+    address: "Unit 1 Linthorpe Way, Cransley Park, Kettering NN14 1EZ",
+    switchboard: "+44 (0) 1455 615 166",
+    plantManagers: [
+      {
+        name: "M. Zubair Bajwa",
+        title: "Operations Director (Eurokey)",
+        site: "Kettering / Corby",
+        confidence: "high",
+        email: "info@eurokeyrecycling.com",
+        linkedin: "https://linkedin.com/in/m-zubair-bajwa-49120310a",
+        sources: [
+          {
+            label: "Eurokey Corby",
+            url: "https://www.eurokeyrecycling.com/",
+          },
+        ],
+      },
+      {
+        name: "Lewis Goddard",
+        title: "Site Operations Manager",
+        site: "Kettering",
+        confidence: "medium",
+        linkedin: "https://linkedin.com/in/lewis-goddard-b3263b179",
+        sources: [
+          {
+            label: "Eurokey contact",
+            url: "https://www.eurokeyrecycling.com/contact-us/",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "cyclife",
+    brand: "Cyclife",
+    legalName: "Cyclife (EDF Group)",
+    orgNr: "— (FR/SE/UK)",
+    form: "group",
+    sector: "Nukleær dekommisjonering / metallgjenvinning",
+    logoDomain: "cyclife-edf.com",
+    sites: [
+      "Nyköping / Studsvik (Cyclife Sweden)",
+      "Workington, UK (Metal Recycling Facility)",
+      "Bagnols-sur-Cèze / CENTRACO (FR)",
+      "Hannover (Cyclife Germany)",
+    ],
+    switchboard: "+46 (0) 155 60 64 00 (SE)",
+    plantManagers: [
+      {
+        name: "Site lead Nyköping",
+        title: "Plant / operations lead (å bekrefte)",
+        site: "Nyköping / Studsvik",
+        confidence: "unknown",
+        notes: "Metallsmelting / clearance — hub i Norden.",
+        sources: [
+          {
+            label: "Cyclife Sweden",
+            url: "https://www.cyclife-edf.com/en/our-governance/cyclife-sweden",
+          },
+        ],
+      },
+      {
+        name: "Site lead Workington",
+        title: "MRF operations (å bekrefte)",
+        site: "Workington, UK",
+        confidence: "unknown",
+        sources: [
+          {
+            label: "Cyclife UK",
+            url: "https://www.cyclife-edf.com/en/our-governance/cyclife-uk",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "rdbplastic",
+    brand: "RDB Plastic",
+    legalName: "Interzero Material Supplies GmbH (tidl. RDB plastics)",
+    orgNr: "— (DE)",
+    form: "group",
+    sector: "Handelsråstoff / rPET / material supplies",
+    logoDomain: "interzero.de",
+    sites: ["Aukrug (HQ Material Supplies)", "Liebenau PET (Interzero-kjede)"],
+    address: "Aukrug, Schleswig-Holstein",
+    relatedEntities: [
+      {
+        name: "Interzero",
+        orgNr: "—",
+        role: "Eier / rebrand 2025 → Interzero Material Supplies",
+      },
+    ],
+    plantManagers: [
+      {
+        name: "Romed Aspmair",
+        title: "Managing Director (RDB / Material Supplies)",
+        site: "Aukrug / Liebenau-kjede",
+        confidence: "medium",
+        notes: "Sitert på Liebenau bottle-to-bottle / food-grade rPET.",
+        sources: [
+          {
+            label: "RDB → Interzero Material Supplies",
+            url: "https://www.interzero.de/en/blog/detail/rdb-plastics-has-rebranded-as-interzero-material-supplies/",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "heidelberg",
+    brand: "Heidelberg Materials",
+    legalName: "Heidelberg Materials Sement Norge AS",
+    orgNr: "—",
+    form: "AS",
+    sector: "Sement / industri (Brevik CCS)",
+    logoDomain: "heidelbergmaterials.com",
+    sites: ["Brevik sementfabrikk", "Kjøpsvik sementfabrikk"],
+    address: "Setrevegen 2, 3950 Brevik",
+    switchboard: "+47 35 57 20 00",
+    plantManagers: [
+      {
+        name: "Jakob Vikingsson",
+        title: "Fabrikksjef",
+        site: "Brevik",
+        email: "jakob.vikingsson@heidelbergmaterials.com",
+        phone: "+47 904 70 711",
+        confidence: "high",
+        linkedin: "https://linkedin.com/in/jakob-vikingsson-177b8946",
+        notes: "Fabrikksjef Brevik fra nov 2026. CCS live.",
+        address: "Setrevegen 2, 3950 Brevik",
+        sources: [
+          {
+            label: "Heidelberg Brevik – Vikingsson",
+            url: "https://www.sement.heidelbergmaterials.no/no/jakob-vikingsson-overtar-som-fabrikksjef-ved-brevik-sementfabrikk",
+          },
+        ],
+      },
+      {
+        name: "Fabrikksjef Kjøpsvik",
+        title: "Fabrikksjef (å bekrefte etter Vikingsson)",
+        site: "Kjøpsvik",
+        confidence: "unknown",
+        sources: [
+          {
+            label: "Heidelberg Sement Norge",
+            url: "https://www.sement.heidelbergmaterials.no/",
           },
         ],
       },

@@ -217,6 +217,39 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
+function CompanyLogo({
+  logoUrl,
+  logoFallback,
+  brand,
+}: {
+  logoUrl?: string;
+  logoFallback?: string;
+  brand: string;
+}) {
+  const [src, setSrc] = useState<string | undefined>(logoUrl ?? logoFallback);
+  if (!src) {
+    return (
+      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-[#f3f3f4] font-mono text-[9px] text-[#8a8a92]">
+        {brand.slice(0, 2).toUpperCase()}
+      </div>
+    );
+  }
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt=""
+      width={28}
+      height={28}
+      className="h-7 w-7 shrink-0 rounded object-contain bg-white"
+      onError={() => {
+        if (logoFallback && src !== logoFallback) setSrc(logoFallback);
+        else setSrc(undefined);
+      }}
+    />
+  );
+}
+
 function KanbanCard({
   card,
   active,
@@ -249,18 +282,27 @@ function KanbanCard({
         dragging && "opacity-40",
       )}
     >
-      <div className="flex items-start justify-between gap-1">
-        <h3 className="line-clamp-2 font-heading text-[13px] leading-tight text-[#1e1f2b]">
-          {card.brand}
-        </h3>
-        <span
-          className={cn(
-            "shrink-0 rounded px-1 py-px font-mono text-[9px]",
-            priorityTone[card.priority],
-          )}
-        >
-          {card.priority}
-        </span>
+      <div className="flex items-start gap-1.5">
+        <CompanyLogo
+          logoUrl={card.logoUrl}
+          logoFallback={card.logoFallback}
+          brand={card.brand}
+        />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-1">
+            <h3 className="line-clamp-2 font-heading text-[13px] leading-tight text-[#1e1f2b]">
+              {card.brand}
+            </h3>
+            <span
+              className={cn(
+                "shrink-0 rounded px-1 py-px font-mono text-[9px]",
+                priorityTone[card.priority],
+              )}
+            >
+              {card.priority}
+            </span>
+          </div>
+        </div>
       </div>
 
       <p className="mt-1 font-mono text-[11px] text-[#1e1f2b]">
@@ -326,13 +368,22 @@ function PlanSheet({
             <p className="font-mono text-[10px] tracking-widest text-[#1e1f2b] uppercase">
               Kontoplan
             </p>
-            <h2
-              id="plan-sheet-title"
-              className="font-heading text-2xl text-[#1e1f2b]"
-            >
-              {card.brand}
-            </h2>
-            <p className="text-sm text-[#5c5c62]">{card.sector}</p>
+            <div className="flex items-center gap-3">
+              <CompanyLogo
+                logoUrl={card.logoUrl}
+                logoFallback={card.logoFallback}
+                brand={card.brand}
+              />
+              <div>
+                <h2
+                  id="plan-sheet-title"
+                  className="font-heading text-2xl text-[#1e1f2b]"
+                >
+                  {card.brand}
+                </h2>
+                <p className="text-sm text-[#5c5c62]">{card.sector}</p>
+              </div>
+            </div>
           </div>
           <button
             type="button"

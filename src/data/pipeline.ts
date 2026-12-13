@@ -1,4 +1,8 @@
-import { companies } from "./plant-managers";
+import {
+  companies,
+  companyLogoFallback,
+  companyLogoUrl,
+} from "./plant-managers";
 import { getAccountPlan, gtm, type Priority } from "./business-plan";
 import {
   formatNok,
@@ -72,6 +76,8 @@ export type ProspectCard = {
   brand: string;
   sector: string;
   priority: Priority;
+  logoUrl?: string;
+  logoFallback?: string;
   sites: string[];
   siteCount: number;
   contactName: string;
@@ -130,6 +136,8 @@ export function buildProspectCards(): ProspectCard[] {
       brand: company.brand,
       sector: company.sector,
       priority: plan.priority,
+      logoUrl: companyLogoUrl(company),
+      logoFallback: companyLogoFallback(company),
       sites: company.sites,
       siteCount: company.sites.length,
       contactName: primary?.name ?? plan.entryContact,
