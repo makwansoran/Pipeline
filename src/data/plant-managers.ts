@@ -1279,6 +1279,7 @@ export const companies: CompanyRecord[] = [
       "Oberhausen (pantetelling)",
     ],
     address: "Köln / Berlin HQ · anlegg i DE",
+    switchboard: "+49 2203 9147-0",
     plantManagers: [
       {
         name: "Felix Held",
@@ -1286,7 +1287,7 @@ export const companies: CompanyRecord[] = [
         site: "Köln HQ / Interzero",
         email: "felix.held@interzero.de",
         confidence: "high",
-        notes: "Neu outreach — Managing Director. Primary konsernkontakt.",
+        notes: "Neu e-post felix.held@interzero.de. Personlig LinkedIn ikke entydig offentlig.",
         sources: [
           {
             label: "Interzero",
@@ -1399,8 +1400,9 @@ export const companies: CompanyRecord[] = [
         title: "Managing Director / CEO",
         site: "Bonn (Reconomy / Noventiz)",
         email: "dirk.boxhammer@noventiz.de",
+        linkedin: "https://linkedin.com/in/dirk-boxhammer-08852bb",
         confidence: "high",
-        notes: "Neu outreach — verified email @noventiz.de. Bonn, DE.",
+        notes: "Neu e-post + LinkedIn verifisert. Noventiz by Reconomy / Reconomy Deutschland CEO.",
         sources: [
           {
             label: "Reconomy",
@@ -1457,8 +1459,9 @@ export const companies: CompanyRecord[] = [
         title: "COO / Geschäftsführer",
         site: "Cyclife (Nyköping / DE)",
         email: "martin.hillenbrand@cyclife.com",
+        linkedin: "https://linkedin.com/in/martin-hillenbrand-053aba149",
         confidence: "high",
-        notes: "Neu outreach — verified email. COO.",
+        notes: "Neu e-post + LinkedIn. COO/GF Cyclife (Karlsruhe/DE).",
         sources: [
           {
             label: "Cyclife",
@@ -1502,6 +1505,7 @@ export const companies: CompanyRecord[] = [
     sector: "Handelsråstoff / rPET / material supplies",
     sites: ["Duisburg", "Aukrug (Material Supplies)", "Liebenau PET (Interzero-kjede)"],
     address: "Duisburg, DE",
+    switchboard: "+49 4873 20340",
     relatedEntities: [
       {
         name: "Interzero",
@@ -1515,8 +1519,9 @@ export const companies: CompanyRecord[] = [
         title: "Geschäftsführer",
         site: "Duisburg / RDB plastics",
         email: "katherine.buch@rdb-plastics.com",
+        phone: "+49 4873 20340",
         confidence: "high",
-        notes: "Neu outreach — verified email. Primary kontakt RDB plastics GmbH.",
+        notes: "Neu e-post. Firmatelefon RDB/Material Supplies (Aukrug). LinkedIn personlig ikke funnet offentlig.",
         sources: [
           {
             label: "RDB plastics",
@@ -1670,8 +1675,9 @@ export const companies: CompanyRecord[] = [
         name: "Gerald Weiss",
         title: "COO PreZero International",
         site: "PreZero International",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
+        linkedin: "https://linkedin.com/in/gerald-wei%C3%9F-59396832",
+        confidence: "high",
+        notes: "LinkedIn verifisert — COO PreZero International.",
         sources: [
           {
             label: "PreZero International",
@@ -1720,8 +1726,9 @@ export const companies: CompanyRecord[] = [
         name: "Pietro de Michieli",
         title: "Managing Director",
         site: "Rheinberg",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
+        linkedin: "https://linkedin.com/in/pietro-de-michieli-b7a02645",
+        confidence: "high",
+        notes: "LinkedIn verifisert — CEO/MD AUMUND Group.",
         sources: [
           {
             label: "AUMUND Group",
@@ -1768,10 +1775,11 @@ export const companies: CompanyRecord[] = [
     plantManagers: [
       {
         name: "Steffen Christmann",
-        title: "Geschäftsführer (MD)",
-        site: "Heidelberg",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
+        title: "CEO Cyclife Germany / GF Kraftanlagen Heidelberg",
+        site: "Heidelberg / Cyclife Germany",
+        linkedin: "https://linkedin.com/in/steffen-christmann-a99510119",
+        confidence: "high",
+        notes: "LinkedIn verifisert. Kraftanlagen inn under Cyclife Germany juni 2026.",
         sources: [
           {
             label: "Kraftanlagen Heidelberg",
@@ -1793,10 +1801,11 @@ export const companies: CompanyRecord[] = [
     plantManagers: [
       {
         name: "Daniel Brei",
-        title: "Produktionsleiter",
-        site: "Bottrop",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
+        title: "Werksleiter",
+        site: "Altshausen (STADLER)",
+        linkedin: "https://linkedin.com/in/daniel-brei-a0730531b",
+        confidence: "high",
+        notes: "LinkedIn verifisert — Werksleiter STADLER Anlagenbau.",
         sources: [
           {
             label: "Stadler Anlagenbau",
@@ -1815,13 +1824,17 @@ export const companies: CompanyRecord[] = [
     sector: "Avfallsbil / kommunal utstyr",
     sites: ["Emstek"],
     address: "Emstek, DE",
+    switchboard: "+49 4473 9310-0",
     plantManagers: [
       {
         name: "Ulrich Zschenderlein",
         title: "Managing Director",
         site: "Emstek",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
+        email: "u.zschenderlein@terberg.com",
+        phone: "+49 170 5649195",
+        linkedin: "https://linkedin.com/in/ulrich-zschenderlein-198926b6",
+        confidence: "high",
+        notes: "LinkedIn + mobil/e-post fra terberg-hs.de/kontakt.",
         sources: [
           {
             label: "Terberg HS",
@@ -1920,8 +1933,9 @@ export const companies: CompanyRecord[] = [
         name: "Krasimir Milchev",
         title: "Managing Director & CTO",
         site: "Köln",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
+        linkedin: "https://linkedin.com/in/krasi-milchev",
+        confidence: "high",
+        notes: "LinkedIn verifisert — MD & CTO ECEON.",
         sources: [
           {
             label: "ECEON Robotics",
@@ -1965,13 +1979,17 @@ export const companies: CompanyRecord[] = [
     sector: "Hook loader / container handling",
     sites: ["Dessau"],
     address: "Dessau, Sachsen-Anhalt, DE",
+    switchboard: "+49 340 260460",
     plantManagers: [
       {
         name: "Henning Meier",
         title: "CEO",
         site: "Dessau",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
+        email: "info@meier-ratio.com",
+        phone: "+49 340 260460",
+        linkedin: "https://linkedin.com/in/henning-meier-0a713b154",
+        confidence: "high",
+        notes: "LinkedIn + firmatelefon/e-post fra impressum.",
         sources: [
           {
             label: "MEIER-RATIO",
@@ -2118,10 +2136,11 @@ export const companies: CompanyRecord[] = [
     plantManagers: [
       {
         name: "Andreas Fink",
-        title: "Werkleiter / Plant Manager & Senior Director",
-        site: "Achern",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
+        title: "Werkleiter | Plant Manager & Senior Director",
+        site: "Schalkau (KASTO)",
+        linkedin: "https://linkedin.com/in/andreasfink2",
+        confidence: "high",
+        notes: "LinkedIn verifisert — produksjonssted Schalkau.",
         sources: [
           {
             label: "KASTO",
@@ -2170,8 +2189,9 @@ export const companies: CompanyRecord[] = [
         name: "Tim Hartmann",
         title: "CEO",
         site: "Leverkusen",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
+        linkedin: "https://linkedin.com/in/tim-hartmann-49419b226",
+        confidence: "high",
+        notes: "LinkedIn verifisert — CEO CURRENTA.",
         sources: [
           {
             label: "CURRENTA GRUPPE",
@@ -2320,8 +2340,9 @@ export const companies: CompanyRecord[] = [
         name: "Guido Kerkhoff",
         title: "CEO",
         site: "Düsseldorf HQ",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
+        linkedin: "https://linkedin.com/in/guido-kerkhoff",
+        confidence: "high",
+        notes: "LinkedIn verifisert — CEO Klöckner & Co SE.",
         sources: [
           {
             label: "Klöckner & Co",
@@ -2345,8 +2366,9 @@ export const companies: CompanyRecord[] = [
         name: "Alona Khalizeva",
         title: "Head of Logistics Solutions Integration",
         site: "Deutschland",
-        confidence: "medium",
-        notes: "Neu CRM import — e-post ikke verifisert ennå.",
+        linkedin: "https://linkedin.com/in/khalizeva",
+        confidence: "high",
+        notes: "LinkedIn verifisert — Head of Logistics Solutions Integration TMHDE.",
         sources: [
           {
             label: "Toyota Material Handling DE",
