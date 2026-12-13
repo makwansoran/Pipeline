@@ -315,6 +315,14 @@ export const accountCommercials: AccountCommercial[] = [
     project: "Leverkusen",
     notes: "Samme pris-modell × site.",
   },
+  {
+    companyId: "kloeckner",
+    sitesLow: 1,
+    sitesBase: 3,
+    sitesHigh: 6,
+    project: "Düsseldorf → Metals Europe prosessverk",
+    notes: "Samme pris-modell × site. CEO-inngang (Kerkhoff).",
+  },
 ];
 
 export type DealScenario = {
