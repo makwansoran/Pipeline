@@ -323,6 +323,14 @@ export const accountCommercials: AccountCommercial[] = [
     project: "Düsseldorf → Metals Europe prosessverk",
     notes: "Samme pris-modell × site. CEO-inngang (Kerkhoff).",
   },
+  {
+    companyId: "sk-tes",
+    sitesLow: 1,
+    sitesBase: 2,
+    sitesHigh: 5,
+    project: "EMEA electronics / battery recycling",
+    notes: "Samme pris-modell × site. ITAD / battery recycling.",
+  },
 ];
 
 export type DealScenario = {

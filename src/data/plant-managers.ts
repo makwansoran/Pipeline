@@ -1600,9 +1600,11 @@ export const companies: CompanyRecord[] = [
         name: "Gerald Weiss",
         title: "COO PreZero International",
         site: "PreZero International",
+        email: "gerald.weiss@prezero.com",
         linkedin: "https://linkedin.com/in/gerald-wei%C3%9F-59396832",
         confidence: "high",
-        notes: "LinkedIn verifisert — COO PreZero International.",
+        notes:
+          "Neu verified e-post + LinkedIn. COO. Firmakontakt: webcontacts@prezero.com.",
         sources: [
           {
             label: "PreZero International",
@@ -1621,6 +1623,7 @@ export const companies: CompanyRecord[] = [
     sector: "Avfall / miljø / materialgjenvinning (DE)",
     sites: ["PreZero Deutschland-anlegg"],
     address: "Deutschland",
+    switchboard: "info@prezero.de",
     relatedEntities: [
       {
         name: "PreZero International",
@@ -1635,7 +1638,8 @@ export const companies: CompanyRecord[] = [
         site: "PreZero Deutschland",
         email: "christine.houwing@prezero.com",
         confidence: "high",
-        notes: "Neu outreach — verified e-post. CFO-kontor inngang.",
+        notes:
+          "Neu verified e-post. CFO-kontor inngang. Firmakontakt: fragen@prezero.com / info@prezero.de.",
         sources: [
           {
             label: "PreZero Deutschland",
@@ -1701,6 +1705,36 @@ export const companies: CompanyRecord[] = [
           {
             label: "LinkedIn – Guido Kerkhoff",
             url: "https://linkedin.com/in/guido-kerkhoff",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "sk-tes",
+    brand: "SK tes",
+    legalName: "SK tes (TES / SK eco engineering)",
+    orgNr: "—",
+    form: "group",
+    sector: "ITAD / elektronikk- og batterigjenvinning",
+    sites: [
+      "EMEA-anlegg (22 land / 40+ facilities)",
+      "Elektronikk- og batterigjenvinning",
+    ],
+    address: "EMEA · global (HQ Singapore / US ops)",
+    plantManagers: [
+      {
+        name: "Thomas Holberg",
+        title:
+          "President EMEA, Chief Executive EU Holding & Group Executive Committee Member",
+        site: "EMEA",
+        confidence: "medium",
+        notes:
+          "Neu CRM — e-post ikke verifisert ennå. ITAD / battery & electronics recycling.",
+        sources: [
+          {
+            label: "SK tes",
+            url: "https://sktes.com",
           },
         ],
       },
