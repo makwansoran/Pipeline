@@ -31,8 +31,6 @@ export type CompanyRecord = {
   form: "AS" | "ASA" | "SA" | "IKS" | "municipal" | "group";
   sector: string;
   sites: string[];
-  /** Domain used for logo lookup (Clearbit / favicon). */
-  logoDomain?: string;
   /** Primary visit / HQ address when known. */
   address?: string;
   switchboard?: string;
@@ -44,16 +42,6 @@ export type CompanyRecord = {
   plantManagers: PlantContact[];
 };
 
-/** Logo image URL for a company (Clearbit, with Google favicon fallback in UI). */
-export function companyLogoUrl(company: CompanyRecord): string | undefined {
-  if (!company.logoDomain) return undefined;
-  return `https://logo.clearbit.com/${company.logoDomain}`;
-}
-
-export function companyLogoFallback(company: CompanyRecord): string | undefined {
-  if (!company.logoDomain) return undefined;
-  return `https://www.google.com/s2/favicons?domain=${company.logoDomain}&sz=128`;
-}
 
 export const RESEARCH_AS_OF = "2026-12-12";
 
@@ -61,7 +49,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "maarud",
     brand: "Maarud",
-    logoDomain: "maarud.no",
     legalName: "MAARUD AS",
     orgNr: "992 873 108",
     form: "AS",
@@ -104,7 +91,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "returkraft",
     brand: "Returkraft",
-    logoDomain: "returkraft.no",
     legalName: "RETURKRAFT AS",
     orgNr: "991 590 463",
     form: "AS",
@@ -147,7 +133,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "sorlandschips",
     brand: "Sørlandschips",
-    logoDomain: "sorlandschips.no",
     legalName: "SØRLANDSCHIPS AS",
     orgNr: "990 379 491",
     form: "AS",
@@ -190,7 +175,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "verdalskalk",
     brand: "Verdalskalk",
-    logoDomain: "franzefoss.no",
     legalName: "VERDALSKALK AS",
     orgNr: "959 959 625",
     form: "AS",
@@ -288,7 +272,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "plasto",
     brand: "Plasto",
-    logoDomain: "plasto.no",
     legalName: "PLASTO AS",
     orgNr: "946 951 501",
     form: "AS",
@@ -343,7 +326,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "glamox",
     brand: "Glamox",
-    logoDomain: "glamox.com",
     legalName: "GLAMOX AS",
     orgNr: "912 007 782",
     form: "AS",
@@ -386,7 +368,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "fibo",
     brand: "Fibo",
-    logoDomain: "fibo.no",
     legalName: "FIBO AS",
     orgNr: "964 193 991",
     form: "AS",
@@ -440,7 +421,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "isola",
     brand: "Isola",
-    logoDomain: "isola.no",
     legalName: "ISOLA AS",
     orgNr: "928 764 745",
     form: "AS",
@@ -506,7 +486,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "finnfjord",
     brand: "Finnfjord",
-    logoDomain: "finnfjord.no",
     legalName: "FINNFJORD AS",
     orgNr: "934 039 254",
     form: "AS",
@@ -540,7 +519,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "hoff",
     brand: "Hoff",
-    logoDomain: "hoff.no",
     legalName: "HOFF SA",
     orgNr: "940 379 016",
     form: "SA",
@@ -620,7 +598,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "leroy",
     brand: "Lerøy",
-    logoDomain: "leroyseafood.com",
     legalName: "LERØY SEAFOOD GROUP ASA",
     orgNr: "975 350 940",
     form: "ASA",
@@ -726,7 +703,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "oslo-reg",
     brand: "Oslo REG / Klemetsrud",
-    logoDomain: "oslo.kommune.no",
     legalName: "RENOVASJONS- OG GJENVINNINGSETATEN",
     orgNr: "923 954 791",
     form: "municipal",
@@ -783,7 +759,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "sirkula",
     brand: "Sirkula",
-    logoDomain: "sirkula.no",
     legalName: "SIRKULA IKS",
     orgNr: "916 923 082",
     form: "IKS",
@@ -869,7 +844,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "franzefoss",
     brand: "Franzefoss Minerals",
-    logoDomain: "franzefoss.no",
     legalName: "FRANZEFOSS MINERALS AS",
     orgNr: "882 153 002",
     form: "AS",
@@ -968,7 +942,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "stena",
     brand: "Stena Recycling",
-    logoDomain: "stenarecycling.com",
     legalName: "STENA RECYCLING AS",
     orgNr: "983 594 506",
     form: "AS",
@@ -1076,7 +1049,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "veolia-pet-norge",
     brand: "Veolia PET Norge",
-    logoDomain: "veolia.com",
     legalName: "VEOLIA PET NORGE AS",
     orgNr: "924 421 916",
     form: "AS",
@@ -1162,7 +1134,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "veolia-pet-sverige",
     brand: "Veolia PET Sverige",
-    logoDomain: "veolia.com",
     legalName: "VEOLIA PET SVENSKA AB",
     orgNr: "— (SE)",
     form: "AS",
@@ -1234,7 +1205,6 @@ export const companies: CompanyRecord[] = [
   {
     id: "recypet",
     brand: "RecyPET",
-    logoDomain: "veolia.com",
     legalName: "RecyPET AG",
     orgNr: "— (CH)",
     form: "AS",
@@ -1302,7 +1272,6 @@ export const companies: CompanyRecord[] = [
     orgNr: "— (DE)",
     form: "group",
     sector: "Plastgjenvinning / sortering / circular economy",
-    logoDomain: "interzero.de",
     sites: [
       "Liebenau (PET bottle-to-bottle)",
       "Eisenhüttenstadt (plastgjenvinning)",
@@ -1360,7 +1329,6 @@ export const companies: CompanyRecord[] = [
     orgNr: "— (US/EU)",
     form: "group",
     sector: "Aluminiumgjenvinning / flatvals",
-    logoDomain: "novelis.com",
     sites: [
       "Latchford, UK (UBC-gjenvinning)",
       "Nachterstedt, DE (Europas største Al-gjenvinning)",
@@ -1405,7 +1373,6 @@ export const companies: CompanyRecord[] = [
     orgNr: "— (UK)",
     form: "group",
     sector: "Circular economy / plastgjenvinning (Eurokey)",
-    logoDomain: "reconomy.com",
     sites: [
       "Kettering (Eurokey sortering)",
       "Corby (nytt plastgjenvinningsanlegg)",
@@ -1449,7 +1416,6 @@ export const companies: CompanyRecord[] = [
     orgNr: "— (FR/SE/UK)",
     form: "group",
     sector: "Nukleær dekommisjonering / metallgjenvinning",
-    logoDomain: "cyclife-edf.com",
     sites: [
       "Nyköping / Studsvik (Cyclife Sweden)",
       "Workington, UK (Metal Recycling Facility)",
@@ -1492,7 +1458,6 @@ export const companies: CompanyRecord[] = [
     orgNr: "— (DE)",
     form: "group",
     sector: "Handelsråstoff / rPET / material supplies",
-    logoDomain: "interzero.de",
     sites: ["Aukrug (HQ Material Supplies)", "Liebenau PET (Interzero-kjede)"],
     address: "Aukrug, Schleswig-Holstein",
     relatedEntities: [
@@ -1525,7 +1490,6 @@ export const companies: CompanyRecord[] = [
     orgNr: "—",
     form: "AS",
     sector: "Sement / industri (Brevik CCS)",
-    logoDomain: "heidelbergmaterials.com",
     sites: ["Brevik sementfabrikk", "Kjøpsvik sementfabrikk"],
     address: "Setrevegen 2, 3950 Brevik",
     switchboard: "+47 35 57 20 00",
