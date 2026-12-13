@@ -113,6 +113,7 @@ export const gtm: GtmPlan = {
     "cyclife",
     "heidelberg",
     "prezero",
+    "prezero-deutschland",
     "currenta",
     "stena",
     "sirkula",
@@ -676,7 +677,7 @@ export const accountPlans: AccountPlan[] = [
       year2Sites: "2",
     },
   },
-        {
+  {
     companyId: "prezero",
     priority: "A",
     thesis:
@@ -688,8 +689,8 @@ export const accountPlans: AccountPlan[] = [
     offer: "Workshop / 14 dagers pilot → site-pakke",
     pilotScope: "14 dager gratis",
     successMetric: "Dialog + site survey",
-    objections: ["Ny konto — e-post mangler", "ICP-fit å verifisere"],
-    nextStep: "Finn e-post / LinkedIn til Gerald Weiss",
+    objections: ["Konserninnkjøp", "Koordiner vs PreZero Deutschland"],
+    nextStep: "LinkedIn-outreach til Gerald Weiss",
     estimatedCameras: "Inntil 6",
     multisite: {
       hubSite: "Hamm",
@@ -698,7 +699,31 @@ export const accountPlans: AccountPlan[] = [
       year2Sites: "1–2",
     },
   },
-                                        {
+  {
+    companyId: "prezero-deutschland",
+    priority: "A",
+    thesis:
+      "PreZero DE — avfall, sortering og materialgjenvinning. CFO-kontor som inngang til anlegg.",
+    plantReality:
+      "Christine Houwing — Referentin CFO. prezero.de. Koordiner mot International.",
+    useCases: uc("fire_smoke", "jam"),
+    entryContact: "Christine Houwing",
+    buyingCommittee: ["CFO-kontor", "Drift / plant"],
+    offer: "14 dagers pilot på ett DE-anlegg → site-pakke → flåte",
+    pilotScope: "14 dager gratis",
+    successMetric: "Intro via Houwing → navngitt plant lead + survey",
+    objections: ["CFO-referent — trenger driftskontakt", "Overlapp International"],
+    nextStep:
+      "Send e-post til Christine Houwing (christine.houwing@prezero.com)",
+    estimatedCameras: "Inntil 6 per site",
+    multisite: {
+      hubSite: "Pilot-site DE (å avklare)",
+      expansionSites: ["Flere PreZero DE-anlegg"],
+      playbook: "CFO-intro → ett anlegg → DE-flåte",
+      year2Sites: "2–4",
+    },
+  },
+  {
     companyId: "currenta",
     priority: "A",
     thesis:

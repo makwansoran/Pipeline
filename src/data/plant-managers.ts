@@ -1586,7 +1586,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-{
+  {
     id: "prezero",
     brand: "PreZero International",
     legalName: "PreZero International",
@@ -1612,7 +1612,40 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-{
+  {
+    id: "prezero-deutschland",
+    brand: "PreZero Deutschland",
+    legalName: "PreZero Deutschland / PreZero Stiftung & Co. KG",
+    orgNr: "—",
+    form: "group",
+    sector: "Avfall / miljø / materialgjenvinning (DE)",
+    sites: ["PreZero Deutschland-anlegg"],
+    address: "Deutschland",
+    relatedEntities: [
+      {
+        name: "PreZero International",
+        orgNr: "—",
+        role: "Søster / konsern — egen konto i pipeline",
+      },
+    ],
+    plantManagers: [
+      {
+        name: "Christine Houwing",
+        title: "Referentin CFO",
+        site: "PreZero Deutschland",
+        email: "christine.houwing@prezero.com",
+        confidence: "high",
+        notes: "Neu outreach — verified e-post. CFO-kontor inngang.",
+        sources: [
+          {
+            label: "PreZero Deutschland",
+            url: "https://www.prezero.de",
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: "currenta",
     brand: "CURRENTA GRUPPE",
     legalName: "CURRENTA GRUPPE",

@@ -291,23 +291,31 @@ export const accountCommercials: AccountCommercial[] = [
     project: "Brevik → Kjøpsvik",
     notes: "Samme pris-modell.",
   },
-        {
+  {
     companyId: "prezero",
     sitesLow: 1,
     sitesBase: 2,
     sitesHigh: 4,
     project: "Hamm",
-    notes: "Neu CRM import. Samme pris-modell.",
+    notes: "Samme pris-modell × site.",
   },
-                                        {
+  {
+    companyId: "prezero-deutschland",
+    sitesLow: 1,
+    sitesBase: 1,
+    sitesHigh: 4,
+    project: "PreZero Deutschland — pilot-site → flåte",
+    notes: "Samme pris-modell. Inngang via CFO-kontor (Houwing).",
+  },
+  {
     companyId: "currenta",
     sitesLow: 1,
     sitesBase: 2,
     sitesHigh: 4,
     project: "Leverkusen",
-    notes: "Neu CRM import. Samme pris-modell.",
+    notes: "Samme pris-modell × site.",
   },
-                    ];
+];
 
 export type DealScenario = {
   sites: number;
