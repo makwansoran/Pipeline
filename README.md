@@ -1,17 +1,17 @@
 # Spectr IRIS — kundeportefølje
 
-Multisite-prospekter med **samme site-pakke** overalt (Veolia-mal, ex MVA):
+## Pris-modell / site (ex MVA)
 
 | Linje | Pris |
 | --- | --- |
-| Etablering | 60 000 / site |
-| Årlig lisens + SLA (inntil 6 cams) | 26 400 / år |
-| NVIDIA Jetson (kunde kjøper) | 50 000 / site |
-| **År 1 per site** | **136 400** |
+| Oppstart (inkl. Echo 55 000) | 120 000 |
+| Lisens | 3 700 / mnd (faktureres årlig = 44 400) |
+| NVIDIA Jetson | 40–75 000 — **kjøpt av Spectr** (COGS) |
+| **Kunde år 1** | **164 400** |
 
 Kameraer selges ikke. Pilot: gratis 14 dager.
 
-**Veolia PET:** betalt 59 000 hittil. Nytt brann/røyk-prosjekt på malen (levering ~17–20 jan) → speil til Norrköping.
+**Veolia PET:** betalt 59 000 hittil. Nytt brann/røyk → Norrköping.
 
 ## Kjør lokalt
 
@@ -19,7 +19,3 @@ Kameraer selges ikke. Pilot: gratis 14 dager.
 npm install
 npm run dev -- -H 127.0.0.1 -p 4317
 ```
-
-## Stack
-
-Next.js, TypeScript, Tailwind, shadcn/ui.

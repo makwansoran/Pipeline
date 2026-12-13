@@ -17,6 +17,7 @@ import {
   formatNokMillions,
   getAccountRevenue,
   portfolio,
+  revenuePerSiteYear1,
   sitePackage,
 } from "@/data/commercial";
 import { cn } from "cn";
@@ -67,10 +68,7 @@ export function PlantDirectory() {
 
   const active = rows.find((r) => r.id === selectedId) ?? rows[0];
   const t = portfolio.totals;
-  const perSite =
-    sitePackage.etableringNok +
-    sitePackage.lisensYearNok +
-    sitePackage.jetsonSellNok;
+  const perSite = revenuePerSiteYear1();
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 sm:px-6 lg:px-8">
@@ -86,13 +84,13 @@ export function PlantDirectory() {
             </h1>
           </div>
           <p className="text-sm text-stone-600">
-            Pakke / site:{" "}
+            Pris / site år 1:{" "}
             <span className="font-medium text-stone-950">
               {formatNok(perSite)}
             </span>
             <span className="text-stone-400">
               {" "}
-              · 60k + 26,4k + Jetson 50k
+              · 120k oppstart + {formatNok(sitePackage.lisensMonthNok)}/mnd
             </span>
           </p>
         </div>
@@ -251,6 +249,13 @@ export function PlantDirectory() {
                 {active.rev.base.sites} × {formatNok(perSite)} ={" "}
                 <span className="font-medium text-stone-950">
                   {formatNok(active.rev.base.revenueYear1)}
+                </span>
+                <span className="mt-1 block text-[11px] text-stone-500">
+                  Oppstart {formatNok(sitePackage.oppstartNok)} (Echo{" "}
+                  {formatNok(sitePackage.echoSellNok)}) ·{" "}
+                  {formatNok(sitePackage.lisensMonthNok)}/mnd årlig · Jetson
+                  COGS {formatNok(sitePackage.jetsonCogsLowNok)}–
+                  {formatNok(sitePackage.jetsonCogsHighNok)}
                 </span>
                 {active.rev.paidToDateNok > 0 && (
                   <span className="block text-emerald-800">

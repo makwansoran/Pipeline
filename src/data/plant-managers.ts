@@ -1115,7 +1115,7 @@ export const companies: CompanyRecord[] = [
         phone: "+47 994 91 113",
         confidence: "high",
         notes:
-          "Closa kunde. Betalt 59k hittil. Nytt brann/røyk-prosjekt (60k + 26,4k/år + Jetson 50k), levering ~17–20 jan. Har testa Falcony. Nøkkel for Norrköping.",
+          "Closa kunde. Betalt 59k. Nytt brann/røyk på site-pris (120k + 3,7k/mnd). Jetson kjøpes av Spectr. Nøkkel for Norrköping.",
         linkedin: "https://linkedin.com/in/torben-beck-943a204",
         address: "Heiasvingen 61, 1900 Fetsund",
         sources: [

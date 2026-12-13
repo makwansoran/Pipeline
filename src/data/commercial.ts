@@ -5,31 +5,35 @@ import {
 } from "./business-plan";
 
 /**
- * Simple commercial model — same starting point as Veolia PET
- * brann/røyk-prosjektet (prosjektplan IRIS, ex MVA).
- *
- * Per site:
- * - Etablering 60 000
- * - Årlig lisens + SLA 26 400 (inntil 6 kameraer)
- * - NVIDIA Jetson 50 000 (kunde kjøper 1 per site)
- *
- * Spectr selger ikke kameraer.
+ * Spectr site price model (ex MVA):
+ * - Oppstart 120 000 / site (inkl. Echo 55 000)
+ * - Lisens 3 700 / mnd, faktureres årlig (= 44 400 / år)
+ * - Jetson 40–75k kjøpt av Spectr (COGS, ikke kundefaktura)
+ * - Kameraer selges ikke
  */
 export const sitePackage = {
-  etableringNok: 60_000,
-  lisensYearNok: 26_400,
-  /** Max cameras covered by the standard fire/smoke license line. */
+  oppstartNok: 120_000,
+  echoSellNok: 55_000,
+  /** Echo BOM estimate inside the 55k line. */
+  echoCogsNok: 28_000,
+  lisensMonthNok: 3_700,
+  /** 3 700 × 12 — faktureres årlig. */
+  lisensYearNok: 3_700 * 12,
   camerasIncluded: 6,
-  jetsonSellNok: 50_000,
-  /** Spectr landed cost estimate for the Jetson the customer buys. */
-  jetsonCogsNok: 42_000,
-  /** Internal delivery cost estimate against etablering. */
-  etableringCogsRatio: 0.35,
+  jetsonCogsLowNok: 40_000,
+  jetsonCogsBaseNok: 55_000,
+  jetsonCogsHighNok: 75_000,
+  /** Remaining oppstart after Echo sell — delivery/setup cost ratio. */
+  oppstartDeliveryCogsRatio: 0.3,
   pilotDays: 14,
   winProb: { A: 0.4, B: 0.25, C: 0.15 } as Record<Priority, number>,
 } as const;
 
-/** @deprecated alias — UI/header still mention rates */
+/** Customer-facing year-1 revenue per site (no Jetson — we buy that). */
+export function revenuePerSiteYear1(): number {
+  return sitePackage.oppstartNok + sitePackage.lisensYearNok;
+}
+
 export const rates = {
   ...sitePackage,
   pilotCustomerPriceNok: 0,
@@ -40,13 +44,10 @@ export const rates = {
 
 export type AccountCommercial = {
   companyId: string;
-  /** Sites in low / base / high roll-out. */
   sitesLow: number;
   sitesBase: number;
   sitesHigh: number;
-  /** Already invoiced / paid (ex MVA), e.g. Veolia 59k. */
   paidToDateNok?: number;
-  /** Short label for the active deal. */
   project?: string;
   notes: string;
 };
@@ -58,9 +59,9 @@ export const accountCommercials: AccountCommercial[] = [
     sitesBase: 2,
     sitesHigh: 3,
     paidToDateNok: 59_000,
-    project: "Brann/røyk IRIS — Fetsund (nytt) → Norrköping",
+    project: "Brann/røyk IRIS — Fetsund → Norrköping",
     notes:
-      "Betalt hittil 59 000 kr. Nytt brann/røyk: etablering 60k + lisens 26,4k/år + Jetson 50k/site. Levering ca. 17–20 jan. Speil samme pakke til Norrköping.",
+      "Betalt 59k. Nytt brann/røyk på site-modellen (120k oppstart inkl Echo 55k + 3,7k/mnd). Jetson kjøpes av oss 40–75k. Neste: Norrköping.",
   },
   {
     companyId: "stena",
@@ -68,7 +69,7 @@ export const accountCommercials: AccountCommercial[] = [
     sitesBase: 3,
     sitesHigh: 5,
     project: "Holtskogen → Skien / batteri",
-    notes: "Samme site-pakke som Veolia. Hub Holtskogen, deretter shredder/batteri.",
+    notes: "Samme pris-modell. Hub Holtskogen.",
   },
   {
     companyId: "sirkula",
@@ -76,15 +77,15 @@ export const accountCommercials: AccountCommercial[] = [
     sitesBase: 1,
     sitesHigh: 3,
     project: "Heggvin brann/jam",
-    notes: "Samme pakke. Start Heggvin, deretter stasjoner.",
+    notes: "Samme pris-modell.",
   },
   {
     companyId: "maarud",
     sitesLow: 1,
     sitesBase: 1,
     sitesHigh: 2,
-    project: "Disenå chips-linje",
-    notes: "Samme pakke. Eventuelt Intersnack-søster senere.",
+    project: "Disenå",
+    notes: "Samme pris-modell.",
   },
   {
     companyId: "sorlandschips",
@@ -92,15 +93,15 @@ export const accountCommercials: AccountCommercial[] = [
     sitesBase: 1,
     sitesHigh: 2,
     project: "Mjåvann",
-    notes: "Samme pakke.",
+    notes: "Samme pris-modell.",
   },
   {
     companyId: "plasto",
     sitesLow: 1,
     sitesBase: 1,
     sitesHigh: 1,
-    project: "Åndalsnes ubemannet",
-    notes: "Samme pakke.",
+    project: "Åndalsnes",
+    notes: "Samme pris-modell.",
   },
   {
     companyId: "fibo",
@@ -108,7 +109,7 @@ export const accountCommercials: AccountCommercial[] = [
     sitesBase: 1,
     sitesHigh: 1,
     project: "Lyngdal",
-    notes: "Samme pakke.",
+    notes: "Samme pris-modell.",
   },
   {
     companyId: "glamox",
@@ -116,15 +117,15 @@ export const accountCommercials: AccountCommercial[] = [
     sitesBase: 1,
     sitesHigh: 2,
     project: "Molde",
-    notes: "Samme pakke. Speil til annen Glamox-fabrikk.",
+    notes: "Samme pris-modell.",
   },
   {
     companyId: "returkraft",
     sitesLow: 1,
     sitesBase: 1,
     sitesHigh: 2,
-    project: "Kristiansand bunker/røyk",
-    notes: "Samme pakke.",
+    project: "Kristiansand",
+    notes: "Samme pris-modell.",
   },
   {
     companyId: "isola",
@@ -132,15 +133,15 @@ export const accountCommercials: AccountCommercial[] = [
     sitesBase: 2,
     sitesHigh: 3,
     project: "Eidanger / Notodden",
-    notes: "Samme pakke × fabrikk.",
+    notes: "Samme pris-modell × fabrikk.",
   },
   {
     companyId: "hoff",
     sitesLow: 1,
     sitesBase: 2,
     sitesHigh: 4,
-    project: "Gjøvik → Jæren / Sundnes",
-    notes: "Samme pakke × fabrikk.",
+    project: "Gjøvik → flåte",
+    notes: "Samme pris-modell × fabrikk.",
   },
   {
     companyId: "verdalskalk",
@@ -148,15 +149,15 @@ export const accountCommercials: AccountCommercial[] = [
     sitesBase: 2,
     sitesHigh: 3,
     project: "Tromsdalen + Hylla",
-    notes: "Samme pakke. Flåte med Franzefoss.",
+    notes: "Samme pris-modell.",
   },
   {
     companyId: "franzefoss",
     sitesLow: 1,
     sitesBase: 2,
     sitesHigh: 3,
-    project: "Ballangen / Hole → Eydehavn",
-    notes: "Samme pakke. Flåte med Verdalskalk.",
+    project: "Ballangen / Hole",
+    notes: "Samme pris-modell.",
   },
   {
     companyId: "leroy",
@@ -164,15 +165,15 @@ export const accountCommercials: AccountCommercial[] = [
     sitesBase: 3,
     sitesHigh: 6,
     project: "Austevoll/Hitra → flåte",
-    notes: "Samme pakke × fabrikk.",
+    notes: "Samme pris-modell × fabrikk.",
   },
   {
     companyId: "oslo-reg",
     sitesLow: 1,
     sitesBase: 2,
     sitesHigh: 3,
-    project: "Klemetsrud → Haraldrud/Celsio",
-    notes: "Samme pakke.",
+    project: "Klemetsrud → Haraldrud",
+    notes: "Samme pris-modell.",
   },
   {
     companyId: "finnfjord",
@@ -180,7 +181,7 @@ export const accountCommercials: AccountCommercial[] = [
     sitesBase: 1,
     sitesHigh: 1,
     project: "Finnsnes",
-    notes: "Samme pakke.",
+    notes: "Samme pris-modell.",
   },
 ];
 
@@ -194,14 +195,21 @@ export type DealScenario = {
   hardwareCogsYear1: number;
   softwareYear1: number;
   breakdown: {
-    etablering: number;
+    oppstart: number;
+    echoSell: number;
     lisens: number;
-    jetsonSell: number;
     jetsonCogs: number;
-    etableringCogs: number;
+    echoCogs: number;
+    deliveryCogs: number;
     paidToDate: number;
   };
 };
+
+function jetsonCogsFor(scale: "low" | "base" | "high"): number {
+  if (scale === "low") return sitePackage.jetsonCogsLowNok;
+  if (scale === "high") return sitePackage.jetsonCogsHighNok;
+  return sitePackage.jetsonCogsBaseNok;
+}
 
 export function buildScenario(
   ac: AccountCommercial,
@@ -214,19 +222,22 @@ export function buildScenario(
         ? ac.sitesHigh
         : ac.sitesBase;
 
-  const etablering = sitePackage.etableringNok * sites;
-  const lisens = sitePackage.lisensYearNok * sites;
-  const jetsonSell = sitePackage.jetsonSellNok * sites;
-  const jetsonCogs = sitePackage.jetsonCogsNok * sites;
-  const etableringCogs = Math.round(
-    etablering * sitePackage.etableringCogsRatio
+  const lisensYear = sitePackage.lisensMonthNok * 12;
+  const oppstart = sitePackage.oppstartNok * sites;
+  const echoSell = sitePackage.echoSellNok * sites;
+  const lisens = lisensYear * sites;
+  const jetsonCogs = jetsonCogsFor(scale) * sites;
+  const echoCogs = sitePackage.echoCogsNok * sites;
+  const deliveryCogs = Math.round(
+    (sitePackage.oppstartNok - sitePackage.echoSellNok) *
+      sitePackage.oppstartDeliveryCogsRatio *
+      sites
   );
   const paidToDate = ac.paidToDateNok ?? 0;
 
-  // Year-1 new contract value (package). Paid-to-date shown separately in UI.
-  const revenueYear1 = etablering + lisens + jetsonSell;
+  const revenueYear1 = oppstart + lisens;
   const revenueYear3Cumulative = revenueYear1 + lisens * 2;
-  const cogsYear1 = jetsonCogs + etableringCogs;
+  const cogsYear1 = jetsonCogs + echoCogs + deliveryCogs;
   const grossMarginYear1 =
     revenueYear1 === 0 ? 0 : (revenueYear1 - cogsYear1) / revenueYear1;
 
@@ -237,14 +248,15 @@ export function buildScenario(
     revenueYear3Cumulative,
     cogsYear1,
     grossMarginYear1,
-    hardwareCogsYear1: jetsonCogs,
+    hardwareCogsYear1: jetsonCogs + echoCogs,
     softwareYear1: lisens,
     breakdown: {
-      etablering,
+      oppstart,
+      echoSell,
       lisens,
-      jetsonSell,
       jetsonCogs,
-      etableringCogs,
+      echoCogs,
+      deliveryCogs,
       paidToDate,
     },
   };
@@ -261,7 +273,6 @@ export type AccountRevenue = {
   high: DealScenario;
   expectedYear1: number;
   expectedYear3: number;
-  /** Cash already received (ex MVA). */
   paidToDateNok: number;
 };
 
@@ -347,14 +358,13 @@ export function formatNokMillions(n: number): string {
 }
 
 export function describePackage(scenario: DealScenario): string {
-  return `${scenario.sites} site${scenario.sites === 1 ? "" : "s"} · Jetson ×${scenario.sites} · inntil ${scenario.cameras} cams`;
+  return `${scenario.sites} site${scenario.sites === 1 ? "" : "s"} · Jetson COGS · inntil ${scenario.cameras} cams`;
 }
 
-/** Back-compat for older UI imports */
 export function describeCompute(scenario: DealScenario): string {
   return describePackage(scenario);
 }
 
 export function edgeLabel(_sku: string): string {
-  return "NVIDIA Jetson (50 kNOK/site)";
+  return "NVIDIA Jetson (40–75 kNOK COGS)";
 }

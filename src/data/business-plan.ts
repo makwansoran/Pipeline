@@ -59,7 +59,7 @@ export const priorityLabel: Record<Priority, string> = {
 export const gtm: GtmPlan = {
   product: "Spectr IRIS",
   offerSummary:
-    "Samme pakke på alle sites: etablering 60k + årlig lisens 26,4k (inntil 6 cams) + Jetson 50k/site. Kundens kameraer. Gratis 14-dagers pilot. Veolia PET Fetsund er referanse (brann/røyk).",
+    "Samme pris på alle sites: oppstart 120k (inkl. Echo 55k) + 3 700 kr/mnd (faktureres årlig). Jetson 40–75k kjøpes av Spectr. Kundens kameraer. Gratis 14-dagers pilot.",
   icp: [
     "Prosess-/gjenvinningsanlegg med kameraer",
     "Jam, søl eller brann/røyk som faktisk smerte",
@@ -86,8 +86,8 @@ export const gtm: GtmPlan = {
       when: "Før betalt avtale",
     },
     {
-      name: "Site-pakke (Veolia-mal)",
-      includes: "Etablering 60k + lisens 26,4k/år + Jetson 50k",
+      name: "Site-pris",
+      includes: "Oppstart 120k (Echo 55k) + 3 700/mnd årlig · Jetson COGS 40–75k",
       when: "Etter pilot / direkte på kunde",
     },
     {
@@ -99,7 +99,7 @@ export const gtm: GtmPlan = {
   salesMotion: [
     "1. Kort mail til fabrikksjef — 1 spørsmål om kamera + smerte.",
     "2. 14 dagers gratis pilot.",
-    "3. Site-pakke: 60k + 26,4k/år + Jetson 50k.",
+    "3. Site-pris: 120k oppstart + 3 700/mnd (årlig faktura).",
     "4. Speil til søsteranlegg.",
   ],
   pipelineOrder: [
@@ -121,10 +121,12 @@ export const gtm: GtmPlan = {
     "finnfjord",
   ],
   assumptions: [
-    "Alle deals følger Veolia-malen: 60k etablering + 26,4k lisens/år + Jetson 50k/site (ex MVA).",
+    "Oppstart 120 000 / site inkl. Echo 55 000 (ex MVA).",
+    "Lisens 3 700 / mnd, faktureres årlig (44 400 / år).",
+    "Jetson 40–75k kjøpes av Spectr (COGS).",
     "Kameraer eies av kunde — Spectr selger ikke kamera.",
     "Pilot gratis 14 dager.",
-    "Veolia PET Fetsund: betalt 59k hittil; nytt brann/røyk-prosjekt på malen; neste Norrköping.",
+    "Veolia PET Fetsund: betalt 59k; nytt brann/røyk; neste Norrköping.",
   ],
 };
 
@@ -151,13 +153,13 @@ export const accountPlans: AccountPlan[] = [
     companyId: "veolia-pet",
     priority: "A",
     thesis:
-      "Kunde. Fetsund har betalt 59k. Nytt brann/røyk-prosjekt (60k + 26,4k/år + Jetson 50k), levering ~17–20 jan. Deretter samme pakke til Norrköping.",
+      "Kunde. Fetsund betalt 59k. Nytt brann/røyk på site-pris (120k + 3,7k/mnd). Jetson kjøpes av oss. Deretter Norrköping.",
     plantReality:
       "Fetsund live. Norrköping neste. Frauenfeld senere. Torben Beck er nøkkel.",
     useCases: uc("fire_smoke", "jam"),
     entryContact: "Torben Beck (Fetsund)",
     buyingCommittee: ["Beck", "Veolia PET Germany", "Site lead Norrköping"],
-    offer: "Brann/røyk site-pakke (Veolia-mal) + Jetson 50k",
+    offer: "Brann/røyk — site-pris 120k + 3 700/mnd",
     pilotScope: "Fetsund er kunde — ikke ny gratis-pilot. Norrköping: 14 dager gratis.",
     successMetric: "Fetsund i drift med SLA · Norrköping signert på samme pakke",
     objections: ["Svensk site / innkjøp", "Plant lead Norrköping ikke bekreftet"],
@@ -179,7 +181,7 @@ export const accountPlans: AccountPlan[] = [
     useCases: uc("jam", "fire_smoke"),
     entryContact: "Tom Roger Fossum",
     buyingCommittee: ["Fabrikksjef", "HMS", "Norsk driftsledelse"],
-    offer: "14 dagers pilot Holtskogen → site-pakke + Jetson 50k",
+    offer: "14 dagers pilot Holtskogen → site-pris",
     pilotScope: "14 dager gratis på kundens kameraer",
     successMetric: "Pilot OK → betalt Holtskogen → site 2",
     objections: ["Konserninnkjøp", "Eksisterende kamera-leverandør"],
@@ -221,7 +223,7 @@ export const accountPlans: AccountPlan[] = [
     useCases: uc("jam", "overspill"),
     entryContact: "My Moen",
     buyingCommittee: ["Fabrikksjef", "Teknisk", "HMS"],
-    offer: "14 dagers pilot → site-pakke + Jetson 50k",
+    offer: "14 dagers pilot → site-pris",
     pilotScope: "14 dager gratis",
     successMetric: "Raskere stopp-deteksjon",
     objections: ["Hygiene / sone"],
