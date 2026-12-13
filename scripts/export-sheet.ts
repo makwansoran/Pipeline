@@ -117,17 +117,28 @@ for (const c of companies) {
   const plan = getAccountPlan(c.id);
   if (!plan) continue;
 
-  const hub = hubFor(c.id, plan, c.sites);
+  let hub = hubFor(c.id, plan, c.sites);
   const contact = pickContact(c.plantManagers, plan, hub);
+
+  // Align site name to the chosen plant contact (not HQ / Germany / innsamling)
+  if (
+    contact?.site &&
+    !/konsern|germany|hq|overordnet|innsamling|styret/i.test(contact.site)
+  ) {
+    const short = contact.site
+      .replace(/\s*\(.*\)\s*/g, " ")
+      .split(/[/,·]/)[0]
+      ?.trim();
+    if (short && short.length < 40) hub = short;
+  }
+
   const isCustomer =
     c.relationship === "customer" ||
     (plan.pilotScope?.toLowerCase().includes("ingen ny") ?? false);
 
   const pilot = isCustomer
     ? "Kunde — ingen ny gratis-pilot"
-    : plan.pilotScope.toLowerCase().includes("14")
-      ? "Ikke gjennomført"
-      : "Ikke gjennomført";
+    : "Ikke gjennomført";
 
   const useCase = plan.useCases
     .filter((u) => u.fit === "primary" || u.fit === "secondary")
