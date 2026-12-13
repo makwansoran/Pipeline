@@ -119,23 +119,5 @@ Messbar sind wir von etwa 6 Stunden Ausfallzeit auf rund 30 Minuten gekommen. F�
 Die PDF im Anhang enthält die Eckdaten. Hätten Sie 10–15 Minuten, oder nennen Sie mir gern den richtigen Ansprechpartner in der Produktion?
 
 Freundliche Grüße`,
-  },
-  {
-    companyId: "kloeckner",
-    brand: "Klöckner & Co",
-    toName: "Guido Kerkhoff",
-    toEmail: "guido.kerkhoff@kloeckner.com",
-    title: "CEO",
-    language: "de",
-    subject: "KI-Maschinensicht an Klöckner-Prozess- und Materialflusslinien",
-    body: `Guten Tag Herr Kerkhoff,
-
-Spectr baut KI-Maschinensicht für Transport- und Materialflusslinien in Verarbeitungswerken: Das System entlastet den Operatorraum und warnt, bevor etwas den Durchsatz stoppt.
-
-In unserem Einsatz sind wir von ca. 6 Stunden Ausfallzeit auf rund 30 Minuten gekommen. Für die Weiterentwicklung brauchen wir Expertise von Betreibern mit echten Prozess- und Lagerlinien — genau das Netzwerk, das Klöckner Metals in Europa fährt.
-
-Im Anhang die Kurz-PDF. Wäre ein kurzer Call sinnvoll, oder wen nennen Sie für Operations an einem Pilotwerk?
-
-Beste Grüße`,
-  },
+  }
 ];

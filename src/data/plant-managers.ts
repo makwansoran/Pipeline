@@ -1586,7 +1586,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "prezero",
     brand: "PreZero International",
     legalName: "PreZero International",
@@ -1614,7 +1614,7 @@ export const companies: CompanyRecord[] = [
       },
     ],
   },
-  {
+{
     id: "prezero-deutschland",
     brand: "PreZero Deutschland",
     legalName: "PreZero Deutschland / PreZero Stiftung & Co. KG",
@@ -1648,98 +1648,8 @@ export const companies: CompanyRecord[] = [
         ],
       },
     ],
-  },
-  {
-    id: "currenta",
-    brand: "CURRENTA GRUPPE",
-    legalName: "CURRENTA GRUPPE",
-    orgNr: "—",
-    form: "group",
-    sector: "Chemiepark / industriell infrastruktur",
-    sites: ["Leverkusen", "Chempark-anlegg"],
-    address: "Leverkusen, NRW, DE",
-    plantManagers: [
-      {
-        name: "Tim Hartmann",
-        title: "CEO",
-        site: "Leverkusen",
-        linkedin: "https://linkedin.com/in/tim-hartmann-49419b226",
-        confidence: "high",
-        notes: "LinkedIn verifisert — CEO CURRENTA.",
-        sources: [
-          {
-            label: "CURRENTA GRUPPE",
-            url: "https://currenta-gruppe.de",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "kloeckner",
-    brand: "Klöckner & Co",
-    legalName: "Klöckner & Co SE",
-    orgNr: "—",
-    form: "group",
-    sector: "Stål / metall / prosessering (EU + Americas)",
-    sites: [
-      "Düsseldorf HQ",
-      "Kloeckner Metals Europe — lagre og prosessverk",
-      "Kloeckner Metals Americas",
-    ],
-    address: "Düsseldorf, North Rhine-Westphalia, Germany",
-    plantManagers: [
-      {
-        name: "Guido Kerkhoff",
-        title: "CEO",
-        site: "Düsseldorf HQ",
-        email: "guido.kerkhoff@kloeckner.com",
-        linkedin: "https://linkedin.com/in/guido-kerkhoff",
-        confidence: "high",
-        notes: "Neu verified e-post + LinkedIn. CEO / Chairman of the Management Board.",
-        sources: [
-          {
-            label: "Klöckner & Co",
-            url: "https://www.kloeckner.com",
-          },
-          {
-            label: "LinkedIn – Guido Kerkhoff",
-            url: "https://linkedin.com/in/guido-kerkhoff",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "sk-tes",
-    brand: "SK tes",
-    legalName: "SK tes (TES / SK eco engineering)",
-    orgNr: "—",
-    form: "group",
-    sector: "ITAD / elektronikk- og batterigjenvinning",
-    sites: [
-      "EMEA-anlegg (22 land / 40+ facilities)",
-      "Elektronikk- og batterigjenvinning",
-    ],
-    address: "EMEA · global (HQ Singapore / US ops)",
-    plantManagers: [
-      {
-        name: "Thomas Holberg",
-        title:
-          "President EMEA, Chief Executive EU Holding & Group Executive Committee Member",
-        site: "EMEA",
-        confidence: "medium",
-        notes:
-          "Neu CRM — e-post ikke verifisert ennå. ITAD / battery & electronics recycling.",
-        sources: [
-          {
-            label: "SK tes",
-            url: "https://sktes.com",
-          },
-        ],
-      },
-    ],
-  },
+  }
+
 ];
 
 export function confidenceLabel(c: Confidence): string {

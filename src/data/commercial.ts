@@ -307,31 +307,7 @@ export const accountCommercials: AccountCommercial[] = [
     project: "PreZero Deutschland — pilot-site → flåte",
     notes: "Samme pris-modell. Inngang via CFO-kontor (Houwing).",
   },
-  {
-    companyId: "currenta",
-    sitesLow: 1,
-    sitesBase: 2,
-    sitesHigh: 4,
-    project: "Leverkusen",
-    notes: "Samme pris-modell × site.",
-  },
-  {
-    companyId: "kloeckner",
-    sitesLow: 1,
-    sitesBase: 3,
-    sitesHigh: 6,
-    project: "Düsseldorf → Metals Europe prosessverk",
-    notes: "Samme pris-modell × site. CEO-inngang (Kerkhoff).",
-  },
-  {
-    companyId: "sk-tes",
-    sitesLow: 1,
-    sitesBase: 2,
-    sitesHigh: 5,
-    project: "EMEA electronics / battery recycling",
-    notes: "Samme pris-modell × site. ITAD / battery recycling.",
-  },
-];
+      ];
 
 export type DealScenario = {
   sites: number;

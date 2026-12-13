@@ -114,9 +114,6 @@ export const gtm: GtmPlan = {
     "heidelberg",
     "prezero",
     "prezero-deutschland",
-    "currenta",
-    "kloeckner",
-    "sk-tes",
     "stena",
     "sirkula",
     "maarud",
@@ -725,76 +722,7 @@ export const accountPlans: AccountPlan[] = [
       year2Sites: "2–4",
     },
   },
-  {
-    companyId: "currenta",
-    priority: "A",
-    thesis:
-      "Chemiepark Leverkusen — brann/jam på tvers av sites.",
-    plantReality: "Tim Hartmann — CEO. Leverkusen, NRW, DE.",
-    useCases: uc("fire_smoke", "jam"),
-    entryContact: "Tim Hartmann",
-    buyingCommittee: ["Tim Hartmann", "Drift"],
-    offer: "Workshop / 14 dagers pilot → site-pakke",
-    pilotScope: "14 dager gratis",
-    successMetric: "Dialog + site survey",
-    objections: ["Ny konto — e-post mangler", "ICP-fit å verifisere"],
-    nextStep: "Finn e-post / LinkedIn til Tim Hartmann",
-    estimatedCameras: "Inntil 6",
-    multisite: {
-      hubSite: "Leverkusen",
-      expansionSites: ["Flere sites ved fit"],
-      playbook: "Én hub → speil",
-      year2Sites: "1–2",
-    },
-  },
-  {
-    companyId: "kloeckner",
-    priority: "A",
-    thesis:
-      "Stål/metall-prosessverk og lagre — jam/brann på skjæring, lager og materialflyt. Green steel-fokus.",
-    plantReality:
-      "Guido Kerkhoff — CEO. Düsseldorf HQ · Metals Europe / Americas-nettverk.",
-    useCases: uc("jam", "fire_smoke"),
-    entryContact: "Guido Kerkhoff",
-    buyingCommittee: ["Guido Kerkhoff", "Site ops Europe"],
-    offer: "14 dagers pilot på ett prosessverk → site-pakke → Europe-flåte",
-    pilotScope: "14 dager gratis",
-    successMetric: "Intro via CEO → navngitt plant lead + survey",
-    objections: ["CEO-inngang — trenger driftskontakt", "Stor konsern"],
-    nextStep:
-      "Send e-post til Guido Kerkhoff (guido.kerkhoff@kloeckner.com)",
-    estimatedCameras: "Inntil 6 per site",
-    multisite: {
-      hubSite: "Pilot prosessverk EU (å avklare)",
-      expansionSites: ["Kloeckner Metals Europe", "Americas"],
-      playbook: "CEO-intro → ett verk → Europe-flåte",
-      year2Sites: "2–4",
-    },
-  },
-  {
-    companyId: "sk-tes",
-    priority: "A",
-    thesis:
-      "Elektronikk- og batterigjenvinning — jam/brann på shred/sortering. Multisite EMEA.",
-    plantReality:
-      "Thomas Holberg — President EMEA. 40+ facilities. E-post å bekrefte.",
-    useCases: uc("fire_smoke", "jam"),
-    entryContact: "Thomas Holberg",
-    buyingCommittee: ["Thomas Holberg", "Site ops EMEA"],
-    offer: "14 dagers pilot på ett EMEA-anlegg → site-pakke → flåte",
-    pilotScope: "14 dager gratis",
-    successMetric: "Dialog Holberg → navngitt plant lead + survey",
-    objections: ["E-post mangler", "Global konsern"],
-    nextStep: "Finn e-post / LinkedIn til Thomas Holberg",
-    estimatedCameras: "Inntil 6 per site",
-    multisite: {
-      hubSite: "EMEA pilot-site (å avklare)",
-      expansionSites: ["Flere SK tes-anlegg"],
-      playbook: "EMEA-intro → ett anlegg → flåte",
-      year2Sites: "2–4",
-    },
-  },
-];
+      ];
 
 export function getAccountPlan(companyId: string): AccountPlan | undefined {
   return accountPlans.find((p) => p.companyId === companyId);
