@@ -198,9 +198,12 @@ const headers = [
   "Prioritet",
 ];
 
-const tsvLines = [
-  headers.join("\t"),
-  ...rows.map((r) =>
+const emptyRow = headers.map(() => "").join("\t");
+const SPACER_ROWS = 5;
+
+const dataLines: string[] = [];
+rows.forEach((r, i) => {
+  dataLines.push(
     [
       r.site,
       r.company,
@@ -219,9 +222,13 @@ const tsvLines = [
     ]
       .map(esc)
       .join("\t"),
-  ),
-];
+  );
+  if (i < rows.length - 1) {
+    for (let s = 0; s < SPACER_ROWS; s++) dataLines.push(emptyRow);
+  }
+});
 
+const tsvLines = [headers.join("\t"), ...dataLines];
 const tsv = tsvLines.join("\n") + "\n";
 
 fs.mkdirSync("/opt/cursor/artifacts", { recursive: true });
