@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import Link from "next/link";
 import {
   buildProspectCards,
   defaultStage,
@@ -106,12 +105,6 @@ export function PipelineKanban() {
           <h1 className="font-heading text-2xl text-[#1e1f2b] sm:text-3xl">
             Pipeline
           </h1>
-          <Link
-            href="/outreach"
-            className="mt-1 inline-block text-xs text-[#5c5c62] underline-offset-2 hover:underline"
-          >
-            DE-intro e-poster →
-          </Link>
         </div>
         <div className="flex flex-wrap gap-2 text-sm">
           <Stat label="Pris / site" value={formatNok(perSite)} />
