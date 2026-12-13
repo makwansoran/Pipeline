@@ -1,133 +1,227 @@
 import fs from "fs";
-import { companies } from "../src/data/plant-managers";
-import { useCaseLabel, getAccountPlan } from "../src/data/business-plan";
+import { companies, type PlantContact } from "../src/data/plant-managers";
 import {
-  accountCommercials,
-  revenuePerSiteYear1,
-  getAccountRevenue,
-  formatNok,
-} from "../src/data/commercial";
+  useCaseLabel,
+  getAccountPlan,
+  type AccountPlan,
+} from "../src/data/business-plan";
+import { revenuePerSiteYear1, formatNok } from "../src/data/commercial";
 
-const y1 = revenuePerSiteYear1();
-const headers = [
-  "Selskap",
-  "Juridisk navn",
-  "Org.nr",
-  "Sektor / hva de gjør",
-  "Fabrikker / sites",
-  "Adresse",
-  "Sentralbord",
-  "Relasjon",
-  "Prioritet",
-  "Kontaktperson",
-  "Tittel",
-  "Kontakt-site",
-  "E-post",
-  "Telefon",
-  "LinkedIn",
-  "Pilot 14 dager",
-  "Potensielt salg år 1 (base)",
-  "Potensielt salg år 1 (high)",
-  "Sites base",
-  "Sites high",
-  "Tilbud / use case",
-  "Neste steg",
-];
+/** One sellable site row: hub site + one contact + one year-1 package. */
+type SiteRow = {
+  site: string;
+  company: string;
+  sector: string;
+  location: string;
+  contact: string;
+  title: string;
+  email: string;
+  phone: string;
+  linkedin: string;
+  pilot: string;
+  saleYear1: string;
+  useCase: string;
+  nextStep: string;
+  priority: string;
+};
 
-function esc(v: string | number | undefined | null): string {
+const sale = formatNok(revenuePerSiteYear1());
+
+function esc(v: string | undefined | null): string {
   if (v === undefined || v === null) return "";
   return String(v).replace(/\r?\n/g, " ").replace(/\t/g, " ");
 }
 
-const rows: string[][] = [headers];
+function norm(s: string): string {
+  return s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function pickContact(
+  managers: PlantContact[],
+  plan: AccountPlan | undefined,
+  hubSite: string,
+): PlantContact | undefined {
+  if (!managers.length) return undefined;
+
+  const entry = plan?.entryContact ?? "";
+  const entryFirst = entry.split(/[/,]/)[0]?.trim() ?? "";
+
+  // Prefer contact whose name is in entryContact
+  if (entryFirst) {
+    const byName = managers.find((m) =>
+      norm(entry).includes(norm(m.name.split(" ")[0] ?? "")),
+    );
+    if (byName) return byName;
+    const byFull = managers.find((m) =>
+      norm(entry).includes(norm(m.name)),
+    );
+    if (byFull) return byFull;
+  }
+
+  // Prefer contact matching hub site
+  const hub = norm(hubSite);
+  const bySite = managers.find((m) => {
+    const ms = norm(m.site);
+    return (
+      ms.includes(hub) ||
+      hub.includes(ms) ||
+      hub.split(" ").some((w) => w.length > 3 && ms.includes(w))
+    );
+  });
+  if (bySite) return bySite;
+
+  // Skip pure HQ / konsern / Germany / innsamling when possible
+  const plantish = managers.find(
+    (m) =>
+      !/konsern|germany|hq|overordnet|innsamling|styret/i.test(m.site) &&
+      !/daglig leder|styrets/i.test(m.title),
+  );
+  return plantish ?? managers[0];
+}
+
+function hubFor(companyId: string, plan: AccountPlan | undefined, sites: string[]): string {
+  const raw = plan?.multisite.hubSite ?? sites[0] ?? "";
+  // Drop "eller" alternatives — take first named site
+  const cleaned = raw
+    .replace(/\s*[—–-].*$/, "")
+    .replace(/\s+eller\s+.*/i, "")
+    .replace(/\s*\(.*\)\s*$/, "")
+    .trim();
+  return cleaned || sites[0] || raw;
+}
+
+function locationFor(
+  companySites: string[],
+  hub: string,
+  address?: string,
+): string {
+  const nHub = norm(hub);
+  const match = companySites.find((s) => {
+    const ns = norm(s);
+    return ns.includes(nHub) || nHub.includes(ns.split(" ")[0] ?? "");
+  });
+  if (match && address) return `${match} · ${address}`;
+  if (match) return match;
+  if (address) return address;
+  return companySites.join("; ");
+}
+
+const rows: SiteRow[] = [];
 
 for (const c of companies) {
   const plan = getAccountPlan(c.id);
-  const comm = accountCommercials.find((a) => a.companyId === c.id);
-  const rev =
-    plan && comm ? getAccountRevenue(c.id, plan.priority) : undefined;
+  if (!plan) continue;
+
+  const hub = hubFor(c.id, plan, c.sites);
+  const contact = pickContact(c.plantManagers, plan, hub);
   const isCustomer =
-    c.relationship === "customer" || (comm?.paidToDateNok ?? 0) > 0;
-  const pilot =
-    isCustomer ||
-    (plan?.pilotScope?.toLowerCase().includes("ingen ny") ?? false)
-      ? "Gjennomført / kunde (ingen ny gratis-pilot)"
-      : plan?.pilotScope?.toLowerCase().includes("14")
-        ? "Ikke gjennomført — tilbudes 14 dager gratis"
-        : plan
-          ? "Ikke gjennomført"
-          : "Ikke planlagt";
+    c.relationship === "customer" ||
+    (plan.pilotScope?.toLowerCase().includes("ingen ny") ?? false);
 
-  const contacts = c.plantManagers.length
-    ? c.plantManagers
-    : [
-        {
-          name: plan?.entryContact ?? "",
-          title: "",
-          site: "",
-          email: undefined as string | undefined,
-          phone: undefined as string | undefined,
-          linkedin: undefined as string | undefined,
-        },
-      ];
+  const pilot = isCustomer
+    ? "Kunde — ingen ny gratis-pilot"
+    : plan.pilotScope.toLowerCase().includes("14")
+      ? "Ikke gjennomført"
+      : "Ikke gjennomført";
 
-  const potBase = rev
-    ? formatNok(rev.base.revenueYear1)
-    : formatNok(y1 * (comm?.sitesBase || 1));
-  const potHigh = rev
-    ? formatNok(rev.high.revenueYear1)
-    : formatNok(y1 * (comm?.sitesHigh || 1));
+  const useCase = plan.useCases
+    .filter((u) => u.fit === "primary" || u.fit === "secondary")
+    .sort((a, b) => (a.fit === "primary" ? -1 : 1))
+    .map((u) => useCaseLabel[u.id])
+    .join("; ");
 
-  const useCases = plan
-    ? plan.useCases
-        .filter((u) => u.fit !== "low")
-        .map(
-          (u) =>
-            useCaseLabel[u.id] + (u.fit === "primary" ? " (primær)" : ""),
-        )
-        .join("; ")
-    : "";
-  const offer = plan
-    ? useCases
-      ? plan.offer + " | " + useCases
-      : plan.offer
-    : "";
-
-  for (const p of contacts) {
-    rows.push(
-      [
-        c.brand,
-        c.legalName,
-        c.orgNr,
-        c.sector,
-        c.sites.join("; "),
-        c.address ?? "",
-        c.switchboard ?? "",
-        isCustomer ? "Kunde" : "Prospect",
-        plan?.priority ?? "",
-        p.name,
-        p.title,
-        p.site,
-        p.email ?? "",
-        p.phone ?? "",
-        p.linkedin ?? "",
-        pilot,
-        potBase,
-        potHigh,
-        String(comm?.sitesBase ?? 1),
-        String(comm?.sitesHigh ?? 1),
-        offer,
-        plan?.nextStep ?? "",
-      ].map(esc),
-    );
-  }
+  rows.push({
+    site: hub,
+    company: c.brand,
+    sector: c.sector,
+    location: locationFor(c.sites, hub, c.address),
+    contact: contact?.name ?? plan.entryContact.split(/[/,]/)[0]?.trim() ?? "",
+    title: contact?.title ?? "",
+    email: contact?.email ?? "",
+    phone: contact?.phone ?? c.switchboard ?? "",
+    linkedin: contact?.linkedin ?? "",
+    pilot,
+    saleYear1: sale,
+    useCase,
+    nextStep: plan.nextStep,
+    priority: plan.priority,
+  });
 }
 
-const tsv = rows.map((r) => r.join("\t")).join("\n") + "\n";
+// Sort A → B → C, then site name
+const order = { A: 0, B: 1, C: 2 } as const;
+rows.sort(
+  (a, b) =>
+    order[a.priority as keyof typeof order] -
+      order[b.priority as keyof typeof order] ||
+    a.site.localeCompare(b.site, "nb"),
+);
+
+const headers = [
+  "Site",
+  "Selskap",
+  "Hva de gjør",
+  "Lokasjon",
+  "Kontakt",
+  "Tittel",
+  "E-post",
+  "Telefon",
+  "LinkedIn",
+  "Pilot 14 dager",
+  "Salg år 1",
+  "Use case",
+  "Neste steg",
+  "Prioritet",
+];
+
+const tsvLines = [
+  headers.join("\t"),
+  ...rows.map((r) =>
+    [
+      r.site,
+      r.company,
+      r.sector,
+      r.location,
+      r.contact,
+      r.title,
+      r.email,
+      r.phone,
+      r.linkedin,
+      r.pilot,
+      r.saleYear1,
+      r.useCase,
+      r.nextStep,
+      r.priority,
+    ]
+      .map(esc)
+      .join("\t"),
+  ),
+];
+
+const tsv = tsvLines.join("\n") + "\n";
+
 fs.mkdirSync("/opt/cursor/artifacts", { recursive: true });
 fs.writeFileSync(
   "/opt/cursor/artifacts/spectr-pipeline-google-sheets.tsv",
   tsv,
 );
-fs.writeFileSync("spectr-pipeline-google-sheets.tsv", tsv);
-console.log(`Wrote ${rows.length - 1} contact rows / ${companies.length} companies`);
+fs.writeFileSync(
+  "/opt/cursor/artifacts/spectr-pipeline-google-sheets.csv",
+  tsvLines.map((line) =>
+    line
+      .split("\t")
+      .map((cell) => `"${cell.replace(/"/g, '""')}"`)
+      .join(","),
+  ).join("\n") + "\n",
+);
+
+console.log(`Sites: ${rows.length}`);
+for (const r of rows) {
+  console.log(`${r.priority} | ${r.site} | ${r.company} | ${r.contact} | ${r.saleYear1}`);
+}
+process.stdout.write("\n---TSV---\n" + tsv);
