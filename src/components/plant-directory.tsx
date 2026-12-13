@@ -72,7 +72,6 @@ export function PlantDirectory() {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 sm:px-6 lg:px-8">
-      {/* Snapshot */}
       <header className="space-y-3">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -90,7 +89,7 @@ export function PlantDirectory() {
             </span>
             <span className="text-stone-400">
               {" "}
-              · 120k oppstart + {formatNok(sitePackage.lisensMonthNok)}/mnd
+              · 120k + {formatNok(sitePackage.lisensMonthNok)}/mnd
             </span>
           </p>
         </div>
@@ -103,211 +102,189 @@ export function PlantDirectory() {
         </div>
       </header>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
-        {/* Pipeline table */}
-        <section className="overflow-hidden rounded-xl border border-stone-300/90 bg-white/80">
-          <div className="flex items-center gap-2 border-b border-stone-200 px-3 py-2">
+      {/* Narrow account list · wide plan */}
+      <div className="grid gap-4 lg:grid-cols-[200px_minmax(0,1fr)] lg:items-start">
+        <nav className="overflow-hidden rounded-xl border border-stone-300/90 bg-white/80">
+          <div className="border-b border-stone-200 px-2 py-2">
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Søk…"
-              className="w-full rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-sm outline-none focus:border-teal-700"
+              className="w-full rounded-md border border-stone-200 bg-stone-50 px-2 py-1.5 text-xs outline-none focus:border-teal-700"
             />
           </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] text-left text-sm">
-              <thead className="border-b border-stone-200 bg-stone-50 text-[11px] tracking-wide text-stone-500 uppercase">
-                <tr>
-                  <th className="px-3 py-2 font-medium">Konto</th>
-                  <th className="px-3 py-2 font-medium">Plan</th>
-                  <th className="px-3 py-2 font-medium">Gjør nå</th>
-                  <th className="px-3 py-2 text-right font-medium">År 1</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-stone-100">
-                {rows.map((r, i) => {
-                  const selected = r.id === active?.id;
-                  const isCustomer = r.company.relationship === "customer";
-                  return (
-                    <tr
-                      key={r.id}
-                      onClick={() => setSelectedId(r.id)}
+          <ul className="max-h-[70vh] divide-y divide-stone-100 overflow-y-auto">
+            {rows.map((r, i) => {
+              const selected = r.id === active?.id;
+              const isCustomer = r.company.relationship === "customer";
+              return (
+                <li key={r.id}>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedId(r.id)}
+                    className={cn(
+                      "flex w-full items-start gap-2 px-2.5 py-2.5 text-left text-sm transition-colors",
+                      selected
+                        ? "bg-teal-900 text-teal-50"
+                        : "hover:bg-stone-50 text-stone-900"
+                    )}
+                  >
+                    <span
                       className={cn(
-                        "cursor-pointer transition-colors",
-                        selected
-                          ? "bg-teal-900 text-teal-50"
-                          : "hover:bg-stone-50"
+                        "mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full",
+                        selected ? "bg-teal-200" : priorityDot[r.plan.priority]
                       )}
-                    >
-                      <td className="px-3 py-3 align-top">
-                        <div className="flex items-start gap-2">
-                          <span
-                            className={cn(
-                              "mt-1.5 h-2 w-2 shrink-0 rounded-full",
-                              selected
-                                ? "bg-teal-200"
-                                : priorityDot[r.plan.priority]
-                            )}
-                          />
-                          <div>
-                            <p className="font-medium">
-                              <span
-                                className={cn(
-                                  "mr-1 font-mono text-[10px]",
-                                  selected ? "text-teal-200/70" : "text-stone-400"
-                                )}
-                              >
-                                {i + 1}.
-                              </span>
-                              {r.company.brand}
-                            </p>
-                            <p
-                              className={cn(
-                                "text-[11px]",
-                                selected ? "text-teal-100/80" : "text-stone-500"
-                              )}
-                            >
-                              {isCustomer
-                                ? `Kunde · betalt ${formatNok(r.rev.paidToDateNok)}`
-                                : `Prio ${r.plan.priority} · ${r.rev.base.sites} site`}
-                            </p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-3 py-3 align-top">
-                        <p className="leading-snug">
-                          {r.plan.multisite.hubSite}
-                        </p>
-                        <p
+                    />
+                    <span className="min-w-0">
+                      <span className="block truncate font-medium leading-snug">
+                        <span
                           className={cn(
-                            "mt-0.5 text-[11px] leading-snug",
-                            selected ? "text-teal-100/75" : "text-stone-500"
+                            "mr-1 font-mono text-[10px]",
+                            selected ? "text-teal-200/70" : "text-stone-400"
                           )}
                         >
-                          → {r.plan.multisite.expansionSites[0] ?? "—"}
-                        </p>
-                      </td>
-                      <td
+                          {i + 1}.
+                        </span>
+                        {r.company.brand}
+                      </span>
+                      <span
                         className={cn(
-                          "max-w-[180px] px-3 py-3 align-top leading-snug",
-                          selected ? "text-teal-50" : "text-stone-700"
+                          "block truncate text-[10px]",
+                          selected ? "text-teal-100/75" : "text-stone-500"
                         )}
                       >
-                        {r.plan.nextStep}
-                      </td>
-                      <td
-                        className={cn(
-                          "px-3 py-3 text-right align-top font-medium tabular-nums",
-                          selected ? "text-teal-50" : "text-stone-900"
-                        )}
-                      >
-                        {formatNokMillions(r.rev.base.revenueYear1)}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </section>
+                        {isCustomer ? "Kunde" : `Prio ${r.plan.priority}`}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
-        {/* Plan card */}
         {active ? (
-          <aside className="sticky top-4 space-y-3 rounded-xl border border-stone-300/90 bg-white/90 p-4 shadow-[0_1px_0_rgba(28,25,23,0.04)]">
-            <div className="flex items-start justify-between gap-2">
+          <article className="rounded-xl border border-stone-300/90 bg-white/90 p-5 sm:p-7">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-stone-200 pb-4">
               <div>
-                <p className="font-mono text-[10px] tracking-wide text-teal-900 uppercase">
+                <p className="font-mono text-[11px] tracking-wide text-teal-900 uppercase">
                   Plan
                 </p>
-                <h2 className="font-heading text-2xl text-stone-950">
+                <h2 className="font-heading text-3xl text-stone-950 sm:text-4xl">
                   {active.company.brand}
                 </h2>
+                <p className="mt-1 text-sm text-stone-600">
+                  {active.rev.commercial.project ?? active.company.sector}
+                </p>
               </div>
-              <span
-                className={cn(
-                  "rounded-md px-2 py-0.5 text-[11px] font-medium",
-                  active.company.relationship === "customer"
-                    ? "bg-emerald-100 text-emerald-950"
-                    : "bg-stone-100 text-stone-700"
-                )}
-              >
-                {active.company.relationship === "customer"
-                  ? "Kunde"
-                  : `Prio ${active.plan.priority}`}
-              </span>
+              <div className="text-right">
+                <span
+                  className={cn(
+                    "inline-block rounded-md px-2 py-0.5 text-[11px] font-medium",
+                    active.company.relationship === "customer"
+                      ? "bg-emerald-100 text-emerald-950"
+                      : "bg-stone-100 text-stone-700"
+                  )}
+                >
+                  {active.company.relationship === "customer"
+                    ? "Kunde"
+                    : `Prio ${active.plan.priority}`}
+                </span>
+                <p className="mt-2 text-2xl font-medium tabular-nums text-stone-950">
+                  {formatNokMillions(active.rev.base.revenueYear1)}
+                </p>
+                <p className="text-[11px] text-stone-500">
+                  år 1 · {active.rev.base.sites} site
+                  {active.rev.base.sites === 1 ? "" : "s"}
+                </p>
+              </div>
             </div>
 
-            <ol className="space-y-2.5 border-y border-stone-200 py-3">
-              <Step n={1} label="Hub">
-                {active.plan.multisite.hubSite}
-              </Step>
-              <Step n={2} label="Deretter">
-                {active.plan.multisite.expansionSites.slice(0, 2).join(" · ")}
-              </Step>
-              <Step n={3} label="Penger">
-                {active.rev.base.sites} × {formatNok(perSite)} ={" "}
-                <span className="font-medium text-stone-950">
-                  {formatNok(active.rev.base.revenueYear1)}
-                </span>
-                <span className="mt-1 block text-[11px] text-stone-500">
-                  Oppstart {formatNok(sitePackage.oppstartNok)} (Echo{" "}
-                  {formatNok(sitePackage.echoSellNok)}) ·{" "}
-                  {formatNok(sitePackage.lisensMonthNok)}/mnd årlig · Jetson
-                  COGS {formatNok(sitePackage.jetsonCogsLowNok)}–
-                  {formatNok(sitePackage.jetsonCogsHighNok)}
-                </span>
-                {active.rev.paidToDateNok > 0 && (
-                  <span className="block text-emerald-800">
-                    + betalt {formatNok(active.rev.paidToDateNok)}
-                  </span>
-                )}
-              </Step>
-              <Step n={4} label="Gjør nå">
-                {active.plan.nextStep}
-              </Step>
-            </ol>
+            <div className="mt-5 grid gap-6 sm:grid-cols-2">
+              <div className="space-y-4">
+                <Block label="Hub">{active.plan.multisite.hubSite}</Block>
+                <Block label="Deretter">
+                  <ul className="space-y-1">
+                    {active.plan.multisite.expansionSites.map((s) => (
+                      <li key={s}>→ {s}</li>
+                    ))}
+                  </ul>
+                </Block>
+                <Block label="Gjør nå">
+                  <p className="text-base font-medium text-teal-950">
+                    {active.plan.nextStep}
+                  </p>
+                </Block>
+              </div>
 
-            <div>
-              <p className="text-[11px] font-medium tracking-wide text-stone-500 uppercase">
-                Kontakt
-              </p>
-              {(() => {
-                const pm = active.company.plantManagers[0];
-                if (!pm) return <p className="text-sm text-stone-500">—</p>;
-                return (
-                  <div className="mt-1 space-y-1 text-sm">
-                    <p className="font-medium text-stone-950">
-                      {pm.name}
-                      <span className="ml-2 font-normal text-stone-500">
-                        {pm.title}
-                      </span>
+              <div className="space-y-4">
+                <Block label="Penger">
+                  <p>
+                    {active.rev.base.sites} × {formatNok(perSite)} ={" "}
+                    <span className="font-medium text-stone-950">
+                      {formatNok(active.rev.base.revenueYear1)}
+                    </span>
+                  </p>
+                  <ul className="mt-2 space-y-1 text-stone-600">
+                    <li>
+                      Oppstart {formatNok(sitePackage.oppstartNok)} (Echo{" "}
+                      {formatNok(sitePackage.echoSellNok)})
+                    </li>
+                    <li>
+                      Lisens {formatNok(sitePackage.lisensMonthNok)}/mnd · årlig
+                      faktura
+                    </li>
+                    <li>
+                      Jetson COGS {formatNok(sitePackage.jetsonCogsLowNok)}–
+                      {formatNok(sitePackage.jetsonCogsHighNok)} (vi kjøper)
+                    </li>
+                  </ul>
+                  {active.rev.paidToDateNok > 0 && (
+                    <p className="mt-2 font-medium text-emerald-800">
+                      Betalt hittil: {formatNok(active.rev.paidToDateNok)}
                     </p>
-                    <div className="flex flex-wrap gap-x-3 gap-y-1 text-teal-900">
-                      {pm.phone && (
-                        <a href={`tel:${pm.phone.replace(/[^\d+]/g, "")}`}>
-                          {pm.phone}
-                        </a>
-                      )}
-                      {pm.email && !pm.email.includes(" ") && (
-                        <a href={`mailto:${pm.email}`}>{pm.email}</a>
-                      )}
-                      {pm.linkedin && (
-                        <a
-                          href={pm.linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          LinkedIn
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                );
-              })()}
+                  )}
+                </Block>
+
+                <Block label="Kontakt">
+                  {(() => {
+                    const pm = active.company.plantManagers[0];
+                    if (!pm) return <p>—</p>;
+                    return (
+                      <div className="space-y-1">
+                        <p className="font-medium text-stone-950">
+                          {pm.name}
+                          <span className="ml-2 font-normal text-stone-500">
+                            {pm.title}
+                          </span>
+                        </p>
+                        <div className="flex flex-wrap gap-x-3 gap-y-1 text-teal-900">
+                          {pm.phone && (
+                            <a href={`tel:${pm.phone.replace(/[^\d+]/g, "")}`}>
+                              {pm.phone}
+                            </a>
+                          )}
+                          {pm.email && !pm.email.includes(" ") && (
+                            <a href={`mailto:${pm.email}`}>{pm.email}</a>
+                          )}
+                          {pm.linkedin && (
+                            <a
+                              href={pm.linkedin}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              LinkedIn
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })()}
+                </Block>
+              </div>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="mt-5 flex flex-wrap gap-1.5">
               {active.plan.useCases
                 .filter((u) => u.fit !== "low")
                 .map((u) => (
@@ -320,11 +297,11 @@ export function PlantDirectory() {
                 ))}
             </div>
 
-            <details className="text-sm text-stone-600">
+            <details className="mt-4 text-sm text-stone-600">
               <summary className="cursor-pointer text-stone-500 hover:text-stone-800">
                 Mer
               </summary>
-              <div className="mt-2 space-y-2 border-t border-stone-100 pt-2">
+              <div className="mt-2 space-y-2 border-t border-stone-100 pt-3">
                 <p>{active.plan.thesis}</p>
                 <p>
                   <span className="text-stone-500">Playbook:</span>{" "}
@@ -361,7 +338,7 @@ export function PlantDirectory() {
                 </ul>
               </div>
             </details>
-          </aside>
+          </article>
         ) : null}
       </div>
     </div>
@@ -377,26 +354,21 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Step({
-  n,
+function Block({
   label,
   children,
 }: {
-  n: number;
   label: string;
   children: React.ReactNode;
 }) {
   return (
-    <li className="flex gap-3 text-sm">
-      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-stone-900 font-mono text-[10px] text-white">
-        {n}
-      </span>
-      <div className="min-w-0">
-        <p className="text-[11px] font-medium tracking-wide text-stone-500 uppercase">
-          {label}
-        </p>
-        <p className="leading-snug text-stone-800">{children}</p>
+    <div>
+      <p className="text-[11px] font-medium tracking-wide text-stone-500 uppercase">
+        {label}
+      </p>
+      <div className="mt-1 text-sm leading-relaxed text-stone-800">
+        {children}
       </div>
-    </li>
+    </div>
   );
 }
