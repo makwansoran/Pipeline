@@ -1,11 +1,17 @@
-# Spectr IRIS — kundeportefølje / prospekter
+# Spectr IRIS — kundeportefølje
 
-Én **prospektprofil** per kunde med full plan: kontakter, jam / overspill / brann-røyk, **Echo + IRIS** på kundens kameraer (Spectr selger ikke kameraer).
+Multisite-prospekter med **samme site-pakke** overalt (Veolia-mal, ex MVA):
 
-## Produkt (spectr.no)
+| Linje | Pris |
+| --- | --- |
+| Etablering | 60 000 / site |
+| Årlig lisens + SLA (inntil 6 cams) | 26 400 / år |
+| NVIDIA Jetson (kunde kjøper) | 50 000 / site |
+| **År 1 per site** | **136 400** |
 
-- **IRIS** — on-site agent (software); default compute Jetson AGX Orin ved flere kameraer  
-- **Echo** — radio-hardware med RPi; kan kjøre modeller for **1–2 kameraer**, snakker alarmer på VHF/UHF/DMR  
+Kameraer selges ikke. Pilot: gratis 14 dager.
+
+**Veolia PET:** betalt 59 000 hittil. Nytt brann/røyk-prosjekt på malen (levering ~17–20 jan) → speil til Norrköping.
 
 ## Kjør lokalt
 
@@ -16,8 +22,4 @@ npm run dev -- -H 127.0.0.1 -p 4317
 
 ## Stack
 
-Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui.
-
-## Related
-
-[PROJECT_PLAN.md](./PROJECT_PLAN.md) — IRIS fire & smoke detection engineering plan.
+Next.js, TypeScript, Tailwind, shadcn/ui.

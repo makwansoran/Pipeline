@@ -22,15 +22,12 @@ import {
   type UseCase,
 } from "@/data/business-plan";
 import {
-  describeCompute,
-  edgeLabel,
+  describePackage,
   formatNok,
   formatNokMillions,
   getAccountRevenue,
-  hardwareCatalog,
   portfolio,
-  rates,
-  USD_NOK,
+  sitePackage,
 } from "@/data/commercial";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -95,7 +92,8 @@ export function PlantDirectory() {
         plan.thesis,
         plan.nextStep,
         plan.entryContact,
-                        rev ? describeCompute(rev.base) : "",
+        rev ? describePackage(rev.base) : "",
+        rev?.commercial.project ?? "",
         company.address ?? "",
         company.switchboard ?? "",
         ...(company.techTried?.map((t) => `${t.name} ${t.note}`) ?? []),
@@ -133,9 +131,11 @@ export function PlantDirectory() {
           Kundeportefølje
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-stone-700">
-          Multisite-prospekter: hub + ekspansjon, jam / overspill / brann-røyk,
-          Echo + IRIS på kundens kameraer. Veolia PET = Fetsund (kunde) →
-          Norrköping. Oppdatert {formatResearchDate()} (Europe/Oslo).
+          Samme site-pakke overalt (Veolia-mal): etablering{" "}
+          {formatNok(sitePackage.etableringNok)} + lisens{" "}
+          {formatNok(sitePackage.lisensYearNok)}/år + Jetson{" "}
+          {formatNok(sitePackage.jetsonSellNok)}/site. Oppdatert{" "}
+          {formatResearchDate()} (Europe/Oslo).
         </p>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -148,18 +148,17 @@ export function PlantDirectory() {
             value={formatNokMillions(t.expectedYear1)}
           />
           <MiniStat
-            label="3 år kumulert (alle)"
-            value={formatNokMillions(t.ifAllCloseYear3)}
+            label="Betalt hittil"
+            value={formatNok(t.paidToDateTotal)}
           />
           <MiniStat
-            label="Echo+Jetson innkjøp (alle)"
+            label="Jetson-innkjøp (alle)"
             value={formatNokMillions(t.hardwareBuyYear1IfAll)}
           />
         </div>
         <p className="text-xs text-stone-500">
-          Spectr selger ikke kameraer — kun IRIS-software og Echo-hardware.
-          1–2 kameraer: vision på Echo (RPi). 3+: Echo + Jetson AGX Orin.
-          Pilot: gratis 14 dager.
+          Kameraer selges ikke · Pilot gratis {sitePackage.pilotDays} dager ·
+          Inntil {sitePackage.camerasIncluded} cams per site-lisens
         </p>
       </header>
 
@@ -280,52 +279,37 @@ export function PlantDirectory() {
 
       <details className="rounded-lg border border-stone-300/80 bg-white/50 p-4 text-sm text-stone-700">
         <summary className="cursor-pointer font-medium text-stone-900">
-          Portefølje-GTM & Echo / Jetson-prisliste (felles)
+          Site-pakke & GTM (felles)
         </summary>
         <div className="mt-4 space-y-4">
           <p>{gtm.offerSummary}</p>
-          <ul className="grid gap-2 sm:grid-cols-3">
-            {gtm.valueProps.map((v) => (
-              <li key={v.title} className="rounded-md bg-stone-100/80 p-3">
-                <p className="font-medium text-stone-950">{v.title}</p>
-                <p className="mt-1 text-xs leading-relaxed text-stone-600">
-                  {v.body}
-                </p>
-              </li>
-            ))}
+          <ul className="space-y-1 text-sm">
+            <li>
+              Etablering: {formatNok(sitePackage.etableringNok)} / site
+            </li>
+            <li>
+              Lisens + SLA: {formatNok(sitePackage.lisensYearNok)} / år
+              (inntil {sitePackage.camerasIncluded} cams)
+            </li>
+            <li>
+              NVIDIA Jetson: {formatNok(sitePackage.jetsonSellNok)} / site
+              (kunde kjøper)
+            </li>
+            <li>
+              År 1 per site:{" "}
+              {formatNok(
+                sitePackage.etableringNok +
+                  sitePackage.lisensYearNok +
+                  sitePackage.jetsonSellNok
+              )}{" "}
+              ex MVA
+            </li>
           </ul>
-          <div>
-            <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
-              Hardware COGS (ex MVA) — Echo + Jetson · FX {USD_NOK}
-            </p>
-            <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-              {hardwareCatalog.map((e) => (
-                <li
-                  key={e.sku}
-                  className="rounded-md border border-stone-200 p-2 text-xs"
-                >
-                  <span className="font-medium text-stone-900">{e.label}</span>
-                  {e.nvidiaListUsd != null && (
-                    <span className="text-stone-500">
-                      {" "}
-                      · ${e.nvidiaListUsd.toLocaleString("en-US")} NVIDIA
-                    </span>
-                  )}
-                  <br />
-                  COGS {formatNok(e.cogsNok)} → salg {formatNok(e.sellNok)}
-                  <br />
-                  <span className="text-stone-500">{e.when}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2 text-xs text-stone-500">
-              Pilot gratis {rates.pilotDays} dager · IRIS SW{" "}
-              {formatNok(rates.softwarePerCameraYearNok)} / kunde-kamera / år ·
-              win-rate A {Math.round(rates.winProb.A * 100)} % / B{" "}
-              {Math.round(rates.winProb.B * 100)} % / C{" "}
-              {Math.round(rates.winProb.C * 100)} % · kameraer selges ikke
-            </p>
-          </div>
+          <ol className="list-decimal space-y-1 pl-4 text-sm">
+            {gtm.salesMotion.map((s) => (
+              <li key={s}>{s.replace(/^\d+\.\s*/, "")}</li>
+            ))}
+          </ol>
         </div>
       </details>
     </div>
@@ -411,6 +395,14 @@ function ProspectProfile({ companyId }: { companyId: string }) {
           {plan.thesis}
         </p>
         <div className="mt-4 flex flex-wrap gap-4 text-sm">
+          {rev.paidToDateNok > 0 && (
+            <p className="text-stone-700">
+              <span className="text-stone-500">Betalt hittil:</span>{" "}
+              <strong className="font-medium text-emerald-900">
+                {formatNok(rev.paidToDateNok)}
+              </strong>
+            </p>
+          )}
           <p className="text-stone-700">
             <span className="text-stone-500">År 1 base:</span>{" "}
             <strong className="font-medium text-stone-950">
@@ -418,23 +410,15 @@ function ProspectProfile({ companyId }: { companyId: string }) {
             </strong>
           </p>
           <p className="text-stone-700">
-            <span className="text-stone-500">EV:</span>{" "}
-            <strong className="font-medium text-stone-950">
-              {formatNok(rev.expectedYear1)}
-            </strong>
-            <span className="text-stone-500">
-              {" "}
-              ({Math.round(rev.winProb * 100)} % win)
-            </span>
+            <span className="text-stone-500">Sites:</span> {rev.base.sites} ·{" "}
+            {describePackage(rev.base)}
           </p>
-          <p className="text-stone-700">
-            <span className="text-stone-500">HW:</span>{" "}
-            {describeCompute(rev.base)}
-          </p>
-          <p className="text-stone-700">
-            <span className="text-stone-500">Kunde-kameraer:</span>{" "}
-            {rev.base.cameras} (selges ikke)
-          </p>
+          {rev.commercial.project && (
+            <p className="text-stone-700">
+              <span className="text-stone-500">Prosjekt:</span>{" "}
+              {rev.commercial.project}
+            </p>
+          )}
         </div>
       </header>
 
@@ -654,82 +638,63 @@ function ProspectProfile({ companyId }: { companyId: string }) {
           </div>
         </Section>
 
-        <Section title="Omsetning — IRIS + Echo">
+        <Section title="Omsetning — site-pakke">
           <p className="text-sm text-stone-600">{rev.commercial.notes}</p>
-          <p className="mt-1 text-xs text-stone-500">
-            {describeCompute(rev.base)} · {rev.base.cameras} kunde-kameraer
-            (lisensiert, ikke solgt)
-          </p>
+          {rev.paidToDateNok > 0 && (
+            <p className="mt-2 rounded-md border border-emerald-800/20 bg-emerald-50/70 px-3 py-2 text-sm text-emerald-950">
+              Betalt hittil: <strong>{formatNok(rev.paidToDateNok)}</strong>{" "}
+              (ex MVA) — utenom nytt prosjekt under.
+            </p>
+          )}
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             <MiniStat
-              label="År 1 low"
+              label={`År 1 · ${rev.low.sites} site`}
               value={formatNok(rev.low.revenueYear1)}
             />
             <MiniStat
-              label="År 1 base"
+              label={`År 1 · ${rev.base.sites} sites`}
               value={formatNok(rev.base.revenueYear1)}
             />
             <MiniStat
-              label="År 1 high"
+              label={`År 1 · ${rev.high.sites} sites`}
               value={formatNok(rev.high.revenueYear1)}
-            />
-          </div>
-          <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            <MiniStat
-              label="3 år kum. (base)"
-              value={formatNok(rev.base.revenueYear3Cumulative)}
-            />
-            <MiniStat
-              label="Forventet EV år 1"
-              value={formatNok(rev.expectedYear1)}
-            />
-            <MiniStat
-              label="Bruttomargin år 1"
-              value={`${Math.round(rev.base.grossMarginYear1 * 100)} %`}
             />
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="rounded-md bg-stone-50 p-3 text-sm">
               <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
-                Inntekter år 1 (base)
+                Per site (Veolia-mal)
               </p>
               <ul className="mt-2 space-y-1 text-stone-700">
+                <li>Etablering: {formatNok(sitePackage.etableringNok)}</li>
                 <li>
-                  Echo ×{rev.base.echoCount}: {formatNok(b.echoSell)}
+                  Lisens + SLA / år: {formatNok(sitePackage.lisensYearNok)}
                 </li>
-                <li>
-                  Jetson
-                  {rev.base.jetsonUnits.length
-                    ? ` (${rev.base.jetsonUnits
-                        .map((u) => `${u.count}× ${edgeLabel(u.sku)}`)
-                        .join(", ")})`
-                    : " (ingen — RPi i Echo)"}
-                  : {formatNok(b.jetsonSell)}
-                </li>
-                <li>Integrasjon (etter pilot): {formatNok(b.integration)}</li>
-                <li>
-                  Pilot ({rates.pilotDays} dager):{" "}
-                  <span className="font-medium text-teal-900">gratis</span>
-                </li>
-                <li>
-                  IRIS SW ({rev.base.cameras} cams): {formatNok(b.software)}
+                <li>Jetson: {formatNok(sitePackage.jetsonSellNok)}</li>
+                <li className="font-medium text-stone-900">
+                  Sum år 1 / site:{" "}
+                  {formatNok(
+                    sitePackage.etableringNok +
+                      sitePackage.lisensYearNok +
+                      sitePackage.jetsonSellNok
+                  )}
                 </li>
               </ul>
             </div>
-            <div className="rounded-md bg-rose-50/70 p-3 text-sm">
-              <p className="text-xs font-medium tracking-wide text-rose-900/80 uppercase">
-                Ditt innkjøp COGS år 1
+            <div className="rounded-md bg-stone-50 p-3 text-sm">
+              <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
+                Base ({rev.base.sites} sites)
               </p>
               <ul className="mt-2 space-y-1 text-stone-700">
-                <li>Echo: {formatNok(b.echoCogs)}</li>
-                <li>Jetson: {formatNok(b.jetsonCogs)}</li>
-                <li>
-                  Gratis-pilot (absorbert):{" "}
-                  {formatNok(b.pilotAbsorbedCogs)}
-                </li>
-                <li>Leveranse: {formatNok(b.servicesCogs - b.pilotAbsorbedCogs)}</li>
+                <li>Etablering: {formatNok(b.etablering)}</li>
+                <li>Lisens år 1: {formatNok(b.lisens)}</li>
+                <li>Jetson ×{rev.base.sites}: {formatNok(b.jetsonSell)}</li>
                 <li className="font-medium text-stone-900">
-                  Sum: {formatNok(rev.base.cogsYear1)}
+                  År 1: {formatNok(rev.base.revenueYear1)}
+                </li>
+                <li>3 år kum.: {formatNok(rev.base.revenueYear3Cumulative)}</li>
+                <li className="text-stone-500">
+                  COGS Jetson: {formatNok(b.jetsonCogs)}
                 </li>
               </ul>
             </div>
