@@ -21,9 +21,9 @@ import { useCaseLabel } from "@/data/business-plan";
 import { cn } from "cn";
 
 const priorityTone: Record<string, string> = {
-  A: "bg-teal-800 text-teal-50",
-  B: "bg-sky-800 text-sky-50",
-  C: "bg-stone-400 text-stone-900",
+  A: "bg-[#1e1f2b] text-white",
+  B: "bg-[#5c5c62] text-white",
+  C: "bg-[#e6e6e8] text-[#1e1f2b]",
 };
 
 export function PipelineKanban() {
@@ -99,10 +99,10 @@ export function PipelineKanban() {
     <div className="flex h-[100dvh] w-full flex-col gap-3 px-3 py-3 sm:px-4">
       <header className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-[10px] tracking-[0.2em] text-teal-900 uppercase">
+          <p className="font-mono text-[10px] tracking-[0.2em] text-[#1e1f2b] uppercase">
             Spectr IRIS
           </p>
-          <h1 className="font-heading text-2xl text-stone-950 sm:text-3xl">
+          <h1 className="font-heading text-2xl text-[#1e1f2b] sm:text-3xl">
             Pipeline
           </h1>
         </div>
@@ -129,10 +129,10 @@ export function PipelineKanban() {
             <section
               key={col.id}
               className={cn(
-                "flex min-h-0 min-w-0 flex-col rounded-lg border bg-stone-50/90",
+                "flex min-h-0 min-w-0 flex-col rounded-lg border bg-[#f3f3f4]",
                 isOver
-                  ? "border-teal-600 ring-2 ring-teal-600/25"
-                  : "border-stone-200/90",
+                  ? "border-[#1e1f2b] ring-2 ring-[#1e1f2b]/15"
+                  : "border-[#e6e6e8]",
               )}
               onDragOver={(e) => {
                 e.preventDefault();
@@ -149,16 +149,16 @@ export function PipelineKanban() {
                 setOverStage(null);
               }}
             >
-              <div className="shrink-0 border-b border-stone-200/80 px-2 py-1.5">
+              <div className="shrink-0 border-b border-[#e6e6e8] px-2 py-1.5">
                 <div className="flex items-baseline justify-between gap-1">
-                  <h2 className="truncate text-xs font-semibold text-stone-900">
+                  <h2 className="truncate text-xs font-semibold text-[#1e1f2b]">
                     {col.label}
                   </h2>
-                  <span className="font-mono text-[10px] text-stone-500">
+                  <span className="font-mono text-[10px] text-[#8a8a92]">
                     {colCards.length}
                   </span>
                 </div>
-                <p className="truncate font-mono text-[10px] text-teal-900">
+                <p className="truncate font-mono text-[10px] text-[#1e1f2b]">
                   {formatNok(total)}
                 </p>
               </div>
@@ -179,7 +179,7 @@ export function PipelineKanban() {
                   />
                 ))}
                 {colCards.length === 0 && (
-                  <p className="px-1 py-6 text-center text-[10px] text-stone-400">
+                  <p className="px-1 py-6 text-center text-[10px] text-[#8a8a92]">
                     Dra hit
                   </p>
                 )}
@@ -206,11 +206,11 @@ export function PipelineKanban() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-md border border-stone-200 bg-white/70 px-2.5 py-1">
-      <p className="text-[9px] tracking-wide text-stone-500 uppercase">
+    <div className="rounded-md border border-[#e6e6e8] bg-white px-2.5 py-1">
+      <p className="text-[9px] tracking-wide text-[#8a8a92] uppercase">
         {label}
       </p>
-      <p className="font-heading text-sm text-stone-950 sm:text-base">
+      <p className="font-heading text-sm text-[#1e1f2b] sm:text-base">
         {value}
       </p>
     </div>
@@ -244,13 +244,13 @@ function KanbanCard({
       className={cn(
         "cursor-grab rounded-md border bg-white px-2 py-1.5 shadow-sm transition active:cursor-grabbing",
         active
-          ? "border-teal-700 ring-1 ring-teal-700/30"
-          : "border-stone-200 hover:border-stone-300",
+          ? "border-[#1e1f2b] ring-1 ring-[#1e1f2b]/20"
+          : "border-[#e6e6e8] hover:border-[#e6e6e8]",
         dragging && "opacity-40",
       )}
     >
       <div className="flex items-start justify-between gap-1">
-        <h3 className="line-clamp-2 font-heading text-[13px] leading-tight text-stone-950">
+        <h3 className="line-clamp-2 font-heading text-[13px] leading-tight text-[#1e1f2b]">
           {card.brand}
         </h3>
         <span
@@ -263,10 +263,10 @@ function KanbanCard({
         </span>
       </div>
 
-      <p className="mt-1 font-mono text-[11px] text-teal-900">
+      <p className="mt-1 font-mono text-[11px] text-[#1e1f2b]">
         {card.saleBaseLabel}
         {card.rev.commercial.invoiceOverride && (
-          <span className="text-stone-400">
+          <span className="text-[#8a8a92]">
             {" "}
             · deretter{" "}
             {formatNok(card.rev.commercial.invoiceOverride.recurringYearNok)}
@@ -274,7 +274,7 @@ function KanbanCard({
           </span>
         )}
       </p>
-      <p className="truncate text-[10px] text-stone-500">
+      <p className="truncate text-[10px] text-[#8a8a92]">
         {card.siteCount} anlegg · {card.contactName}
       </p>
 
@@ -284,7 +284,7 @@ function KanbanCard({
           e.stopPropagation();
           onOpen();
         }}
-        className="mt-1 text-[10px] font-medium text-teal-800 underline-offset-2 hover:underline"
+        className="mt-1 text-[10px] font-medium text-[#1e1f2b] underline-offset-2 hover:underline"
       >
         Les mer
       </button>
@@ -311,33 +311,33 @@ function PlanSheet({
 }) {
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-stone-950/45 sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#1e1f2b]/45 sm:items-center sm:p-6"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="plan-sheet-title"
     >
       <div
-        className="flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-stone-200 bg-[#f7f4ef] shadow-2xl sm:rounded-2xl"
+        className="flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-[#e6e6e8] bg-white shadow-2xl sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-stone-200 px-5 py-4">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-[#e6e6e8] px-5 py-4">
           <div>
-            <p className="font-mono text-[10px] tracking-widest text-teal-900 uppercase">
+            <p className="font-mono text-[10px] tracking-widest text-[#1e1f2b] uppercase">
               Kontoplan
             </p>
             <h2
               id="plan-sheet-title"
-              className="font-heading text-2xl text-stone-950"
+              className="font-heading text-2xl text-[#1e1f2b]"
             >
               {card.brand}
             </h2>
-            <p className="text-sm text-stone-600">{card.sector}</p>
+            <p className="text-sm text-[#5c5c62]">{card.sector}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md px-2 py-1 text-sm text-stone-600 hover:bg-stone-200/60"
+            className="rounded-md px-2 py-1 text-sm text-[#5c5c62] hover:bg-[#e6e6e8]"
           >
             Lukk
           </button>
@@ -377,10 +377,10 @@ function PlanSheet({
                 {card.rev.commercial.invoiceOverride.lines.map((line) => (
                   <li
                     key={line.label}
-                    className="flex justify-between rounded-md border border-stone-200 bg-white/80 px-3 py-2 text-sm"
+                    className="flex justify-between rounded-md border border-[#e6e6e8] bg-white px-3 py-2 text-sm"
                   >
-                    <span className="text-stone-700">{line.label}</span>
-                    <span className="font-mono text-stone-900">
+                    <span className="text-[#5c5c62]">{line.label}</span>
+                    <span className="font-mono text-[#1e1f2b]">
                       {formatNok(line.amountNok)}
                     </span>
                   </li>
@@ -405,8 +405,8 @@ function PlanSheet({
                   className={cn(
                     "rounded-md px-2.5 py-1.5 text-xs",
                     state.stage === s.id
-                      ? "bg-teal-800 text-teal-50"
-                      : "bg-white text-stone-700 ring-1 ring-stone-200 hover:bg-stone-100",
+                      ? "bg-[#1e1f2b] text-white"
+                      : "bg-white text-[#5c5c62] ring-1 ring-[#e6e6e8] hover:bg-[#f3f3f4]",
                   )}
                 >
                   {s.label}
@@ -416,7 +416,7 @@ function PlanSheet({
           </Section>
 
           <Section title="Plan">
-            <p className="text-sm text-stone-800">{card.thesis}</p>
+            <p className="text-sm text-[#1e1f2b]">{card.thesis}</p>
             <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
               <Field label="Plant" value={card.plantReality} />
               <Field label="Tilbud" value={card.offer} />
@@ -444,16 +444,16 @@ function PlanSheet({
               {card.sites.map((site) => (
                 <li
                   key={site}
-                  className="rounded-md border border-stone-200 bg-white/80 px-3 py-2 text-sm text-stone-800"
+                  className="rounded-md border border-[#e6e6e8] bg-white px-3 py-2 text-sm text-[#1e1f2b]"
                 >
                   {site}
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-xs text-stone-500">
+            <p className="mt-2 text-xs text-[#8a8a92]">
               Hub: {card.hubSite} · Utvid: {card.expansionSites.join(", ")}
             </p>
-            <p className="text-xs text-stone-500">Playbook: {card.playbook}</p>
+            <p className="text-xs text-[#8a8a92]">Playbook: {card.playbook}</p>
           </Section>
 
           <Section title="Kontakter">
@@ -461,14 +461,14 @@ function PlanSheet({
               {card.contacts.map((p) => (
                 <li
                   key={`${p.name}-${p.site}`}
-                  className="rounded-md border border-stone-200 bg-white/80 px-3 py-2"
+                  className="rounded-md border border-[#e6e6e8] bg-white px-3 py-2"
                 >
-                  <p className="text-sm font-medium text-stone-900">{p.name}</p>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-sm font-medium text-[#1e1f2b]">{p.name}</p>
+                  <p className="text-xs text-[#8a8a92]">
                     {p.title}
                     {p.site ? ` · ${p.site}` : ""}
                   </p>
-                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-teal-900">
+                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#1e1f2b]">
                     {p.email && (
                       <a href={`mailto:${p.email}`} className="underline">
                         {p.email}
@@ -497,12 +497,12 @@ function PlanSheet({
               onChange={(e) => onNoteChange(e.target.value)}
               rows={4}
               placeholder="Hva skjedde? Når ringte du? Avtaler…"
-              className="w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-teal-700"
+              className="w-full rounded-md border border-[#e6e6e8] bg-white px-3 py-2 text-sm text-[#1e1f2b] outline-none focus:border-[#1e1f2b]"
             />
             <button
               type="button"
               onClick={onSaveNotes}
-              className="mt-2 rounded-md bg-teal-800 px-3 py-1.5 text-sm text-teal-50 hover:bg-teal-900"
+              className="mt-2 rounded-md bg-[#1e1f2b] px-3 py-1.5 text-sm text-white hover:bg-[#1e1f2b]"
             >
               Lagre notat
             </button>
@@ -522,7 +522,7 @@ function Section({
 }) {
   return (
     <section>
-      <p className="mb-2 text-[10px] tracking-wide text-stone-500 uppercase">
+      <p className="mb-2 text-[10px] tracking-wide text-[#8a8a92] uppercase">
         {title}
       </p>
       {children}
@@ -532,20 +532,20 @@ function Section({
 
 function Field({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-md border border-stone-200 bg-white/70 px-3 py-2">
-      <dt className="text-[10px] text-stone-500 uppercase">{label}</dt>
-      <dd className="mt-0.5 text-stone-800">{value}</dd>
+    <div className="rounded-md border border-[#e6e6e8] bg-white px-3 py-2">
+      <dt className="text-[10px] text-[#8a8a92] uppercase">{label}</dt>
+      <dd className="mt-0.5 text-[#1e1f2b]">{value}</dd>
     </div>
   );
 }
 
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-stone-200 bg-white/80 p-2.5">
-      <p className="text-[9px] tracking-wide text-stone-500 uppercase">
+    <div className="rounded-lg border border-[#e6e6e8] bg-white p-2.5">
+      <p className="text-[9px] tracking-wide text-[#8a8a92] uppercase">
         {label}
       </p>
-      <p className="font-heading text-base text-stone-950">{value}</p>
+      <p className="font-heading text-base text-[#1e1f2b]">{value}</p>
     </div>
   );
 }

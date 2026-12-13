@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, Fraunces } from "next/font/google";
+import { Host_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex",
+const hostGrotesk = Host_Grotesk({
+  variable: "--font-spectr",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-spectr-mono",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -24,9 +24,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="nb"
-      className={`${plexSans.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${hostGrotesk.variable} ${plexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans text-stone-900">
+      <body className="flex min-h-full flex-col bg-[#f3f3f4] font-sans text-[#1e1f2b] tracking-[-0.02em]">
         {children}
       </body>
     </html>
