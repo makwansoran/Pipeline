@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   buildProspectCards,
   defaultStage,
@@ -12,7 +12,11 @@ import {
   type PipelineState,
   type ProspectCard,
 } from "@/data/pipeline";
-import { formatNok, formatNokMillions, revenuePerSiteYear1 } from "@/data/commercial";
+import {
+  formatNok,
+  formatNokMillions,
+  revenuePerSiteYear1,
+} from "@/data/commercial";
 import { useCaseLabel } from "@/data/business-plan";
 import { cn } from "cn";
 
@@ -92,28 +96,28 @@ export function PipelineKanban() {
   const perSite = revenuePerSiteYear1();
 
   return (
-    <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-5 px-3 py-5 sm:px-5 lg:px-6">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div className="flex h-[100dvh] w-full flex-col gap-3 px-3 py-3 sm:px-4">
+      <header className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-[11px] tracking-[0.2em] text-teal-900 uppercase">
+          <p className="font-mono text-[10px] tracking-[0.2em] text-teal-900 uppercase">
             Spectr IRIS
           </p>
-          <h1 className="font-heading text-3xl text-stone-950 sm:text-4xl">
+          <h1 className="font-heading text-2xl text-stone-950 sm:text-3xl">
             Pipeline
           </h1>
-          <p className="mt-1 max-w-xl text-sm text-stone-600">
-            Ett kort = ett selskap. Dra mellom kolonner når noe skjer. Alle
-            anlegg ligger under kortet. Status lagres i nettleseren.
-          </p>
         </div>
-        <div className="flex flex-wrap gap-4 text-sm">
-          <Stat label="Potensial (åpent)" value={formatNokMillions(pipelineValue)} />
-          <Stat label="Kunde / year 1" value={formatNok(wonValue)} />
-          <Stat label="Pris / site" value={formatNok(perSite)} />
+        <div className="flex flex-wrap gap-2 text-sm">
+          <Stat
+            label="Potensial"
+            value={formatNokMillions(pipelineValue)}
+          />
+          <Stat label="Kunde" value={formatNok(wonValue)} />
+          <Stat label="/ site" value={formatNok(perSite)} />
         </div>
       </header>
 
-      <div className="flex gap-3 overflow-x-auto pb-3">
+      {/* All columns visible — equal width grid, no horizontal scroll */}
+      <div className="grid min-h-0 flex-1 grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
         {pipelineStages.map((col) => {
           const colCards = cards.filter(
             (c) => (stages[c.id]?.stage ?? defaultStage(c.id)) === col.id,
@@ -125,9 +129,9 @@ export function PipelineKanban() {
             <section
               key={col.id}
               className={cn(
-                "flex w-[280px] shrink-0 flex-col rounded-xl border bg-stone-50/80",
+                "flex min-h-0 min-w-0 flex-col rounded-lg border bg-stone-50/90",
                 isOver
-                  ? "border-teal-600 ring-2 ring-teal-600/30"
+                  ? "border-teal-600 ring-2 ring-teal-600/25"
                   : "border-stone-200/90",
               )}
               onDragOver={(e) => {
@@ -145,22 +149,21 @@ export function PipelineKanban() {
                 setOverStage(null);
               }}
             >
-              <div className="border-b border-stone-200/80 px-3 py-2.5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h2 className="text-sm font-semibold text-stone-900">
+              <div className="shrink-0 border-b border-stone-200/80 px-2 py-1.5">
+                <div className="flex items-baseline justify-between gap-1">
+                  <h2 className="truncate text-xs font-semibold text-stone-900">
                     {col.label}
                   </h2>
-                  <span className="font-mono text-xs text-stone-500">
+                  <span className="font-mono text-[10px] text-stone-500">
                     {colCards.length}
                   </span>
                 </div>
-                <p className="text-[11px] text-stone-500">{col.hint}</p>
-                <p className="mt-1 font-mono text-[11px] text-teal-900">
+                <p className="truncate font-mono text-[10px] text-teal-900">
                   {formatNok(total)}
                 </p>
               </div>
 
-              <div className="flex min-h-[420px] flex-col gap-2.5 p-2.5">
+              <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto p-1.5">
                 {colCards.map((card) => (
                   <KanbanCard
                     key={card.id}
@@ -176,7 +179,7 @@ export function PipelineKanban() {
                   />
                 ))}
                 {colCards.length === 0 && (
-                  <p className="px-2 py-8 text-center text-xs text-stone-400">
+                  <p className="px-1 py-6 text-center text-[10px] text-stone-400">
                     Dra hit
                   </p>
                 )}
@@ -187,7 +190,7 @@ export function PipelineKanban() {
       </div>
 
       {selected && selectedState && (
-        <DetailPanel
+        <PlanSheet
           card={selected}
           state={selectedState}
           noteDraft={noteDraft}
@@ -203,11 +206,13 @@ export function PipelineKanban() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-stone-200 bg-white/70 px-3 py-2">
-      <p className="text-[10px] tracking-wide text-stone-500 uppercase">
+    <div className="rounded-md border border-stone-200 bg-white/70 px-2.5 py-1">
+      <p className="text-[9px] tracking-wide text-stone-500 uppercase">
         {label}
       </p>
-      <p className="font-heading text-lg text-stone-950">{value}</p>
+      <p className="font-heading text-sm text-stone-950 sm:text-base">
+        {value}
+      </p>
     </div>
   );
 }
@@ -236,63 +241,50 @@ function KanbanCard({
         onDragStart();
       }}
       onDragEnd={onDragEnd}
-      onClick={onOpen}
       className={cn(
-        "cursor-grab rounded-lg border bg-white p-3 shadow-sm transition active:cursor-grabbing",
+        "cursor-grab rounded-md border bg-white px-2 py-1.5 shadow-sm transition active:cursor-grabbing",
         active
-          ? "border-teal-700 ring-2 ring-teal-700/20"
+          ? "border-teal-700 ring-1 ring-teal-700/30"
           : "border-stone-200 hover:border-stone-300",
         dragging && "opacity-40",
       )}
     >
-      <div className="flex items-start justify-between gap-2">
-        <h3 className="font-heading text-base leading-tight text-stone-950">
+      <div className="flex items-start justify-between gap-1">
+        <h3 className="line-clamp-2 font-heading text-[13px] leading-tight text-stone-950">
           {card.brand}
         </h3>
         <span
           className={cn(
-            "shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px]",
+            "shrink-0 rounded px-1 py-px font-mono text-[9px]",
             priorityTone[card.priority],
           )}
         >
           {card.priority}
         </span>
       </div>
-      <p className="mt-0.5 text-[11px] text-stone-500">{card.sector}</p>
 
-      <p className="mt-2 font-mono text-sm text-teal-900">
+      <p className="mt-1 font-mono text-[11px] text-teal-900">
         {card.saleBaseLabel}
-        {card.saleHigh > card.saleBase && (
-          <span className="text-stone-400">
-            {" "}
-            · opptil {card.saleHighLabel}
-          </span>
-        )}
       </p>
-      <p className="text-[11px] text-stone-500">
-        {card.rev.commercial.sitesBase} site
-        {card.rev.commercial.sitesBase === 1 ? "" : "s"} i base ·{" "}
-        {card.siteCount} anlegg totalt
+      <p className="truncate text-[10px] text-stone-500">
+        {card.siteCount} anlegg · {card.contactName}
       </p>
 
-      <ul className="mt-2 space-y-0.5 border-t border-stone-100 pt-2">
-        {card.sites.map((site) => (
-          <li key={site} className="truncate text-xs text-stone-700">
-            <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-teal-700/70" />
-            {site}
-          </li>
-        ))}
-      </ul>
-
-      <p className="mt-2 truncate text-xs text-stone-600">
-        {card.contactName}
-        {card.contactTitle ? ` · ${card.contactTitle}` : ""}
-      </p>
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onOpen();
+        }}
+        className="mt-1 text-[10px] font-medium text-teal-800 underline-offset-2 hover:underline"
+      >
+        Les mer
+      </button>
     </article>
   );
 }
 
-function DetailPanel({
+function PlanSheet({
   card,
   state,
   noteDraft,
@@ -311,19 +303,27 @@ function DetailPanel({
 }) {
   return (
     <div
-      className="fixed inset-0 z-40 flex items-end justify-end bg-stone-950/40 sm:items-stretch"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-stone-950/45 sm:items-center sm:p-6"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="plan-sheet-title"
     >
-      <aside
-        className="flex max-h-[92vh] w-full max-w-lg flex-col overflow-y-auto border-l border-stone-200 bg-[#f7f4ef] shadow-xl sm:max-h-none"
+      <div
+        className="flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-stone-200 bg-[#f7f4ef] shadow-2xl sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-stone-200 px-5 py-4">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-stone-200 px-5 py-4">
           <div>
             <p className="font-mono text-[10px] tracking-widest text-teal-900 uppercase">
-              Prospekt
+              Kontoplan
             </p>
-            <h2 className="font-heading text-2xl text-stone-950">{card.brand}</h2>
+            <h2
+              id="plan-sheet-title"
+              className="font-heading text-2xl text-stone-950"
+            >
+              {card.brand}
+            </h2>
             <p className="text-sm text-stone-600">{card.sector}</p>
           </div>
           <button
@@ -335,37 +335,24 @@ function DetailPanel({
           </button>
         </div>
 
-        <div className="space-y-5 px-5 py-4">
-          <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-lg border border-stone-200 bg-white/80 p-3">
-              <p className="text-[10px] tracking-wide text-stone-500 uppercase">
-                Potensielt år 1
-              </p>
-              <p className="font-heading text-xl text-stone-950">
-                {card.saleBaseLabel}
-              </p>
-              <p className="text-xs text-stone-500">
-                Base {card.rev.commercial.sitesBase} site
-                {card.saleHigh > card.saleBase
-                  ? ` · high ${card.saleHighLabel}`
-                  : ""}
-              </p>
-            </div>
-            <div className="rounded-lg border border-stone-200 bg-white/80 p-3">
-              <p className="text-[10px] tracking-wide text-stone-500 uppercase">
-                Pris / site
-              </p>
-              <p className="font-heading text-xl text-stone-950">
-                {formatNok(card.perSite)}
-              </p>
-              <p className="text-xs text-stone-500">120k + 3,7k/mnd</p>
-            </div>
+        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-4">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <MiniStat label="År 1 base" value={card.saleBaseLabel} />
+            <MiniStat
+              label="År 1 high"
+              value={
+                card.saleHigh > card.saleBase
+                  ? card.saleHighLabel
+                  : card.saleBaseLabel
+              }
+            />
+            <MiniStat
+              label="Sites base / high"
+              value={`${card.rev.commercial.sitesBase} / ${card.rev.commercial.sitesHigh}`}
+            />
           </div>
 
-          <div>
-            <p className="mb-2 text-[10px] tracking-wide text-stone-500 uppercase">
-              Status
-            </p>
+          <Section title="Status">
             <div className="flex flex-wrap gap-1.5">
               {pipelineStages.map((s) => (
                 <button
@@ -383,42 +370,55 @@ function DetailPanel({
                 </button>
               ))}
             </div>
-          </div>
+          </Section>
 
-          <div>
-            <p className="mb-2 text-[10px] tracking-wide text-stone-500 uppercase">
-              Anlegg ({card.sites.length})
-            </p>
-            <ul className="space-y-1.5">
+          <Section title="Plan">
+            <p className="text-sm text-stone-800">{card.thesis}</p>
+            <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+              <Field label="Plant" value={card.plantReality} />
+              <Field label="Tilbud" value={card.offer} />
+              <Field label="Pilot" value={card.pilotScope} />
+              <Field label="Suksess" value={card.successMetric} />
+              <Field label="Kameraer" value={card.estimatedCameras} />
+              <Field label="Neste steg" value={card.nextStep} />
+              <Field
+                label="Use case"
+                value={card.useCases
+                  .map(
+                    (u) => useCaseLabel[u as keyof typeof useCaseLabel] ?? u,
+                  )
+                  .join(" · ")}
+              />
+              <Field
+                label="Innvenninger"
+                value={card.objections.join(" · ") || "—"}
+              />
+            </dl>
+          </Section>
+
+          <Section title={`Anlegg (${card.sites.length})`}>
+            <ul className="grid gap-1.5 sm:grid-cols-2">
               {card.sites.map((site) => (
                 <li
                   key={site}
-                  className="rounded-md border border-stone-200 bg-white/70 px-3 py-2 text-sm text-stone-800"
+                  className="rounded-md border border-stone-200 bg-white/80 px-3 py-2 text-sm text-stone-800"
                 >
                   {site}
                 </li>
               ))}
             </ul>
             <p className="mt-2 text-xs text-stone-500">
-              Use case:{" "}
-              {card.useCases
-                .map((u) => useCaseLabel[u as keyof typeof useCaseLabel] ?? u)
-                .join(" · ")}
+              Hub: {card.hubSite} · Utvid: {card.expansionSites.join(", ")}
             </p>
-            <p className="mt-1 text-xs text-stone-500">
-              Neste steg: {card.nextStep}
-            </p>
-          </div>
+            <p className="text-xs text-stone-500">Playbook: {card.playbook}</p>
+          </Section>
 
-          <div>
-            <p className="mb-2 text-[10px] tracking-wide text-stone-500 uppercase">
-              Kontakter
-            </p>
+          <Section title="Kontakter">
             <ul className="space-y-2">
               {card.contacts.map((p) => (
                 <li
                   key={`${p.name}-${p.site}`}
-                  className="rounded-md border border-stone-200 bg-white/70 px-3 py-2"
+                  className="rounded-md border border-stone-200 bg-white/80 px-3 py-2"
                 >
                   <p className="text-sm font-medium text-stone-900">{p.name}</p>
                   <p className="text-xs text-stone-500">
@@ -446,12 +446,9 @@ function DetailPanel({
                 </li>
               ))}
             </ul>
-          </div>
+          </Section>
 
-          <div>
-            <p className="mb-2 text-[10px] tracking-wide text-stone-500 uppercase">
-              Statusnotat
-            </p>
+          <Section title="Statusnotat">
             <textarea
               value={noteDraft}
               onChange={(e) => onNoteChange(e.target.value)}
@@ -466,9 +463,46 @@ function DetailPanel({
             >
               Lagre notat
             </button>
-          </div>
+          </Section>
         </div>
-      </aside>
+      </div>
+    </div>
+  );
+}
+
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section>
+      <p className="mb-2 text-[10px] tracking-wide text-stone-500 uppercase">
+        {title}
+      </p>
+      {children}
+    </section>
+  );
+}
+
+function Field({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-md border border-stone-200 bg-white/70 px-3 py-2">
+      <dt className="text-[10px] text-stone-500 uppercase">{label}</dt>
+      <dd className="mt-0.5 text-stone-800">{value}</dd>
+    </div>
+  );
+}
+
+function MiniStat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-lg border border-stone-200 bg-white/80 p-2.5">
+      <p className="text-[9px] tracking-wide text-stone-500 uppercase">
+        {label}
+      </p>
+      <p className="font-heading text-base text-stone-950">{value}</p>
     </div>
   );
 }

@@ -96,6 +96,16 @@ export type ProspectCard = {
   useCases: string[];
   isCustomerSeed: boolean;
   rev: AccountRevenue;
+  thesis: string;
+  plantReality: string;
+  offer: string;
+  pilotScope: string;
+  successMetric: string;
+  objections: string[];
+  estimatedCameras: string;
+  hubSite: string;
+  expansionSites: string[];
+  playbook: string;
 };
 
 export function buildProspectCards(): ProspectCard[] {
@@ -146,6 +156,16 @@ export function buildProspectCards(): ProspectCard[] {
         .map((u) => u.id),
       isCustomerSeed: company.relationship === "customer",
       rev,
+      thesis: plan.thesis,
+      plantReality: plan.plantReality,
+      offer: plan.offer,
+      pilotScope: plan.pilotScope,
+      successMetric: plan.successMetric,
+      objections: plan.objections,
+      estimatedCameras: plan.estimatedCameras,
+      hubSite: plan.multisite.hubSite,
+      expansionSites: plan.multisite.expansionSites,
+      playbook: plan.multisite.playbook,
     });
   }
 
