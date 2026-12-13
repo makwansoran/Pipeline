@@ -1101,7 +1101,7 @@ export const companies: CompanyRecord[] = [
         phone: "+47 994 91 113",
         confidence: "high",
         notes:
-          "Closa kunde. Betalt 59k. Nytt brann/røyk på site-pris. Intro til Sverige/CH.",
+          "Close kunde. Fakturert i år: 59k + 60k + 44,4k. Neste år: 44,4k. Intro til Sverige/CH.",
         linkedin: "https://linkedin.com/in/torben-beck-943a204",
         address: "Heiasvingen 61, 1900 Fetsund",
         sources: [

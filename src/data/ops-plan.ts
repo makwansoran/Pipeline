@@ -28,7 +28,7 @@ export const opsPhases: OpsPhase[] = [
     title: "1. Lever kunde",
     goal: "Fetsund brann/røyk i drift — referanse for resten.",
     steps: [
-      "Fullfør Veolia PET Norge-leveranse (betalt 59k + nytt prosjekt).",
+      "Fullfør Veolia PET Norge-leveranse (fakturert 59k + 60k + 44,4k i år).",
       "Kjøp Jetson (40–75k) · Echo i oppstart 120k.",
       "Dokumenter KPI/clips til bruk mot Sverige/RecyPET.",
     ],

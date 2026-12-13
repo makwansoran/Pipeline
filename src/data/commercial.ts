@@ -50,7 +50,27 @@ export type AccountCommercial = {
   paidToDateNok?: number;
   project?: string;
   notes: string;
+  /**
+   * Optional live-customer override (only set when actual invoices differ
+   * from the standard site package). Year 1 = fakturert i år; recurring = neste år+.
+   */
+  invoiceOverride?: {
+    year1Nok: number;
+    recurringYearNok: number;
+    lines: { label: string; amountNok: number }[];
+  };
 };
+
+/** Veolia PET Norge — faktura i år (ikke standard 120k-pakke). */
+const veoliaPetNorgeInvoice = {
+  year1Nok: 59_000 + 60_000 + 44_400, // 163 400
+  recurringYearNok: 44_400,
+  lines: [
+    { label: "Faktura 1", amountNok: 59_000 },
+    { label: "Faktura 2", amountNok: 60_000 },
+    { label: "Lisens år 1", amountNok: 44_400 },
+  ],
+} as const;
 
 export const accountCommercials: AccountCommercial[] = [
   {
@@ -58,10 +78,11 @@ export const accountCommercials: AccountCommercial[] = [
     sitesLow: 1,
     sitesBase: 1,
     sitesHigh: 1,
-    paidToDateNok: 59_000,
+    paidToDateNok: veoliaPetNorgeInvoice.year1Nok,
     project: "Brann/røyk IRIS — Fetsund",
     notes:
-      "Betalt 59k. Nytt brann/røyk: 120k oppstart + 3,7k/mnd. Jetson COGS 40–75k.",
+      "Fakturert i år: 59k + 60k + 44,4k lisens = 163,4k. Neste år: kun 44,4k lisens.",
+    invoiceOverride: { ...veoliaPetNorgeInvoice, lines: [...veoliaPetNorgeInvoice.lines] },
   },
   {
     companyId: "veolia-pet-sverige",
@@ -250,6 +271,38 @@ export function buildScenario(
       sites
   );
   const paidToDate = ac.paidToDateNok ?? 0;
+
+  // Live-customer invoice override (e.g. Veolia PET Norge) — leave others on site package.
+  if (ac.invoiceOverride) {
+    const revenueYear1 = ac.invoiceOverride.year1Nok;
+    const recurring = ac.invoiceOverride.recurringYearNok;
+    const oneOff = ac.invoiceOverride.lines
+      .filter((l) => l.amountNok !== recurring)
+      .reduce((n, l) => n + l.amountNok, 0);
+    const revenueYear3Cumulative = revenueYear1 + recurring * 2;
+    const cogsYear1 = jetsonCogs + echoCogs + deliveryCogs;
+    const grossMarginYear1 =
+      revenueYear1 === 0 ? 0 : (revenueYear1 - cogsYear1) / revenueYear1;
+    return {
+      sites,
+      cameras: sitePackage.camerasIncluded * sites,
+      revenueYear1,
+      revenueYear3Cumulative,
+      cogsYear1,
+      grossMarginYear1,
+      hardwareCogsYear1: jetsonCogs + echoCogs,
+      softwareYear1: recurring,
+      breakdown: {
+        oppstart: oneOff,
+        echoSell: 0,
+        lisens: recurring,
+        jetsonCogs,
+        echoCogs,
+        deliveryCogs,
+        paidToDate,
+      },
+    };
+  }
 
   const revenueYear1 = oppstart + lisens;
   const revenueYear3Cumulative = revenueYear1 + lisens * 2;

@@ -265,6 +265,14 @@ function KanbanCard({
 
       <p className="mt-1 font-mono text-[11px] text-teal-900">
         {card.saleBaseLabel}
+        {card.rev.commercial.invoiceOverride && (
+          <span className="text-stone-400">
+            {" "}
+            · deretter{" "}
+            {formatNok(card.rev.commercial.invoiceOverride.recurringYearNok)}
+            /år
+          </span>
+        )}
       </p>
       <p className="truncate text-[10px] text-stone-500">
         {card.siteCount} anlegg · {card.contactName}
@@ -337,13 +345,24 @@ function PlanSheet({
 
         <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-4">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            <MiniStat label="År 1 base" value={card.saleBaseLabel} />
             <MiniStat
-              label="År 1 high"
+              label={
+                card.rev.commercial.invoiceOverride ? "Fakturert i år" : "År 1 base"
+              }
+              value={card.saleBaseLabel}
+            />
+            <MiniStat
+              label={
+                card.rev.commercial.invoiceOverride
+                  ? "Neste år (lisens)"
+                  : "År 1 high"
+              }
               value={
-                card.saleHigh > card.saleBase
-                  ? card.saleHighLabel
-                  : card.saleBaseLabel
+                card.rev.commercial.invoiceOverride
+                  ? formatNok(card.rev.commercial.invoiceOverride.recurringYearNok)
+                  : card.saleHigh > card.saleBase
+                    ? card.saleHighLabel
+                    : card.saleBaseLabel
               }
             />
             <MiniStat
@@ -351,6 +370,30 @@ function PlanSheet({
               value={`${card.rev.commercial.sitesBase} / ${card.rev.commercial.sitesHigh}`}
             />
           </div>
+
+          {card.rev.commercial.invoiceOverride && (
+            <Section title="Fakturalinjer i år">
+              <ul className="space-y-1.5">
+                {card.rev.commercial.invoiceOverride.lines.map((line) => (
+                  <li
+                    key={line.label}
+                    className="flex justify-between rounded-md border border-stone-200 bg-white/80 px-3 py-2 text-sm"
+                  >
+                    <span className="text-stone-700">{line.label}</span>
+                    <span className="font-mono text-stone-900">
+                      {formatNok(line.amountNok)}
+                    </span>
+                  </li>
+                ))}
+                <li className="flex justify-between px-3 pt-1 text-sm font-medium">
+                  <span>Sum i år</span>
+                  <span className="font-mono">
+                    {formatNok(card.rev.commercial.invoiceOverride.year1Nok)}
+                  </span>
+                </li>
+              </ul>
+            </Section>
+          )}
 
           <Section title="Status">
             <div className="flex flex-wrap gap-1.5">
