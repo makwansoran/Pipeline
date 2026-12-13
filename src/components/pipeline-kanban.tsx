@@ -89,9 +89,9 @@ export function PipelineKanban() {
     return n + c.saleBase;
   }, 0);
 
-  const wonValue = cards
-    .filter((c) => (stages[c.id]?.stage ?? defaultStage(c.id)) === "customer")
-    .reduce((n, c) => n + c.saleBase, 0);
+  const customerCount = cards.filter(
+    (c) => (stages[c.id]?.stage ?? defaultStage(c.id)) === "customer",
+  ).length;
 
   const perSite = revenuePerSiteYear1();
 
@@ -111,7 +111,7 @@ export function PipelineKanban() {
             label="Potensial"
             value={formatNokMillions(pipelineValue)}
           />
-          <Stat label="Kunde" value={formatNok(wonValue)} />
+          <Stat label="Kunde" value={String(customerCount)} />
           <Stat label="/ site" value={formatNok(perSite)} />
         </div>
       </header>
