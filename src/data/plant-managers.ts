@@ -1648,8 +1648,42 @@ export const companies: CompanyRecord[] = [
         ],
       },
     ],
-  }
-
+  },
+  {
+    id: "kloeckner",
+    brand: "Klöckner & Co",
+    legalName: "Klöckner & Co SE",
+    orgNr: "—",
+    form: "group",
+    sector: "Stål / metall / prosessering (EU + Americas)",
+    sites: [
+      "Düsseldorf HQ",
+      "Kloeckner Metals Europe — lagre og prosessverk",
+      "Kloeckner Metals Americas",
+    ],
+    address: "Düsseldorf, North Rhine-Westphalia, Germany",
+    plantManagers: [
+      {
+        name: "Guido Kerkhoff",
+        title: "CEO",
+        site: "Düsseldorf HQ",
+        email: "guido.kerkhoff@kloeckner.com",
+        linkedin: "https://linkedin.com/in/guido-kerkhoff",
+        confidence: "high",
+        notes: "Neu verified e-post + LinkedIn. CEO / Chairman of the Management Board.",
+        sources: [
+          {
+            label: "Klöckner & Co",
+            url: "https://www.kloeckner.com",
+          },
+          {
+            label: "LinkedIn – Guido Kerkhoff",
+            url: "https://linkedin.com/in/guido-kerkhoff",
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export function confidenceLabel(c: Confidence): string {

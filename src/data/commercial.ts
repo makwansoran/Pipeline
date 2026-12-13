@@ -307,7 +307,15 @@ export const accountCommercials: AccountCommercial[] = [
     project: "PreZero Deutschland — pilot-site → flåte",
     notes: "Samme pris-modell. Inngang via CFO-kontor (Houwing).",
   },
-      ];
+  {
+    companyId: "kloeckner",
+    sitesLow: 1,
+    sitesBase: 3,
+    sitesHigh: 6,
+    project: "Düsseldorf → Metals Europe prosessverk",
+    notes: "Samme pris-modell × site. CEO-inngang (Kerkhoff).",
+  },
+];
 
 export type DealScenario = {
   sites: number;

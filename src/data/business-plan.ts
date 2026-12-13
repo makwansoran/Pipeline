@@ -114,6 +114,7 @@ export const gtm: GtmPlan = {
     "heidelberg",
     "prezero",
     "prezero-deutschland",
+    "kloeckner",
     "stena",
     "sirkula",
     "maarud",
@@ -722,7 +723,31 @@ export const accountPlans: AccountPlan[] = [
       year2Sites: "2–4",
     },
   },
-      ];
+  {
+    companyId: "kloeckner",
+    priority: "A",
+    thesis:
+      "Stål/metall-prosessverk og lagre — jam/brann på skjæring, lager og materialflyt. Green steel-fokus.",
+    plantReality:
+      "Guido Kerkhoff — CEO. Düsseldorf HQ · Metals Europe / Americas-nettverk.",
+    useCases: uc("jam", "fire_smoke"),
+    entryContact: "Guido Kerkhoff",
+    buyingCommittee: ["Guido Kerkhoff", "Site ops Europe"],
+    offer: "14 dagers pilot på ett prosessverk → site-pakke → Europe-flåte",
+    pilotScope: "14 dager gratis",
+    successMetric: "Intro via CEO → navngitt plant lead + survey",
+    objections: ["CEO-inngang — trenger driftskontakt", "Stor konsern"],
+    nextStep:
+      "Send e-post til Guido Kerkhoff (guido.kerkhoff@kloeckner.com)",
+    estimatedCameras: "Inntil 6 per site",
+    multisite: {
+      hubSite: "Pilot prosessverk EU (å avklare)",
+      expansionSites: ["Kloeckner Metals Europe", "Americas"],
+      playbook: "CEO-intro → ett verk → Europe-flåte",
+      year2Sites: "2–4",
+    },
+  },
+];
 
 export function getAccountPlan(companyId: string): AccountPlan | undefined {
   return accountPlans.find((p) => p.companyId === companyId);
