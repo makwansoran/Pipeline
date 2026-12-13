@@ -1,4 +1,6 @@
-# Spectr IRIS — kundeportefølje
+# Spectr IRIS — salgs-pipeline
+
+Kanban for prospekter: **ett kort = ett selskap**, med alle anlegg, kontaktpersoner og potensielt år-1-salg. Dra kort mellom kolonner (Prospekt → Kontaktet → I dialog → Pilot → Kunde / Pause). Status og notater lagres i nettleseren (`localStorage`).
 
 ## Pris-modell / site (ex MVA)
 
@@ -11,7 +13,7 @@
 
 Kameraer selges ikke. Pilot: gratis 14 dager.
 
-**Veolia-kjeden (tre kontoer):** PET Norge (kunde, betalt 59k) · PET Sverige (Norrköping) · RecyPET (Frauenfeld).
+**Veolia-kjeden (tre kontoer):** PET Norge (kunde) · PET Sverige (Norrköping) · RecyPET (Frauenfeld).
 
 ## Kjør lokalt
 
