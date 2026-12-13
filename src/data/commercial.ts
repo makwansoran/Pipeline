@@ -54,14 +54,30 @@ export type AccountCommercial = {
 
 export const accountCommercials: AccountCommercial[] = [
   {
-    companyId: "veolia-pet",
+    companyId: "veolia-pet-norge",
     sitesLow: 1,
-    sitesBase: 2,
-    sitesHigh: 3,
+    sitesBase: 1,
+    sitesHigh: 1,
     paidToDateNok: 59_000,
-    project: "Brann/røyk IRIS — Fetsund → Norrköping",
+    project: "Brann/røyk IRIS — Fetsund",
     notes:
-      "Betalt 59k. Nytt brann/røyk på site-modellen (120k oppstart inkl Echo 55k + 3,7k/mnd). Jetson kjøpes av oss 40–75k. Neste: Norrköping.",
+      "Betalt 59k. Nytt brann/røyk: 120k oppstart + 3,7k/mnd. Jetson COGS 40–75k.",
+  },
+  {
+    companyId: "veolia-pet-sverige",
+    sitesLow: 1,
+    sitesBase: 1,
+    sitesHigh: 1,
+    project: "Brann/røyk IRIS — Norrköping",
+    notes: "Samme site-pris. Speil Fetsund. Intro via Beck.",
+  },
+  {
+    companyId: "recypet",
+    sitesLow: 1,
+    sitesBase: 1,
+    sitesHigh: 1,
+    project: "Brann/røyk IRIS — Frauenfeld",
+    notes: "Samme site-pris. Etter Norge + Sverige.",
   },
   {
     companyId: "stena",

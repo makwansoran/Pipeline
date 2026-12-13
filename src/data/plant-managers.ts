@@ -1046,76 +1046,62 @@ export const companies: CompanyRecord[] = [
     ],
   },
   {
-    id: "veolia-pet",
-    brand: "Veolia PET",
-    legalName: "Veolia PET (Norge + Svenska + Europe)",
-    orgNr: "924 421 916 (NO) · SE-selskap",
-    form: "group",
+    id: "veolia-pet-norge",
+    brand: "Veolia PET Norge",
+    legalName: "VEOLIA PET NORGE AS",
+    orgNr: "924 421 916",
+    form: "AS",
     sector: "PET-gjenvinning / bottle-to-bottle",
     relationship: "customer",
-    sites: [
-      "Fetsund (Veolia PET Norge) — LIVE KUNDE",
-      "Norrköping (Veolia PET Svenska) — NESTE",
-      "Frauenfeld / RecyPET AG (CH) — senere",
-    ],
-    address: "Heiasvingen 61, 1900 Fetsund · Norrköping: Hanholmsvägen 67, 602 38",
-    switchboard: "+47 994 91 113 (Fetsund mobil/sentral) · +47 919 23 610",
+    sites: ["Fetsund (Heia)"],
+    address: "Heiasvingen 61, 1900 Fetsund",
+    switchboard: "+47 994 91 113 · +47 919 23 610",
     techTried: [
       {
         name: "Falcony",
         kind: "software",
-        note: "Testet/innført: incident, skiftrapport, kalibrering, goods reception — Beck: «kun to systemer driver anlegget, Falcony er ett».",
+        note: "Incident, skiftrapport, kalibrering — i bruk på Fetsund.",
         url: "https://www.falcony.io/case-studies/veolia-pet",
       },
       {
         name: "Infinitum",
         kind: "partner",
-        note: "DRS/pantesystem — eier bygg på Heia, leverer PET-baller vegg-i-vegg.",
+        note: "Pantesystem / feedstock vegg-i-vegg.",
         url: "https://infinitum.no/",
       },
       {
         name: "STADLER",
         kind: "sorting",
-        note: "Høyytelses PET-flaskesortering på Fetsund; Ostendarp (Veolia) ros samarbeid.",
+        note: "PET-flaskesortering på Fetsund.",
         url: "https://w-stadler.de/",
-      },
-      {
-        name: "URRC / Veolia PET-prosess",
-        kind: "prosess",
-        note: "Bottle-to-bottle food-grade rPET-teknologi (Europe-patent via Veolia).",
       },
     ],
     relatedEntities: [
       {
-        name: "VEOLIA PET NORGE AS",
-        orgNr: "924 421 916",
-        role: "Closa kunde — Fetsund hub",
-      },
-      {
         name: "VEOLIA PET SVENSKA AB",
         orgNr: "—",
-        role: "Neste site — Norrköping",
+        role: "Søster — eget prospekt (Norrköping)",
+      },
+      {
+        name: "RecyPET AG",
+        orgNr: "—",
+        role: "Søster — eget prospekt (Frauenfeld)",
       },
       {
         name: "VEOLIA PET GERMANY GMBH",
         orgNr: "—",
-        role: "Eier / konsern",
-      },
-      {
-        name: "RecyPET AG (Frauenfeld)",
-        orgNr: "—",
-        role: "Søsteranlegg Sveits",
+        role: "Eier",
       },
     ],
     plantManagers: [
       {
         name: "Torben Beck",
         title: "Plant Manager / Daglig leder",
-        site: "Fetsund (Norge)",
+        site: "Fetsund",
         phone: "+47 994 91 113",
         confidence: "high",
         notes:
-          "Closa kunde. Betalt 59k. Nytt brann/røyk på site-pris (120k + 3,7k/mnd). Jetson kjøpes av Spectr. Nøkkel for Norrköping.",
+          "Closa kunde. Betalt 59k. Nytt brann/røyk på site-pris. Intro til Sverige/CH.",
         linkedin: "https://linkedin.com/in/torben-beck-943a204",
         address: "Heiasvingen 61, 1900 Fetsund",
         sources: [
@@ -1127,18 +1113,14 @@ export const companies: CompanyRecord[] = [
             label: "LinkedIn – Torben Beck",
             url: "https://linkedin.com/in/torben-beck-943a204",
           },
-          {
-            label: "Veolia PET Norge",
-            url: "https://www.veolia.de/veolia-pet-norge-eng",
-          },
         ],
       },
       {
         name: "Stephan Christian Bockmühl",
         title: "Styrets leder",
-        site: "Veolia PET Germany / konsern",
+        site: "Veolia PET Germany",
         confidence: "high",
-        notes: "Konsern — multi-site Norge → Sverige → CH.",
+        notes: "Konsern — relevant for Sverige/RecyPET.",
         sources: [
           {
             label: "Proff – roller",
@@ -1146,18 +1128,121 @@ export const companies: CompanyRecord[] = [
           },
         ],
       },
+    ],
+  },
+  {
+    id: "veolia-pet-sverige",
+    brand: "Veolia PET Sverige",
+    legalName: "VEOLIA PET SVENSKA AB",
+    orgNr: "— (SE)",
+    form: "AS",
+    sector: "PET-gjenvinning / bottle-to-bottle",
+    relationship: "prospect",
+    sites: ["Norrköping"],
+    address: "Hanholmsvägen 67, 602 38 Norrköping",
+    switchboard: "+46 (0) 11 190486",
+    techTried: [
+      {
+        name: "Returpack",
+        kind: "partner",
+        note: "Svensk pantesystem — sortering vegg-i-vegg.",
+      },
+      {
+        name: "Veolia PET Norge (Fetsund)",
+        kind: "referanse",
+        note: "Søster — closa Spectr-kunde / brann-røyk-referanse.",
+      },
+    ],
+    relatedEntities: [
+      {
+        name: "VEOLIA PET NORGE AS",
+        orgNr: "924 421 916",
+        role: "Søster — closa kunde Fetsund",
+      },
+      {
+        name: "RecyPET AG",
+        orgNr: "—",
+        role: "Søster — Frauenfeld",
+      },
+      {
+        name: "VEOLIA PET GERMANY GMBH",
+        orgNr: "—",
+        role: "Eier",
+      },
+    ],
+    plantManagers: [
       {
         name: "Plant / site lead Norrköping",
         title: "Plant Manager (å bekrefte)",
-        site: "Norrköping (Sverige)",
+        site: "Norrköping",
         confidence: "unknown",
         notes:
-          "Neste site. Intro via Beck/Bockmühl. ~28–30 kt/år food-grade rPET.",
+          "Intro via Torben Beck / Bockmühl. ~28–30 kt food-grade rPET.",
+        address: "Hanholmsvägen 67, 602 38 Norrköping",
         sources: [
           {
             label: "Veolia PET Svenska",
             url: "https://www.plastiloop.veolia.com/veolia-pet-svenska-sweden",
           },
+        ],
+      },
+      {
+        name: "Jan Ostendarp",
+        title: "Prosjektleder modernisering (Veolia PET Germany)",
+        site: "Norrköping",
+        confidence: "medium",
+        notes: "Ledet modernisering Norrköping — teknisk inngang.",
+        sources: [
+          {
+            label: "Veolia PET Europe",
+            url: "https://www.veolia.de/solutions/PET-Recycling-in-Europa",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "recypet",
+    brand: "RecyPET",
+    legalName: "RecyPET AG",
+    orgNr: "— (CH)",
+    form: "AS",
+    sector: "PET-gjenvinning / bottle-to-bottle",
+    relationship: "prospect",
+    sites: ["Frauenfeld, Sveits"],
+    address: "Frauenfeld, Schweiz",
+    techTried: [
+      {
+        name: "Veolia PET Norge (Fetsund)",
+        kind: "referanse",
+        note: "Søster under Veolia PET Germany — Spectr-referanse.",
+      },
+    ],
+    relatedEntities: [
+      {
+        name: "VEOLIA PET NORGE AS",
+        orgNr: "924 421 916",
+        role: "Søster — closa kunde",
+      },
+      {
+        name: "VEOLIA PET SVENSKA AB",
+        orgNr: "—",
+        role: "Søster — Norrköping",
+      },
+      {
+        name: "VEOLIA PET GERMANY GMBH",
+        orgNr: "—",
+        role: "Eier / konsern",
+      },
+    ],
+    plantManagers: [
+      {
+        name: "Site lead Frauenfeld",
+        title: "Plant Manager (å bekrefte)",
+        site: "Frauenfeld",
+        confidence: "unknown",
+        notes: "Etter Norge + Sverige. Intro via Bockmühl / Ostendarp.",
+        sources: [
           {
             label: "Veolia PET locations",
             url: "https://www.veolia.de/veolia-pet-germany-gmbh-locations",
@@ -1167,13 +1252,12 @@ export const companies: CompanyRecord[] = [
       {
         name: "Jan Ostendarp",
         title: "Prosjektleder modernisering (Veolia PET Germany)",
-        site: "Norrköping / Frauenfeld",
+        site: "Frauenfeld",
         confidence: "medium",
-        notes:
-          "Styrte modernisering Norrköping/Frauenfeld — teknisk inngang for speiling.",
+        notes: "Ledet modernisering Frauenfeld.",
         sources: [
           {
-            label: "Veolia PET Europe modernisering",
+            label: "Veolia PET Europe",
             url: "https://www.veolia.de/solutions/PET-Recycling-in-Europa",
           },
         ],

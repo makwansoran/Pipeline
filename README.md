@@ -11,7 +11,7 @@
 
 Kameraer selges ikke. Pilot: gratis 14 dager.
 
-**Veolia PET:** betalt 59 000 hittil. Nytt brann/røyk → Norrköping.
+**Veolia-kjeden (tre kontoer):** PET Norge (kunde, betalt 59k) · PET Sverige (Norrköping) · RecyPET (Frauenfeld).
 
 ## Kjør lokalt
 
